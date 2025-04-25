@@ -1,4 +1,30 @@
 package com.bookapp.backend.domain.model;
 
+import lombok.Getter;
+import lombok.ToString;
+import lombok.EqualsAndHashCode;
+import java.util.Objects;
+
+@Getter
+@ToString(callSuper = true)
+@EqualsAndHashCode(callSuper = true)
 public class Author extends BaseModel {
+
+    private final String name;
+    private final String description;
+
+    public Author(Long id, String name, String description) {
+        super(id);
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Autorname darf nicht leer sein");
+        }
+        this.name = name;
+        this.description = description == null ? "" : description;
+    }
+
+    public void updateDescription(String newDesc) {
+        if (newDesc == null) {
+            throw new IllegalArgumentException("Beschreibung darf nicht null sein");
+        }
+    }
 }

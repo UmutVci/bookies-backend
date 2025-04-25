@@ -1,4 +1,22 @@
 package com.bookapp.backend.domain.model;
 
-public class LikedBook extends BaseModel{
+import lombok.Getter;
+import lombok.ToString;
+import lombok.EqualsAndHashCode;
+
+import java.util.Objects;
+
+@Getter
+@ToString(callSuper = true)
+@EqualsAndHashCode(callSuper = true)
+public class LikedBook extends BaseModel {
+
+    private final User user;
+    private final Book book;
+
+    public LikedBook(Long id, User user, Book book) {
+        super(id);
+        this.user = Objects.requireNonNull(user, "Benutzer darf nicht null sein");
+        this.book = Objects.requireNonNull(book, "Buch darf nicht null sein");
+    }
 }

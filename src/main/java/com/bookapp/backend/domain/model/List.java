@@ -1,4 +1,31 @@
 package com.bookapp.backend.domain.model;
 
-public class List extends BaseModel{
+import lombok.Getter;
+import lombok.ToString;
+import lombok.EqualsAndHashCode;
+import java.util.Objects;
+
+@Getter
+@ToString(callSuper = true)
+@EqualsAndHashCode(callSuper = true)
+public class List extends BaseModel {
+
+    private final User user;
+    private String name;
+
+    public List(Long id, User user, String name) {
+        super(id);
+        this.user = Objects.requireNonNull(user, "Benutzer darf nicht null sein");
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Listenname darf nicht leer sein");
+        }
+        this.name = name;
+    }
+
+    public void rename(String newName) {
+        if (newName == null || newName.isBlank()) {
+            throw new IllegalArgumentException("Listenname darf nicht leer sein");
+        }
+        this.name = newName;
+    }
 }
