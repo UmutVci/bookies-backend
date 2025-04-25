@@ -1,4 +1,4 @@
 package com.bookapp.backend.domain.model;
 
-public class Comment {
+public class Comment extends BaseModel{
 }

@@ -1,4 +1,4 @@
 package com.bookapp.backend.domain.model;
 
-public class List {
+public class List extends BaseModel{
 }

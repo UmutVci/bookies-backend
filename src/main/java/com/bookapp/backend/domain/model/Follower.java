@@ -1,4 +1,4 @@
 package com.bookapp.backend.domain.model;
 
-public class Follower {
+public class Follower extends BaseModel{
 }

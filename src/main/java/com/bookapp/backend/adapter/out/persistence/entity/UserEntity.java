@@ -2,6 +2,7 @@ package com.bookapp.backend.adapter.out.persistence.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
 import lombok.*;
 import java.time.LocalDate;
 
@@ -11,7 +12,7 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-
+@Table(name = "users")
 public class UserEntity extends BaseEntity {
 
     @Column(nullable = false, unique = true)

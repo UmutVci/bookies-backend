@@ -1,4 +1,4 @@
 package com.bookapp.backend.domain.model;
 
-public class User {
+public class User extends BaseModel{
 }

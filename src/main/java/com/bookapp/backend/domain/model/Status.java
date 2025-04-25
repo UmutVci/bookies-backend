@@ -1,4 +1,4 @@
 package com.bookapp.backend.domain.model;
 
-public class Status {
+public class Status extends BaseModel{
 }

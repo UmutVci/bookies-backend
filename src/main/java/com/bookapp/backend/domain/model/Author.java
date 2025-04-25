@@ -1,4 +1,4 @@
 package com.bookapp.backend.domain.model;
 
-public class Author {
+public class Author extends BaseModel {
 }
