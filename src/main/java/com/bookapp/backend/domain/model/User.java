@@ -1,11 +1,13 @@
 package com.bookapp.backend.domain.model;
 
 import lombok.Getter;
+import lombok.Setter;
 import lombok.ToString;
 import lombok.EqualsAndHashCode;
 
 import java.time.LocalDate;
 
+@Setter
 @Getter
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
@@ -15,8 +17,8 @@ public class User extends BaseModel {
     private final Email email;
     private final Password password;
     private final LocalDate birthdayDate;
-    private NonNegativeInteger followersCount  = new NonNegativeInteger(0);
-    private NonNegativeInteger followingCount  = new NonNegativeInteger(0);
+    private NonNegativeInteger followersCount = new NonNegativeInteger(0);
+    private NonNegativeInteger followingCount = new NonNegativeInteger(0);
 
     public User(Long id,
                 String username,

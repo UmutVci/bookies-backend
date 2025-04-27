@@ -2,10 +2,12 @@ package com.bookapp.backend.adapter.out.persistence.adapter;
 
 import com.bookapp.backend.domain.model.Comment;
 import com.bookapp.backend.domain.ports.out.ICommentRepository;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 
+@Repository
 public class CommentRepositoryAdapter implements ICommentRepository {
     @Override
     public List<Comment> findAll() {

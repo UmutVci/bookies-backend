@@ -2,10 +2,12 @@ package com.bookapp.backend.adapter.out.persistence.adapter;
 
 import com.bookapp.backend.domain.model.Author;
 import com.bookapp.backend.domain.ports.out.IAuthorRepository;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 
+@Repository
 public class AuthorRepositoryAdapter implements IAuthorRepository {
 
     @Override

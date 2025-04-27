@@ -2,10 +2,12 @@ package com.bookapp.backend.adapter.out.persistence.adapter;
 
 import com.bookapp.backend.domain.model.Book;
 import com.bookapp.backend.domain.ports.out.IBookRepository;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 
+@Repository
 public class BookRepositoryAdapter implements IBookRepository {
     @Override
     public List<Book> findAll() {

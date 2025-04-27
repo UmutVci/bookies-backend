@@ -1,11 +1,13 @@
 package com.bookapp.backend.domain.model;
 
 import lombok.Getter;
+import lombok.Setter;
 import lombok.ToString;
 import lombok.EqualsAndHashCode;
 
 import java.util.Objects;
 
+@Setter
 @Getter
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)

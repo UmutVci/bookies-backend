@@ -1,5 +1,6 @@
 package com.bookapp.backend.adapter.out.persistence.adapter;
 
+import com.bookapp.backend.adapter.out.persistence.entity.LikedBookId;
 import com.bookapp.backend.domain.model.LikedBook;
 import com.bookapp.backend.domain.ports.out.ILikedBookRepository;
 
@@ -13,7 +14,7 @@ public class LikedBookRepositoryAdapter implements ILikedBookRepository {
     }
 
     @Override
-    public Optional<LikedBook> findById(Long aLong) {
+    public Optional<LikedBook> findById(LikedBookId id) {
         return Optional.empty();
     }
 
@@ -23,12 +24,12 @@ public class LikedBookRepositoryAdapter implements ILikedBookRepository {
     }
 
     @Override
-    public void deleteById(Long aLong) {
+    public void deleteById(LikedBookId id) {
 
     }
 
     @Override
-    public LikedBook update(LikedBook dto, Long aLong) {
+    public LikedBook update(LikedBook dto, LikedBookId Id) {
         return null;
     }
 }
