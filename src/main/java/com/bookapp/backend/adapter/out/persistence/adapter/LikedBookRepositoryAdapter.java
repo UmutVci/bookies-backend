@@ -1,7 +1,7 @@
 package com.bookapp.backend.adapter.out.persistence.adapter;
 
-import com.bookapp.backend.adapter.out.persistence.entity.LikedBookId;
-import com.bookapp.backend.domain.model.LikedBook;
+import com.bookapp.backend.domain.model.id.LikedBookId;
+import com.bookapp.backend.domain.model.follower.LikedBook;
 import com.bookapp.backend.domain.ports.out.ILikedBookRepository;
 
 import java.util.List;

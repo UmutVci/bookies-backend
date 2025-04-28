@@ -1,13 +1,15 @@
 package com.bookapp.backend.adapter.out.persistence.mapper;
 
-import com.bookapp.backend.adapter.in.web.dto.BaseDto;
 import com.bookapp.backend.adapter.out.persistence.entity.BaseEntity;
-import com.bookapp.backend.domain.model.BaseModel;
+import com.bookapp.backend.domain.model.base.BaseModel;
 
-public interface IBaseMapper<Model extends BaseModel, Entity extends BaseEntity, Dto extends BaseDto>{
+public interface IBaseMapper<Model extends BaseModel, Entity extends BaseEntity, RequestDto, ResponseDto> {
 
     Entity modelToEntity(Model model);
-    Model entityToModel(Entity entity);
-    Dto modelToDto(Model model);
 
+    Model entityToModel(Entity entity);
+
+    ResponseDto modelToResponseDto(Model model);
+
+    Model requestDtoToModel(RequestDto requestDto);
 }

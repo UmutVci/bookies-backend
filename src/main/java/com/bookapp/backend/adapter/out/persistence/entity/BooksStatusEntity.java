@@ -1,5 +1,6 @@
 package com.bookapp.backend.adapter.out.persistence.entity;
 
+import com.bookapp.backend.domain.model.id.BooksStatusId;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;

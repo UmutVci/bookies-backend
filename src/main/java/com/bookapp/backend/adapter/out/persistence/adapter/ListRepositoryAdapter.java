@@ -1,6 +1,6 @@
 package com.bookapp.backend.adapter.out.persistence.adapter;
 
-import com.bookapp.backend.domain.model.List;
+import com.bookapp.backend.domain.model.list.List;
 import com.bookapp.backend.domain.ports.out.IListRepository;
 import org.springframework.stereotype.Repository;
 
