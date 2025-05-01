@@ -12,7 +12,7 @@ import lombok.experimental.SuperBuilder;
 @NoArgsConstructor
 @AllArgsConstructor
 @SuperBuilder
-public class LikedBookEntity {
+public class LikedBookEntity extends BaseEntity {
 
     @EmbeddedId
     private LikedBookId id;

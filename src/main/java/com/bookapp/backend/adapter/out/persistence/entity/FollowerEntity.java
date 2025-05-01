@@ -12,7 +12,7 @@ import lombok.experimental.SuperBuilder;
 @NoArgsConstructor
 @AllArgsConstructor
 @SuperBuilder
-public class FollowerEntity {
+public class FollowerEntity extends BaseEntity {
 
     @EmbeddedId
     private FollowerId id;
