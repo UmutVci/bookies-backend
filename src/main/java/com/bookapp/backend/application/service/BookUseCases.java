@@ -3,6 +3,7 @@ package com.bookapp.backend.application.service;
 import com.bookapp.backend.domain.model.book.Book;
 import com.bookapp.backend.domain.ports.in.IBookService;
 import com.bookapp.backend.domain.ports.out.IBookRepository;
+import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -22,7 +23,10 @@ public class BookUseCases implements IBookService {
 
     @Override
     public Optional<Book> getById(Long id) {
-        return bookRepository.findById(id);
+        return Optional.of(
+                bookRepository.findById(id)
+                        .orElseThrow(() -> new EntityNotFoundException("Book with id " + id + " was not found"))
+        );
     }
 
     @Override
@@ -32,11 +36,20 @@ public class BookUseCases implements IBookService {
 
     @Override
     public void delete(Long id) {
+        ensureBookExists(id);
         bookRepository.deleteById(id);
     }
 
     @Override
     public Book update(Long id, Book book) {
+        ensureBookExists(id);
         return bookRepository.update(book, id);
+    }
+
+    // DRY prensibine uygun ortak kontrol metodu
+    private void ensureBookExists(Long id) {
+        if (bookRepository.findById(id).isEmpty()) {
+            throw new EntityNotFoundException("Book with id " + id + " was not found");
+        }
     }
 }

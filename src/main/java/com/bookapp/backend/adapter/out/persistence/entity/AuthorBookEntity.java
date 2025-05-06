@@ -16,10 +16,7 @@ import lombok.experimental.SuperBuilder;
 @AllArgsConstructor
 @SuperBuilder
 
-public class AuthorBookEntity {
-
-    @EmbeddedId
-    private AuthorBookId id;
+public class AuthorBookEntity extends BaseEntity<AuthorBookId> {
 
     @MapsId("authorId")
     @ManyToOne(fetch = FetchType.LAZY)

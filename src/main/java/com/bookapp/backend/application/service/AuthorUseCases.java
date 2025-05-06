@@ -3,6 +3,7 @@ package com.bookapp.backend.application.service;
 import com.bookapp.backend.domain.model.book.Author;
 import com.bookapp.backend.domain.ports.in.IAuthorService;
 import com.bookapp.backend.domain.ports.out.IAuthorRepository;
+import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -22,7 +23,10 @@ public class AuthorUseCases implements IAuthorService {
 
     @Override
     public Optional<Author> getById(Long id) {
-        return authorRepository.findById(id);
+        return Optional.of(
+                authorRepository.findById(id)
+                        .orElseThrow(() -> new EntityNotFoundException("Author with id " + id + " was not found"))
+        );
     }
 
     @Override
@@ -32,11 +36,20 @@ public class AuthorUseCases implements IAuthorService {
 
     @Override
     public void delete(Long id) {
+        ensureAuthorExists(id);
         authorRepository.deleteById(id);
     }
 
     @Override
     public Author update(Long id, Author author) {
+        ensureAuthorExists(id);
         return authorRepository.update(author, id);
     }
+
+    private void ensureAuthorExists(Long id) {
+        if (authorRepository.findById(id).isEmpty()) {
+            throw new EntityNotFoundException("Author with id " + id + " was not found");
+        }
+    }
+
 }

@@ -24,6 +24,6 @@ public class UserRequestDTO {
     @Size(min = 8, message = "Passwort muss mindestens 8 Zeichen lang sein")
     private String password;
 
-    @PastOrPresent(message = "Geburtsdatum muss in der Vergangenheit liegen")
-    private LocalDate birthdayDate;
+    /* @PastOrPresent(message = "Geburtsdatum muss in der Vergangenheit liegen")
+    private LocalDate birthdayDate; */
 }

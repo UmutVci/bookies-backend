@@ -7,8 +7,7 @@ import com.bookapp.backend.domain.model.user.User;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 
-@Mapper
-
+@Mapper(componentModel = "spring")
 public interface IUserMapper extends IBaseMapper<User, UserEntity, UserRequestDTO, UserResponseDTO> {
     IUserMapper INSTANCE = Mappers.getMapper(IUserMapper.class);
 

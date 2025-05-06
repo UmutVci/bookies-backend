@@ -3,6 +3,7 @@ package com.bookapp.backend.application.service;
 import com.bookapp.backend.domain.model.user.User;
 import com.bookapp.backend.domain.ports.in.IUserService;
 import com.bookapp.backend.domain.ports.out.IUserRepository;
+import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -22,7 +23,10 @@ public class UserUseCases implements IUserService {
 
     @Override
     public Optional<User> getById(Long id) {
-        return userRepository.findById(id);
+        return Optional.of(
+                userRepository.findById(id)
+                        .orElseThrow(() -> new EntityNotFoundException("User with id " + id + " was not found"))
+        );
     }
 
     @Override
@@ -32,11 +36,19 @@ public class UserUseCases implements IUserService {
 
     @Override
     public void delete(Long id) {
+        ensureUserExists(id);
         userRepository.deleteById(id);
     }
 
     @Override
     public User update(Long id, User user) {
+        ensureUserExists(id);
         return userRepository.update(user, id);
+    }
+
+    private void ensureUserExists(Long id) {
+        if (userRepository.findById(id).isEmpty()) {
+            throw new EntityNotFoundException("User with id " + id + " was not found");
+        }
     }
 }

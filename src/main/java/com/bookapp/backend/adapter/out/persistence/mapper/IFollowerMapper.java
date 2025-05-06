@@ -7,7 +7,7 @@ import com.bookapp.backend.domain.model.follower.Follower;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 
-@Mapper
+@Mapper(componentModel = "spring")
 public interface IFollowerMapper extends IBaseMapper<Follower, FollowerEntity, FollowerRequestDTO, FollowerResponseDTO>{
     IFollowerMapper INSTANCE = Mappers.getMapper(IFollowerMapper.class);
 }

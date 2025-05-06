@@ -14,7 +14,7 @@ import java.util.List;
 @NoArgsConstructor
 @SuperBuilder
 
-public class AuthorEntity extends BaseEntity {
+public class AuthorEntity extends BaseEntity<Long> {
 
     @Column(nullable = false)
     private String name;

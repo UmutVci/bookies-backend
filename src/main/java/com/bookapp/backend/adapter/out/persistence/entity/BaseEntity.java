@@ -16,11 +16,11 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @SuperBuilder
 
-public abstract class BaseEntity {
+public abstract class BaseEntity<ID> {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private ID id;
 
     @Column(name = "created_at", nullable = false, updatable = false )
     private LocalDateTime createdAt;

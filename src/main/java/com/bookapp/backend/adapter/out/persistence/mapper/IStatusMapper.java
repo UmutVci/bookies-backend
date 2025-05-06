@@ -7,8 +7,7 @@ import com.bookapp.backend.domain.model.status.Status;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 
-@Mapper
-
+@Mapper(componentModel = "spring")
 public interface IStatusMapper extends IBaseMapper<Status, StatusEntity, StatusRequestDTO, StatusResponseDTO> {
     IStatusMapper INSTANCE = Mappers.getMapper(IStatusMapper.class);
 

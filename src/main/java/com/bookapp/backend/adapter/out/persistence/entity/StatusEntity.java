@@ -10,7 +10,7 @@ import lombok.experimental.SuperBuilder;
 @Setter
 @NoArgsConstructor
 @SuperBuilder
-public class StatusEntity extends BaseEntity {
+public class StatusEntity extends BaseEntity<Long> {
 
     @Column(nullable = false, unique = true)
     private String name;

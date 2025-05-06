@@ -7,8 +7,7 @@ import com.bookapp.backend.domain.model.list.List;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 
-@Mapper
-
+@Mapper(componentModel = "spring")
 public interface IListMapper extends IBaseMapper<List, ListEntity, ListRequestDTO, ListResponseDTO> {
     IListMapper INSTANCE = Mappers.getMapper(IListMapper.class);
 }

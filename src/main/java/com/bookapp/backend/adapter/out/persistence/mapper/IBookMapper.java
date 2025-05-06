@@ -6,8 +6,7 @@ import com.bookapp.backend.domain.model.book.Book;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 
-@Mapper
-
+@Mapper(componentModel = "spring")
 public interface IBookMapper extends IBaseMapper<Book, BookEntity, BookResponseDTO, BookResponseDTO> {
     IBookMapper INSTANCE = Mappers.getMapper(IBookMapper.class);
 }

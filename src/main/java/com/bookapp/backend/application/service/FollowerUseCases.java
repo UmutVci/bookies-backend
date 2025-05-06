@@ -4,6 +4,8 @@ import com.bookapp.backend.domain.model.id.FollowerId;
 import com.bookapp.backend.domain.model.follower.Follower;
 import com.bookapp.backend.domain.ports.in.IFollowerService;
 import com.bookapp.backend.domain.ports.out.IFollowerRepository;
+import com.bookapp.backend.domain.ports.out.IUserRepository;
+import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -15,6 +17,7 @@ import java.util.Optional;
 public class FollowerUseCases implements IFollowerService {
 
     private final IFollowerRepository followerRepository;
+    private final IUserRepository userRepository;
 
     @Override
     public List<Follower> getAll() {
@@ -23,21 +26,51 @@ public class FollowerUseCases implements IFollowerService {
 
     @Override
     public Optional<Follower> getById(FollowerId followerId) {
-        return Optional.empty();
+        return Optional.of(
+                followerRepository.findById(followerId)
+                        .orElseThrow(() -> new EntityNotFoundException("Follower relation with id " + followerId + " was not found"))
+        );
     }
 
     @Override
     public Follower create(Follower follower) {
+        Long followerUserId = follower.getFollower().getId();
+        Long followedUserId = follower.getFollowed().getId();
+
+        ensureUserExists(followerUserId);
+        ensureUserExists(followedUserId);
+
         return followerRepository.save(follower);
     }
 
     @Override
     public void delete(FollowerId followerId) {
-
+        ensureFollowerExists(followerId);
+        followerRepository.deleteById(followerId);
     }
 
     @Override
-    public Follower update(FollowerId followerId, Follower object) {
-        return null;
+    public Follower update(FollowerId followerId, Follower updated) {
+        ensureFollowerExists(followerId);
+
+        Long followerUserId = updated.getFollower().getId();
+        Long followedUserId = updated.getFollowed().getId();
+
+        ensureUserExists(followerUserId);
+        ensureUserExists(followedUserId);
+
+        return followerRepository.update(updated, followerId);
+    }
+
+    private void ensureUserExists(Long userId) {
+        if (userRepository.findById(userId).isEmpty()) {
+            throw new EntityNotFoundException("User with id " + userId + " was not found");
+        }
+    }
+
+    private void ensureFollowerExists(FollowerId followerId) {
+        if (followerRepository.findById(followerId).isEmpty()) {
+            throw new EntityNotFoundException("Follower relation with id " + followerId + " was not found");
+        }
     }
 }

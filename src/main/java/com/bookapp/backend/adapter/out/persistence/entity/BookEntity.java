@@ -17,7 +17,7 @@ import java.util.List;
 @NoArgsConstructor
 @SuperBuilder
 
-public class BookEntity extends BaseEntity {
+public class BookEntity extends BaseEntity<Long> {
 
     @Column(nullable = false, unique = true)
     private String isbn;
