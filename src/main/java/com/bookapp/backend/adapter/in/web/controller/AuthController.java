@@ -59,4 +59,8 @@ public class AuthController {
 
         return ResponseEntity.ok(responseDto);
     }
+    @PostMapping("/logout")
+    public ResponseEntity<?> logout() {
+        return ResponseEntity.ok("Logged out successfully. // For security reasons, the token should be deleted from client storage after logout.");
+    }
 }
