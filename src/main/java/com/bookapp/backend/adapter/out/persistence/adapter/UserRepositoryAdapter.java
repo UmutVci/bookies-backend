@@ -51,4 +51,9 @@ public class UserRepositoryAdapter implements IUserRepository {
         // TODO: Update logic will be implemented later
         return null;
     }
+
+    @Override
+    public Optional<User> findByUsername(String username) {
+        return iJpaUserRepository.findByUsername(username).map(iUserMapper::entityToModel);
+    }
 }
