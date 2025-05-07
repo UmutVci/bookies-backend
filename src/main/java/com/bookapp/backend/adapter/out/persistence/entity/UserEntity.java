@@ -15,13 +15,13 @@ import java.time.LocalDate;
 @Table(name = "users")
 public class UserEntity extends BaseEntity<Long> {
 
-    @Column(nullable = false, unique = true)
+    @Column( unique = true)
     private String username;
 
-    @Column(nullable = false, unique = true)
+    @Column( unique = true)
     private String mail;
 
-    @Column(nullable = false)
+    @Column()
     private String password;
 
     @Column(name = "birthday_date")

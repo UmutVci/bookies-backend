@@ -15,14 +15,13 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 @SuperBuilder
-
 public abstract class BaseEntity<ID> {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private ID id;
 
-    @Column(name = "created_at", nullable = false, updatable = false )
+    @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
     @Column(name = "updated_at", nullable = false)
@@ -30,7 +29,9 @@ public abstract class BaseEntity<ID> {
 
     @PrePersist
     protected void onCreate() {
-        this.createdAt = LocalDateTime.now();
+        LocalDateTime now = LocalDateTime.now();
+        this.createdAt = now;
+        this.updatedAt = now;
     }
 
     @PreUpdate

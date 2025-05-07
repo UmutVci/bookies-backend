@@ -21,30 +21,41 @@ import java.util.List;
 public class User extends BaseModel implements UserDetails {
 
     private final String username;
-    private final Email email;
-    private final Password password;
+    private final String email;
+    private final String password;
     private final LocalDate birthdayDate;
     private NonNegativeInteger followersCount = new NonNegativeInteger(0);
     private NonNegativeInteger followingCount = new NonNegativeInteger(0);
 
-    public User(Long id,
-                String username,
-                String email,
-                String password,
-                LocalDate birthdayDate) {
-        super(id);
+    public User(String username, String email, String password, LocalDate birthdayDate)
+    {
+        super(null);
         if (username == null || username.isBlank()) {
             throw new IllegalArgumentException("Benutzername darf nicht leer sein");
         }
         this.username = username;
 
-        this.email = new Email(email);
-        this.password = new Password(password);
+        this.email = email;
+        this.password = password;
 
-        if (birthdayDate == null || birthdayDate.isAfter(LocalDate.now())) {
-            throw new IllegalArgumentException("Geburtsdatum muss in der Vergangenheit liegen");
-        }
         this.birthdayDate = birthdayDate;
+    }
+    public User(
+            Long id,
+            String username,
+            String email,
+            String password,
+            LocalDate birthdayDate,
+            NonNegativeInteger followersCount,
+            NonNegativeInteger followingCount
+    ) {
+        super(id);
+        this.username = username;
+        this.email = email; // String → Email VO
+        this.password = password;
+        this.birthdayDate = birthdayDate;
+        this.followersCount = followersCount;
+        this.followingCount = followingCount;
     }
 
     public void follow(User other) {
