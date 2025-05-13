@@ -12,8 +12,8 @@ import lombok.EqualsAndHashCode;
 @EqualsAndHashCode(callSuper = true)
 public class Author extends BaseModel {
 
-    private final String name;
-    private final String description;
+    private String name;
+    private String description;
 
     public Author(Long id, String name, String description) {
         super(id);
@@ -22,6 +22,10 @@ public class Author extends BaseModel {
         }
         this.name = name;
         this.description = description == null ? "" : description;
+    }
+
+    public Author(Long id) {
+        super(id);
     }
 
     public void updateDescription(String newDesc) {

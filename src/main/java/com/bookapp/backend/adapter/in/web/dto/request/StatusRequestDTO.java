@@ -5,6 +5,7 @@ import lombok.Data;
 
 @Data
 public class StatusRequestDTO {
+    private Long id;
 
     @NotNull(message = "Statusname darf nicht null sein")
     private String statusName;

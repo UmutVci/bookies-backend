@@ -15,8 +15,8 @@ import java.util.Objects;
 @EqualsAndHashCode(callSuper = true)
 public class BooksInList extends BaseModel {
 
-    private final List list;
-    private final Book book;
+    private List list;
+    private Book book;
 
     public BooksInList(Long id, List list, Book book) {
         super(id);

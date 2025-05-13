@@ -6,7 +6,7 @@ import lombok.Setter;
 
 @Data
 public class AuthorBookRequestDTO {
-
+    private Long id;
     @NotNull(message = "Author-ID darf nicht null sein")
     private Long authorId;
 

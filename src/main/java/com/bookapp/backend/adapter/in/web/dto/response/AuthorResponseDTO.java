@@ -1,4 +1,9 @@
 package com.bookapp.backend.adapter.in.web.dto.response;
 
-public class AuthorResponseDTO {
+import lombok.Data;
+
+@Data
+public class AuthorResponseDTO extends BaseResponseDTO<AuthorResponseDTO> {
+    private String name;
+    private String description;
 }

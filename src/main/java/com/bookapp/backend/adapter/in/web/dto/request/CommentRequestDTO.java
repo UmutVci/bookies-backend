@@ -7,13 +7,13 @@ import lombok.Data;
 @Data
 public class CommentRequestDTO {
     @NotNull(message = "CommentID muss zugewiesen worden sein")
-    private long commentId;
+    private Long id;
     @NotNull (message = "UserID muss zugewiesen worden sein")
-    private long userId;
+    private Long userId;
     @NotNull(message = "BookID muss zugewiesen worden sein")
-    private long bookId;
+    private Long bookId;
     @NotNull(message = "Eine Wert soll eingegeben worden sein")
-    private int score;
+    private Integer score;
     @NotBlank (message = "Kommentar muss eingegeben worden sein")
     private String comment;
 }

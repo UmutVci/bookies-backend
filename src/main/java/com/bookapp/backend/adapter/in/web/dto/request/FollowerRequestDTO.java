@@ -5,10 +5,10 @@ import lombok.Data;
 
 @Data
 public class FollowerRequestDTO {
-
+    private Long id;
     @NotNull(message = "Follower ID darf nicht null sein")
     private Long followerId;
 
     @NotNull(message = "Followee ID darf nicht null sein")
-    private Long followeeId;
+    private Long followedId;
 }

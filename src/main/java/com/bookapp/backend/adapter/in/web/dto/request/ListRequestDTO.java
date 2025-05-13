@@ -5,7 +5,7 @@ import lombok.Data;
 
 @Data
 public class ListRequestDTO {
-
+    private Long id;
     @NotNull(message = "Listenname darf nicht null sein")
     private String name;
 

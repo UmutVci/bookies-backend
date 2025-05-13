@@ -5,7 +5,7 @@ import lombok.Data;
 
 @Data
 public class LikedBookRequestDTO {
-
+    private Long id;
     @NotNull(message = "User ID darf nicht null sein")
     private Long userId;
 

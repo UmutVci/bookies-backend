@@ -5,7 +5,7 @@ import lombok.Data;
 import org.springframework.hateoas.RepresentationModel;
 
 @Data
-public class UserRegisterResponseDTO extends RepresentationModel<UserRegisterResponseDTO> {
+public class UserRegisterResponseDTO extends BaseResponseDTO<UserRegisterResponseDTO> {
     private Long id;
     private String username;
     private String message;

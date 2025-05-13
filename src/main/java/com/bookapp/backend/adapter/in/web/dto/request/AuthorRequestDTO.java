@@ -7,7 +7,7 @@ import lombok.Setter;
 
 @Data
 public class AuthorRequestDTO {
-
+    private long id;
     @NotBlank(message = "Autorname darf nicht leer sein")
     private String name;
 

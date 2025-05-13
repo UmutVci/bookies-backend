@@ -6,6 +6,7 @@ import lombok.Data;
 
 @Data
 public class BooksInListRequestDTO {
+    private long id;
     @NotNull(message = "ListID muss zugewiesen worden sein")
     private long listId;
     @NotNull(message = "BookID muss zugewiesen worden sein")

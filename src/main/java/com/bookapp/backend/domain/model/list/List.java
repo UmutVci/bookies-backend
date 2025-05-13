@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 import lombok.EqualsAndHashCode;
+
 import java.util.Objects;
 
 @Setter
@@ -14,7 +15,7 @@ import java.util.Objects;
 @EqualsAndHashCode(callSuper = true)
 public class List extends BaseModel {
 
-    private final User user;
+    private User user;
     private String name;
 
     public List(Long id, User user, String name) {
@@ -24,6 +25,10 @@ public class List extends BaseModel {
             throw new IllegalArgumentException("Listenname darf nicht leer sein");
         }
         this.name = name;
+    }
+
+    public List(Long id) {
+        super(id);
     }
 
     public void rename(String newName) {

@@ -11,11 +11,11 @@ import lombok.EqualsAndHashCode;
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
 public class Book extends BaseModel {
+    private Author author;
+    private String title;
+    private String isbn;
 
-    private final String title;
-    private final String isbn;
-
-    public Book(Long id, String title, String isbn) {
+    public Book(Long id, String title, String isbn, Author author) {
         super(id);
         if (title == null || title.isBlank()) {
             throw new IllegalArgumentException("Buchtitel darf nicht leer sein");
@@ -26,5 +26,10 @@ public class Book extends BaseModel {
             throw new IllegalArgumentException("ISBN darf nicht leer sein");
         }
         this.isbn = isbn;
+        this.author = author;
+    }
+
+    public Book(Long id) {
+        super(id);
     }
 }

@@ -20,26 +20,24 @@ import java.util.List;
 @EqualsAndHashCode(callSuper = true)
 public class User extends BaseModel implements UserDetails {
 
-    private final String username;
-    private final String email;
-    private final String password;
-    private final LocalDate birthdayDate;
+    private String username;
+    private String email;
+    private String password;
+    private LocalDate birthdayDate;
     private NonNegativeInteger followersCount = new NonNegativeInteger(0);
     private NonNegativeInteger followingCount = new NonNegativeInteger(0);
 
-    public User(String username, String email, String password, LocalDate birthdayDate)
-    {
+    public User(String username, String email, String password, LocalDate birthdayDate) {
         super(null);
         if (username == null || username.isBlank()) {
             throw new IllegalArgumentException("Benutzername darf nicht leer sein");
         }
         this.username = username;
-
         this.email = email;
         this.password = password;
-
         this.birthdayDate = birthdayDate;
     }
+
     public User(
             Long id,
             String username,
@@ -56,6 +54,10 @@ public class User extends BaseModel implements UserDetails {
         this.birthdayDate = birthdayDate;
         this.followersCount = followersCount;
         this.followingCount = followingCount;
+    }
+
+    public User(Long id) {
+        super(id);
     }
 
     public void follow(User other) {

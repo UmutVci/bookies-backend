@@ -2,13 +2,11 @@ package com.bookapp.backend.adapter.in.web.mapper;
 
 import com.bookapp.backend.adapter.in.web.dto.request.UserLoginRequestDTO;
 import com.bookapp.backend.adapter.in.web.dto.response.UserRegisterResponseDTO;
-import com.bookapp.backend.domain.model.base.NonNegativeInteger;
 import com.bookapp.backend.domain.model.user.User;
-import org.mapstruct.Mapper;
 import org.springframework.stereotype.Component;
 
 @Component
-public class IUserWebMapper {
+public class UserWebMapper {
 
     public User toDomain(UserLoginRequestDTO dto) {
         return new User(
