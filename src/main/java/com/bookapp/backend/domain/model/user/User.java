@@ -53,6 +53,10 @@ public class User extends BaseModel implements UserDetails {
         this.followingCount = followingCount;
     }
 
+    public User(Long userId) {
+        super(userId);
+    }
+
     public void follow(User other) {
         if (other == null) {
             throw new IllegalArgumentException("Zu verfolgender Benutzer muss angegeben werden");
