@@ -56,4 +56,7 @@ public class UserRepositoryAdapter implements IUserRepository {
     public Optional<User> findByUsername(String username) {
         return iJpaUserRepository.findByUsername(username).map(iUserMapper::entityToModel);
     }
+    public Optional<UserEntity> findByEmail(String email){
+        return iJpaUserRepository.findByEmail(email);
+    }
 }

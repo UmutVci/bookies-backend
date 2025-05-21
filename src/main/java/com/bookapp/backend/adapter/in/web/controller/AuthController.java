@@ -39,9 +39,14 @@ public class AuthController {
         response.setId(authenticatedUser.getId());
         response.setUsername(authenticatedUser.getUsername());
         response.setToken(jwt);
-        response.add(linkTo(methodOn(AuthController.class).login(null)).withSelfRel());
 
-        return ResponseEntity.ok(response);
+        response.add(linkTo(methodOn(AuthController.class).login(null)).withSelfRel());
+        response.add(linkTo(methodOn(AuthController.class).logout()).withRel("logout"));
+        response.add(linkTo(methodOn(UserController.class).getUserById(authenticatedUser.getId())).withRel("profile"));
+
+        return ResponseEntity
+                .ok()
+                .body(response);
     }
     @PostMapping("/register")
     public ResponseEntity<UserRegisterResponseDTO> register(@RequestBody UserRegisterRequestDTO dto) {
@@ -49,19 +54,19 @@ public class AuthController {
 
         User savedUser = authService.register(user);
 
-        UserRegisterResponseDTO responseDto = new UserRegisterResponseDTO();
-        responseDto.setId(savedUser.getId());
-        responseDto.setUsername(savedUser.getUsername());
-        responseDto.setMessage("Registration successful");
-
+        UserRegisterResponseDTO responseDto = userWebRegisterMapper.toRegisterResponseDto(savedUser);
 
         responseDto.add(linkTo(methodOn(AuthController.class).register(null)).withSelfRel());
         responseDto.add(linkTo(methodOn(AuthController.class).login(null)).withRel("login"));
 
-        return ResponseEntity.ok(responseDto);
+        return ResponseEntity
+                .created(linkTo(methodOn(UserController.class).getUserById(savedUser.getId())).toUri())
+                .body(responseDto);
     }
     @PostMapping("/logout")
     public ResponseEntity<?> logout() {
-        return ResponseEntity.ok("Logged out successfully. // For security reasons, the token should be deleted from client storage after logout.");
+        return ResponseEntity
+                .noContent()
+                .build();
     }
 }

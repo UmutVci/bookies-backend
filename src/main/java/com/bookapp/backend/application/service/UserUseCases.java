@@ -5,6 +5,9 @@ import com.bookapp.backend.domain.ports.in.IUserService;
 import com.bookapp.backend.domain.ports.out.IUserRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -36,12 +39,27 @@ public class UserUseCases implements IUserService {
 
     @Override
     public void delete(Long id) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        User userDetails = (User) auth.getPrincipal();
+        Long jwtUserId = userDetails.getId();
+
+        if (!jwtUserId.equals(id)) {
+            throw new AccessDeniedException("You are not allowed to modify this user.");
+        }
         ensureUserExists(id);
         userRepository.deleteById(id);
     }
 
     @Override
     public User update(Long id, User user) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        User userDetails = (User) auth.getPrincipal();
+        Long jwtUserId = userDetails.getId();
+
+        if (!jwtUserId.equals(id)) {
+            throw new AccessDeniedException("You are not allowed to modify this user.");
+        }
+
         ensureUserExists(id);
         return userRepository.update(user, id);
     }

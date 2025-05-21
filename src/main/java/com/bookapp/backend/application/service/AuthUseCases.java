@@ -7,6 +7,7 @@ import com.bookapp.backend.adapter.out.persistence.mapper.IUserMapper;
 import com.bookapp.backend.domain.model.user.User;
 import com.bookapp.backend.domain.ports.in.IAuthService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -23,7 +24,11 @@ public class AuthUseCases implements IAuthService {
     public User register(User user) {
 
         userRepositoryAdapter.findByUsername(user.getUsername()).ifPresent(existing -> {
-            throw new IllegalArgumentException("Username already taken");
+            throw new DataIntegrityViolationException("Username already taken");
+        });
+
+        userRepositoryAdapter.findByEmail(user.getEmail()).ifPresent(existing -> {
+            throw new DataIntegrityViolationException("Email is already in use.");
         });
 
         return userRepositoryAdapter.save(user);

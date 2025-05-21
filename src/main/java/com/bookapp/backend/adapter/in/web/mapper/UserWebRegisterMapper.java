@@ -13,7 +13,6 @@ import org.springframework.stereotype.Component;
 @Component
 @RequiredArgsConstructor
 public class UserWebRegisterMapper {
-
     public User toDomain(UserRegisterRequestDTO dto) {
         return new User(
                 dto.getUsername(),
