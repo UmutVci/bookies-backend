@@ -2,10 +2,7 @@ package com.bookapp.backend.domain.model.user;
 
 import com.bookapp.backend.domain.model.base.BaseModel;
 import com.bookapp.backend.domain.model.base.NonNegativeInteger;
-import lombok.Getter;
-import lombok.Setter;
-import lombok.ToString;
-import lombok.EqualsAndHashCode;
+import lombok.*;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -54,10 +51,6 @@ public class User extends BaseModel implements UserDetails {
         this.birthdayDate = birthdayDate;
         this.followersCount = followersCount;
         this.followingCount = followingCount;
-    }
-
-    public User(Long id) {
-        super(id);
     }
 
     public void follow(User other) {

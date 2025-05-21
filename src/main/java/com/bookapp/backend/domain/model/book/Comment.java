@@ -14,10 +14,10 @@ import java.util.Objects;
 @EqualsAndHashCode(callSuper = true)
 public class Comment extends BaseModel {
 
-    private final User user;
-    private final Book book;
-    private final int score;
-    private final String comment;
+    private  User user;
+    private  Book book;
+    private  int score;
+    private  String comment;
 
     public Comment(Long id, User user, Book book, int score, String comment) {
         super(id);
