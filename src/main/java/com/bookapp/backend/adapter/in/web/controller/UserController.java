@@ -10,9 +10,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.hateoas.MediaTypes;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.*;
@@ -43,7 +41,7 @@ public class UserController {
     @PutMapping("/{id}")
     @PreAuthorize("#id == authentication.principal.id")
     public ResponseEntity<UserResponseDTO> updateUserById(@PathVariable Long id,
-                                                          @Valid @RequestBody UserUpdateRequestDTO updateRequestDTO,) {
+                                                          @Valid @RequestBody UserUpdateRequestDTO updateRequestDTO) {
         User updatedUser = userWebMapper.updateRequestDTOtoDomain(updateRequestDTO);
         User updated = userService.update(id, updatedUser);
         UserResponseDTO response = userWebMapper.toResponseDTO(updated);
