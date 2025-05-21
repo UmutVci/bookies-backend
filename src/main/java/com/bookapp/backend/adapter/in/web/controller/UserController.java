@@ -1,7 +1,6 @@
 package com.bookapp.backend.adapter.in.web.controller;
 
 import com.bookapp.backend.adapter.in.web.dto.request.UserUpdateRequestDTO;
-import com.bookapp.backend.adapter.out.persistence.adapter.UserRepositoryAdapter;
 import com.bookapp.backend.domain.model.user.User;
 import com.bookapp.backend.domain.ports.in.IUserService;
 import com.bookapp.backend.adapter.in.web.dto.response.UserResponseDTO;
@@ -13,6 +12,7 @@ import org.springframework.hateoas.MediaTypes;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.*;
@@ -42,14 +42,12 @@ public class UserController {
 
     @PutMapping("/{id}")
     @PreAuthorize("#id == authentication.principal.id")
-    public ResponseEntity<UserResponseDTO> updateUserById(@PathVariable Long id, @Valid @RequestBody UserUpdateRequestDTO updateRequestDTO) {
+    public ResponseEntity<UserResponseDTO> updateUserById(@PathVariable Long id,
+                                                          @Valid @RequestBody UserUpdateRequestDTO updateRequestDTO,) {
         User updatedUser = userWebMapper.updateRequestDTOtoDomain(updateRequestDTO);
         User updated = userService.update(id, updatedUser);
         UserResponseDTO response = userWebMapper.toResponseDTO(updated);
 
-        if (!authenticatedUserId.equals(id)) {
-            throw new AccessDeniedException("You are not allowed to modify this user.");
-        }
 
         response.add(linkTo(methodOn(UserController.class).getUserById(id)).withSelfRel());
         response.add(linkTo(methodOn(AuthController.class).logout()).withRel("logout"));
