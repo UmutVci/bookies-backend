@@ -1,11 +1,10 @@
 package com.bookapp.backend.adapter.out.persistence.adapter;
 
 import com.bookapp.backend.adapter.out.persistence.entity.AuthorEntity;
-import com.bookapp.backend.adapter.out.persistence.mapper.IAuthorMapper;
+import com.bookapp.backend.adapter.out.persistence.mapper.AuthorPersistenceMapper;
 import com.bookapp.backend.adapter.out.persistence.repository.IJpaAuthorRepository;
 import com.bookapp.backend.domain.model.book.Author;
 import com.bookapp.backend.domain.ports.out.IAuthorRepository;
-import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
@@ -17,7 +16,7 @@ public class AuthorRepositoryAdapter implements IAuthorRepository {
     @Autowired
     IJpaAuthorRepository iJpaAuthorRepository;
     @Autowired
-    IAuthorMapper iAuthorMapper;
+    AuthorPersistenceMapper iAuthorMapper;
 
     @Override
     public List<Author> findAll() {
