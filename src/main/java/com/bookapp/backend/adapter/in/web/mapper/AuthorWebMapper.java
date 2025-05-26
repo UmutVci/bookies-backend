@@ -1,18 +1,15 @@
 package com.bookapp.backend.adapter.in.web.mapper;
 
 
-import com.bookapp.backend.adapter.in.web.dto.request.AuthorRequestDTO;
-import com.bookapp.backend.adapter.in.web.dto.response.AuthorResponseDTO;
-import com.bookapp.backend.domain.model.base.BaseModel;
+import com.bookapp.backend.adapter.in.web.dto.request.author.AuthorCreateRequestDTO;
+import com.bookapp.backend.adapter.in.web.dto.response.author.AuthorResponseDTO;
 import com.bookapp.backend.domain.model.book.Author;
 import org.springframework.stereotype.Component;
-
-import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.*;
 
 @Component
 public class AuthorWebMapper {
 
-    public Author toDomain(AuthorRequestDTO dto) {
+    public Author toDomain(AuthorCreateRequestDTO dto) {
         return new Author(
                 dto.getId(),
                 dto.getName(),

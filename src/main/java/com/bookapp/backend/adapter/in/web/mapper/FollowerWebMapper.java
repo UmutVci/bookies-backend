@@ -1,7 +1,7 @@
 package com.bookapp.backend.adapter.in.web.mapper;
 
-import com.bookapp.backend.adapter.in.web.dto.request.FollowerRequestDTO;
-import com.bookapp.backend.adapter.in.web.dto.response.FollowerResponseDTO;
+import com.bookapp.backend.adapter.in.web.dto.request.follow.FollowerRequestDTO;
+import com.bookapp.backend.adapter.in.web.dto.response.follow.FollowerResponseDTO;
 import com.bookapp.backend.domain.model.follower.Follower;
 import com.bookapp.backend.domain.model.user.User;
 import org.springframework.stereotype.Component;

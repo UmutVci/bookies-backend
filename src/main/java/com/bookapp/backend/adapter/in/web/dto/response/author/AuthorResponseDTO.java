@@ -1,10 +1,18 @@
-package com.bookapp.backend.adapter.in.web.dto.response;
+package com.bookapp.backend.adapter.in.web.dto.response.author;
 
-import com.bookapp.backend.adapter.in.web.dto.response.common.BaseResponseDTO;
-import lombok.Data;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
-@Data
-public class AuthorResponseDTO extends BaseResponseDTO<AuthorResponseDTO> {
+@Getter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+
+public class AuthorResponseDTO {
+    private Long id;
     private String name;
     private String description;
+    private int bookCount;
 }

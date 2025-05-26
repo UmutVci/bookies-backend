@@ -1,7 +1,7 @@
 package com.bookapp.backend.adapter.out.persistence.mapper;
 
-import com.bookapp.backend.adapter.in.web.dto.request.StatusRequestDTO;
-import com.bookapp.backend.adapter.in.web.dto.response.StatusResponseDTO;
+import com.bookapp.backend.adapter.in.web.dto.request.status.StatusRequestDTO;
+import com.bookapp.backend.adapter.in.web.dto.response.status.StatusResponseDTO;
 import com.bookapp.backend.adapter.out.persistence.entity.StatusEntity;
 import com.bookapp.backend.domain.model.status.Status;
 import org.mapstruct.Mapper;

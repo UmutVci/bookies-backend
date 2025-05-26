@@ -1,7 +1,7 @@
 package com.bookapp.backend.adapter.in.web.mapper;
 
-import com.bookapp.backend.adapter.in.web.dto.request.AuthorBookRequestDTO;
-import com.bookapp.backend.adapter.in.web.dto.response.AuthorBookResponseDTO;
+import com.bookapp.backend.adapter.in.web.dto.request.author.AuthorBookRequestDTO;
+import com.bookapp.backend.adapter.in.web.dto.response.author.AuthorBookResponseDTO;
 import com.bookapp.backend.domain.model.book.Author;
 import com.bookapp.backend.domain.model.book.AuthorBook;
 import com.bookapp.backend.domain.model.book.Book;

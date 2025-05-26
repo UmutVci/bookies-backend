@@ -14,9 +14,15 @@ public class Book extends BaseModel {
     private Author author;
     private String title;
     private String isbn;
+    //Sonradan ben ekledim kontrol edilmeli genel olarak bütün yapılar
+    private String description;
+    private String coverImageUrl;
+    private Integer pageCount;
+    private String publisher;
+    private Integer publishedYear;
 
-    public Book(Long id, String title, String isbn, Author author) {
-        super(id);
+    public Book(String title, String isbn, Author author, String description, String coverImageUrl, Integer pageCount, String publisher, Integer publishedYear) {
+        super(null);
         if (title == null || title.isBlank()) {
             throw new IllegalArgumentException("Buchtitel darf nicht leer sein");
         }
@@ -27,6 +33,12 @@ public class Book extends BaseModel {
         }
         this.isbn = isbn;
         this.author = author;
+
+        this.description = description;
+        this.coverImageUrl = coverImageUrl;
+        this.pageCount = pageCount;
+        this.publisher = publisher;
+        this.publishedYear = publishedYear;
     }
 
     public Book(Long id) {

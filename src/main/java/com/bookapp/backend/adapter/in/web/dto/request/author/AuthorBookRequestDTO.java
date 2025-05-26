@@ -1,12 +1,13 @@
-package com.bookapp.backend.adapter.in.web.dto.request;
+package com.bookapp.backend.adapter.in.web.dto.request.author;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 
-@Data
+@Getter
+@Setter
 public class AuthorBookRequestDTO {
-    private Long id;
+
     @NotNull(message = "Author-ID darf nicht null sein")
     private Long authorId;
 

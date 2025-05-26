@@ -1,7 +1,7 @@
 package com.bookapp.backend.adapter.in.web.mapper;
 
-import com.bookapp.backend.adapter.in.web.dto.request.StatusRequestDTO;
-import com.bookapp.backend.adapter.in.web.dto.response.StatusResponseDTO;
+import com.bookapp.backend.adapter.in.web.dto.request.status.StatusRequestDTO;
+import com.bookapp.backend.adapter.in.web.dto.response.status.StatusResponseDTO;
 import com.bookapp.backend.domain.model.status.Status;
 import com.bookapp.backend.domain.model.user.User;
 import org.springframework.stereotype.Component;

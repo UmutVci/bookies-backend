@@ -1,14 +1,23 @@
-package com.bookapp.backend.adapter.in.web.dto.response;
+package com.bookapp.backend.adapter.in.web.dto.response.comment;
 
-import com.bookapp.backend.adapter.in.web.dto.response.common.BaseResponseDTO;
+import com.bookapp.backend.adapter.in.web.dto.response.book.BookShortResponseDTO;
+import com.bookapp.backend.adapter.in.web.dto.response.user.UserShortResponseDTO;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.time.LocalDateTime;
 
 @Data
-public class CommentResponseDTO extends BaseResponseDTO<CommentResponseDTO> {
-    private Long bookId;
-    private Long userId;
-    private String username;
-    private String bookTitle;
-    private Integer score;
-    private String comment;
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class CommentResponseDTO {
+    private Long id;
+    private String content;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
+    private BookShortResponseDTO book;
+    private UserShortResponseDTO user;
 }

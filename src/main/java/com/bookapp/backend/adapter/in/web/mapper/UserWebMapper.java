@@ -1,9 +1,8 @@
 package com.bookapp.backend.adapter.in.web.mapper;
 
-import com.bookapp.backend.adapter.in.web.dto.request.UserLoginRequestDTO;
-import com.bookapp.backend.adapter.in.web.dto.request.UserUpdateRequestDTO;
-import com.bookapp.backend.adapter.in.web.dto.response.UserRegisterResponseDTO;
-import com.bookapp.backend.adapter.in.web.dto.response.UserResponseDTO;
+import com.bookapp.backend.adapter.in.web.dto.request.user.UserLoginRequestDTO;
+import com.bookapp.backend.adapter.in.web.dto.request.user.UserUpdateRequestDTO;
+import com.bookapp.backend.adapter.in.web.dto.response.user.UserResponseDTO;
 import com.bookapp.backend.domain.model.user.User;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;

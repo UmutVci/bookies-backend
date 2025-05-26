@@ -1,19 +1,24 @@
 package com.bookapp.backend.adapter.in.web.dto.request.comment;
 
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
 @Data
-public class CommentRequestDTO {
-    @NotNull(message = "CommentID muss zugewiesen worden sein")
-    private Long id;
-    @NotNull (message = "UserID muss zugewiesen worden sein")
+public class CommentCreateRequestDTO {
+
+    @NotNull(message = "User-ID darf nicht null sein")
     private Long userId;
-    @NotNull(message = "BookID muss zugewiesen worden sein")
+
+    @NotNull(message = "Book-ID darf nicht null sein")
     private Long bookId;
-    @NotNull(message = "Eine Wert soll eingegeben worden sein")
-    private Integer score;
-    @NotBlank (message = "Kommentar muss eingegeben worden sein")
+
+    @Min(value = 1, message = "Score muss mindestens 1 sein")
+    @Max(value = 10, message = "Score darf maximal 10 sein")
+    private int score;
+
+    @NotBlank(message = "Kommentar darf nicht leer sein")
     private String comment;
 }

@@ -1,9 +1,6 @@
 package com.bookapp.backend.application.service;
 
-import com.bookapp.backend.adapter.in.web.dto.request.UserLoginRequestDTO;
-import com.bookapp.backend.adapter.in.web.dto.request.UserRegisterRequestDTO;
 import com.bookapp.backend.adapter.out.persistence.adapter.UserRepositoryAdapter;
-import com.bookapp.backend.adapter.out.persistence.mapper.IUserMapper;
 import com.bookapp.backend.domain.model.user.User;
 import com.bookapp.backend.domain.ports.in.IAuthService;
 import lombok.RequiredArgsConstructor;

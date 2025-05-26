@@ -1,4 +1,4 @@
-package com.bookapp.backend.adapter.in.web.dto.request;
+package com.bookapp.backend.adapter.in.web.dto.request.status;
 
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
@@ -10,6 +10,4 @@ public class StatusRequestDTO {
     @NotNull(message = "Statusname darf nicht null sein")
     private String statusName;
 
-    @NotNull(message = "User ID darf nicht null sein")
-    private Long userId;
 }

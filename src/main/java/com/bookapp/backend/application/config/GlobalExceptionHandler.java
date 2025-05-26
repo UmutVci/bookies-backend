@@ -1,6 +1,6 @@
 package com.bookapp.backend.application.config;
 
-import com.bookapp.backend.adapter.in.web.dto.response.ErrorResponseDTO;
+import com.bookapp.backend.adapter.in.web.dto.response.common.ErrorResponseDTO;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;

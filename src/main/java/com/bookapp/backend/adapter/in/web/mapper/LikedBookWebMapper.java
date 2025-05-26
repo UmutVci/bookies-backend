@@ -1,7 +1,7 @@
 package com.bookapp.backend.adapter.in.web.mapper;
 
-import com.bookapp.backend.adapter.in.web.dto.request.LikedBookRequestDTO;
-import com.bookapp.backend.adapter.in.web.dto.response.LikedBookResponseDTO;
+import com.bookapp.backend.adapter.in.web.dto.request.follow.LikedBookRequestDTO;
+import com.bookapp.backend.adapter.in.web.dto.response.book.LikedBookResponseDTO;
 import com.bookapp.backend.domain.model.book.Book;
 import com.bookapp.backend.domain.model.follower.LikedBook;
 import com.bookapp.backend.domain.model.user.User;

@@ -1,9 +1,9 @@
 package com.bookapp.backend.adapter.in.web.controller;
 
-import com.bookapp.backend.adapter.in.web.dto.request.UserUpdateRequestDTO;
+import com.bookapp.backend.adapter.in.web.dto.request.user.UserUpdateRequestDTO;
 import com.bookapp.backend.domain.model.user.User;
 import com.bookapp.backend.domain.ports.in.IUserService;
-import com.bookapp.backend.adapter.in.web.dto.response.UserResponseDTO;
+import com.bookapp.backend.adapter.in.web.dto.response.user.UserResponseDTO;
 import com.bookapp.backend.adapter.in.web.mapper.UserWebMapper;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.Valid;

@@ -1,7 +1,7 @@
 package com.bookapp.backend.adapter.in.web.mapper;
 
-import com.bookapp.backend.adapter.in.web.dto.request.ListRequestDTO;
-import com.bookapp.backend.adapter.in.web.dto.response.ListResponseDTO;
+import com.bookapp.backend.adapter.in.web.dto.request.list.ListCreateRequestDTO;
+import com.bookapp.backend.adapter.in.web.dto.response.list.ListResponseDTO;
 import com.bookapp.backend.domain.model.user.User;
 import org.springframework.stereotype.Component;
 import com.bookapp.backend.domain.model.list.List;
@@ -10,7 +10,7 @@ import com.bookapp.backend.domain.model.list.List;
 @Component
 public class ListWebMapper {
 
-    public List toDomain(ListRequestDTO dto) {
+    public List toDomain(ListCreateRequestDTO dto) {
         return new List(
                 dto.getId(),
                 new User(dto.getUserId()),

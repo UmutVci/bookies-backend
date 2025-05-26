@@ -1,7 +1,8 @@
 package com.bookapp.backend.adapter.in.web.mapper;
 
-import com.bookapp.backend.adapter.in.web.dto.request.BookRequestDTO;
-import com.bookapp.backend.adapter.in.web.dto.response.BookResponseDTO;
+import com.bookapp.backend.adapter.in.web.dto.request.book.*;
+import com.bookapp.backend.adapter.in.web.dto.response.
+import com.bookapp.backend.adapter.in.web.dto.response.book.BookResponseDTO;
 import com.bookapp.backend.domain.model.book.Author;
 import com.bookapp.backend.domain.model.book.Book;
 import org.springframework.stereotype.Component;

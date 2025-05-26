@@ -1,10 +1,10 @@
 package com.bookapp.backend.adapter.in.web.controller;
 
-import com.bookapp.backend.adapter.in.web.dto.request.CommentRequestDTO;
+import com.bookapp.backend.adapter.in.web.dto.request.comment.CommentCreateRequestDTO;
 import com.bookapp.backend.domain.model.book.Comment;
 import com.bookapp.backend.domain.model.user.User;
 import com.bookapp.backend.domain.ports.in.ICommentService;
-import com.bookapp.backend.adapter.in.web.dto.response.CommentResponseDTO;
+import com.bookapp.backend.adapter.in.web.dto.response.comment.CommentResponseDTO;
 import com.bookapp.backend.adapter.in.web.mapper.CommentWebMapper;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.Valid;
@@ -33,14 +33,14 @@ public class CommentController {
 
         CommentResponseDTO response = commentWebMapper.toResponseDto(comment);
         response.add(linkTo(methodOn(CommentController.class).getCommentById(id)).withSelfRel());
-        response.add(linkTo(methodOn(CommentController.class).updateCommentById(id, new CommentRequestDTO())).withRel("update"));
+        response.add(linkTo(methodOn(CommentController.class).updateCommentById(id, new CommentCreateRequestDTO())).withRel("update"));
         response.add(linkTo(methodOn(AuthController.class).logout()).withRel("logout"));
 
         return ResponseEntity.ok(response);
     }
     @PostMapping
     public ResponseEntity<CommentResponseDTO> createComment(
-            @Valid @RequestBody CommentRequestDTO createRequestDTO,
+            @Valid @RequestBody CommentCreateRequestDTO createRequestDTO,
             @AuthenticationPrincipal User userDetails) {
 
         Comment comment = commentWebMapper.toDomain(createRequestDTO);
@@ -61,7 +61,7 @@ public class CommentController {
     @PutMapping("/{id}")
     @PreAuthorize("@commentSecurity.isCommentOwner(#id, authentication.principal.id)")
     public ResponseEntity<CommentResponseDTO> updateCommentById(@PathVariable Long id,
-                                                                @Valid @RequestBody CommentRequestDTO updateRequestDTO) {
+                                                                @Valid @RequestBody CommentCreateRequestDTO updateRequestDTO) {
         Comment updatedComment = commentWebMapper.toDomain(updateRequestDTO);
         Comment updated = commentService.update(id, updatedComment);
         CommentResponseDTO response = commentWebMapper.toResponseDto(updated);

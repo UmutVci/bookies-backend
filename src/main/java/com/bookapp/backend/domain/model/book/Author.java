@@ -32,5 +32,6 @@ public class Author extends BaseModel {
         if (newDesc == null) {
             throw new IllegalArgumentException("Beschreibung darf nicht null sein");
         }
+        this.description = newDesc;
     }
 }

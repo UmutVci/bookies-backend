@@ -1,7 +1,7 @@
 package com.bookapp.backend.adapter.in.web.mapper;
 
-import com.bookapp.backend.adapter.in.web.dto.request.CommentRequestDTO;
-import com.bookapp.backend.adapter.in.web.dto.response.CommentResponseDTO;
+import com.bookapp.backend.adapter.in.web.dto.request.comment.CommentCreateRequestDTO;
+import com.bookapp.backend.adapter.in.web.dto.response.comment.CommentResponseDTO;
 import com.bookapp.backend.domain.model.book.Book;
 import com.bookapp.backend.domain.model.book.Comment;
 import com.bookapp.backend.domain.model.user.User;
@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class CommentWebMapper {
 
-    public Comment toDomain(CommentRequestDTO dto) {
+    public Comment toDomain(CommentCreateRequestDTO dto) {
         return new Comment(
                 dto.getId(),
                 new User(dto.getUserId()),

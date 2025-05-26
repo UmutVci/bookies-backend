@@ -1,11 +1,9 @@
-package com.bookapp.backend.adapter.in.web.dto.request;
+package com.bookapp.backend.adapter.in.web.dto.request.user;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
-import lombok.Getter;
-import lombok.Setter;
 
 @Data
 public class UserRegisterRequestDTO {

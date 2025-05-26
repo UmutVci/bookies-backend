@@ -1,12 +1,11 @@
 package com.bookapp.backend.adapter.in.web.mapper;
 
-import com.bookapp.backend.adapter.in.web.dto.request.BooksStatusRequestDTO;
-import com.bookapp.backend.adapter.in.web.dto.response.BooksStatusResponseDTO;
+import com.bookapp.backend.adapter.in.web.dto.request.status.BooksStatusRequestDTO;
+import com.bookapp.backend.adapter.in.web.dto.response.book.BooksStatusResponseDTO;
 import com.bookapp.backend.domain.model.book.Book;
 import com.bookapp.backend.domain.model.status.BooksStatus;
 import com.bookapp.backend.domain.model.status.Status;
 import com.bookapp.backend.domain.model.user.User;
-import lombok.Lombok;
 import org.springframework.stereotype.Component;
 
 @Component
