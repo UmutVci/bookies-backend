@@ -1,6 +1,5 @@
 package com.bookapp.backend.adapter.out.persistence.entity;
 
-import com.bookapp.backend.domain.model.id.BooksStatusId;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
@@ -12,16 +11,14 @@ import lombok.experimental.SuperBuilder;
 @NoArgsConstructor
 @AllArgsConstructor
 @SuperBuilder
-public class BooksStatusEntity extends BaseEntity<BooksStatusId> {
+public class BooksStatusEntity extends BaseEntity<Long> {
 
-    @MapsId("userId")
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id", insertable = false, updatable = false)
+    @JoinColumn(name = "user_id")
     private UserEntity user;
 
-    @MapsId("bookId")
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "book_id", insertable = false, updatable = false)
+    @JoinColumn(name = "book_id")
     private BookEntity book;
 
     @ManyToOne(fetch = FetchType.LAZY)

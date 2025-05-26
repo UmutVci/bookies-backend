@@ -1,7 +1,6 @@
 package com.bookapp.backend.adapter.out.persistence.adapter;
 
 import com.bookapp.backend.adapter.out.persistence.entity.LikedBookEntity;
-import com.bookapp.backend.adapter.out.persistence.mapper.ILikedBookMapper;
 import com.bookapp.backend.adapter.out.persistence.repository.IJpaLikedBookRepository;
 import com.bookapp.backend.domain.model.follower.LikedBook;
 import com.bookapp.backend.domain.model.id.LikedBookId;

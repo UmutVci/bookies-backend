@@ -1,6 +1,7 @@
 package com.bookapp.backend.domain.model.book;
 
 import com.bookapp.backend.domain.model.base.BaseModel;
+import com.bookapp.backend.domain.model.id.AuthorBookId;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;

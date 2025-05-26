@@ -1,7 +1,6 @@
 package com.bookapp.backend.adapter.out.persistence.adapter;
 
 import com.bookapp.backend.adapter.out.persistence.entity.BookEntity;
-import com.bookapp.backend.adapter.out.persistence.mapper.IBookMapper;
 import com.bookapp.backend.adapter.out.persistence.repository.IJpaBookRepository;
 import com.bookapp.backend.domain.model.book.Book;
 import com.bookapp.backend.domain.ports.out.IBookRepository;

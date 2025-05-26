@@ -17,4 +17,8 @@ public class StatusEntity extends BaseEntity<Long> {
 
     @Column(name = "sort_order")
     private Integer sortOrder;
+
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private UserEntity user;
 }

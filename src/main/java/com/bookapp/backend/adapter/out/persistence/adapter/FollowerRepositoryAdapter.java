@@ -1,7 +1,6 @@
 package com.bookapp.backend.adapter.out.persistence.adapter;
 
 import com.bookapp.backend.adapter.out.persistence.entity.FollowerEntity;
-import com.bookapp.backend.adapter.out.persistence.mapper.IFollowerMapper;
 import com.bookapp.backend.adapter.out.persistence.repository.IJpaFollowerRepository;
 import com.bookapp.backend.domain.model.follower.Follower;
 import com.bookapp.backend.domain.ports.out.IFollowerRepository;

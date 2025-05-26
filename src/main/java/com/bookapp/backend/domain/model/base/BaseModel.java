@@ -1,5 +1,6 @@
 package com.bookapp.backend.domain.model.base;
 
+import com.bookapp.backend.domain.model.id.AuthorBookId;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -17,7 +18,5 @@ public abstract class BaseModel {
         this.id = id;
     }
 
-    public Long getId() {
-        return id;
-    }
+
 }

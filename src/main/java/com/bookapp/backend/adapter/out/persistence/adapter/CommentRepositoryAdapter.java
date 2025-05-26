@@ -1,7 +1,7 @@
 package com.bookapp.backend.adapter.out.persistence.adapter;
 
 import com.bookapp.backend.adapter.out.persistence.entity.CommentEntity;
-import com.bookapp.backend.adapter.out.persistence.mapper.ICommentMapper;
+import com.bookapp.backend.adapter.out.persistence.mapper.CommentPersistenceMapper;
 import com.bookapp.backend.adapter.out.persistence.repository.IJpaCommentRepository;
 import com.bookapp.backend.domain.model.book.Comment;
 import com.bookapp.backend.domain.ports.out.ICommentRepository;
@@ -17,7 +17,7 @@ public class CommentRepositoryAdapter implements ICommentRepository {
     @Autowired
     private IJpaCommentRepository iJpaCommentRepository;
     @Autowired
-    private ICommentMapper iCommentMapper;
+    private CommentPersistenceMapper iCommentMapper;
 
     @Override
     public List<Comment> findAll() {

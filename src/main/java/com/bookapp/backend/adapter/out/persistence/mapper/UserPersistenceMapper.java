@@ -6,23 +6,29 @@ import com.bookapp.backend.domain.model.user.User;
 import org.springframework.stereotype.Component;
 
 @Component
-public class IUserMapper {
+public class UserPersistenceMapper {
+    public UserEntity toEntity(User user) {
+        if (user == null) return null;
 
-    public UserEntity modelToEntity(User user) {
         UserEntity entity = new UserEntity();
-
         entity.setId(user.getId());
         entity.setUsername(user.getUsername());
-        entity.setMail(user.getEmail() != null ? user.getEmail() : null);
+        entity.setMail(user.getEmail());
         entity.setPassword(user.getPassword());
         entity.setBirthdayDate(user.getBirthdayDate());
-        entity.setFollowersCount(user.getFollowersCount() != null ? user.getFollowersCount().getValue() : 0);
-        entity.setFollowedPersonCount(user.getFollowingCount() != null ? user.getFollowingCount().getValue() : 0);
-
+        entity.setFollowersCount(
+                user.getFollowersCount() != null ? user.getFollowersCount().getValue() : 0
+        );
+        entity.setFollowedPersonCount(
+                user.getFollowingCount() != null ? user.getFollowingCount().getValue() : 0
+        );
         return entity;
     }
 
-    public User entityToModel(UserEntity entity) {
+    // Entity -> Domain
+    public User toDomain(UserEntity entity) {
+        if (entity == null) return null;
+
         return new User(
                 entity.getId(),
                 entity.getUsername(),
