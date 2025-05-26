@@ -1,8 +1,7 @@
 package com.bookapp.backend.adapter.in.web.dto.response;
 
-import lombok.Builder;
+import com.bookapp.backend.adapter.in.web.dto.response.common.BaseResponseDTO;
 import lombok.Data;
-import org.springframework.hateoas.RepresentationModel;
 
 @Data
 public class UserRegisterResponseDTO extends BaseResponseDTO<UserRegisterResponseDTO> {

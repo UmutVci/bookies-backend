@@ -1,4 +1,4 @@
-package com.bookapp.backend.adapter.in.web.dto.request;
+package com.bookapp.backend.adapter.in.web.dto.request.book;
 
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;

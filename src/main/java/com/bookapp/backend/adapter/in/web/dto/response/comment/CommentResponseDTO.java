@@ -1,7 +1,6 @@
 package com.bookapp.backend.adapter.in.web.dto.response;
 
-import com.bookapp.backend.domain.model.book.Book;
-import com.bookapp.backend.domain.model.book.Comment;
+import com.bookapp.backend.adapter.in.web.dto.response.common.BaseResponseDTO;
 import lombok.Data;
 
 @Data

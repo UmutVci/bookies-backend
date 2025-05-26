@@ -1,6 +1,6 @@
 package com.bookapp.backend.adapter.in.web.dto.response;
 
-import com.bookapp.backend.domain.model.follower.LikedBook;
+import com.bookapp.backend.adapter.in.web.dto.response.common.BaseResponseDTO;
 import lombok.Data;
 
 @Data

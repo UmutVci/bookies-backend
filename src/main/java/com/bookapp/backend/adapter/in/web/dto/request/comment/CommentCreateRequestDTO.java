@@ -1,4 +1,4 @@
-package com.bookapp.backend.adapter.in.web.dto.request;
+package com.bookapp.backend.adapter.in.web.dto.request.comment;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
