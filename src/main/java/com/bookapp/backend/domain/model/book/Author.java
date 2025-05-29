@@ -5,9 +5,11 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 import lombok.EqualsAndHashCode;
+import lombok.experimental.SuperBuilder;
 
 @Setter
 @Getter
+@SuperBuilder
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
 public class Author extends BaseModel {
@@ -27,6 +29,7 @@ public class Author extends BaseModel {
     public Author(Long id) {
         super(id);
     }
+
 
     public void updateDescription(String newDesc) {
         if (newDesc == null) {

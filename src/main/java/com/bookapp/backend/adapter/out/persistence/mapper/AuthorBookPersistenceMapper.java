@@ -1,8 +1,8 @@
 package com.bookapp.backend.adapter.out.persistence.mapper;
 
 import com.bookapp.backend.adapter.out.persistence.entity.AuthorBookEntity;
-import com.bookapp.backend.domain.model.id.AuthorBookId;
 import com.bookapp.backend.domain.model.book.AuthorBook;
+import com.bookapp.backend.domain.model.id.AuthorBookId;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -15,11 +15,10 @@ public class AuthorBookPersistenceMapper {
 
     public AuthorBook toDomain(AuthorBookEntity entity) {
         if (entity == null) return null;
+        Long id = entity.getId().getBookId();
+
         return new AuthorBook(
-                new AuthorBookId(
-                         entity.getId().getAuthorId(),
-                        entity.getId().getBookId()
-                ),
+                id,
                 authorMapper.toDomain(entity.getAuthor()),
                 bookMapper.toDomain(entity.getBook())
         );
@@ -27,6 +26,7 @@ public class AuthorBookPersistenceMapper {
 
     public AuthorBookEntity toEntity(AuthorBook domain) {
         if (domain == null) return null;
+
         AuthorBookEntity entity = new AuthorBookEntity();
         entity.setId(new AuthorBookId(
                 domain.getAuthor().getId(),

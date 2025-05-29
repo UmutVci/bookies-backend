@@ -4,6 +4,8 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import lombok.*;
+import lombok.experimental.SuperBuilder;
+
 import java.time.LocalDate;
 
 @Entity
@@ -11,7 +13,7 @@ import java.time.LocalDate;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
+@SuperBuilder
 @Table(name = "users")
 public class UserEntity extends BaseEntity<Long> {
 
@@ -19,7 +21,7 @@ public class UserEntity extends BaseEntity<Long> {
     private String username;
 
     @Column( unique = true)
-    private String mail;
+    private String email;
 
     @Column()
     private String password;

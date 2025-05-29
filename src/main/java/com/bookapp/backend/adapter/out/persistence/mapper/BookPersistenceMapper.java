@@ -17,7 +17,7 @@ public class BookPersistenceMapper {
                 entity.getId(),
                 entity.getTitle(),
                 entity.getIsbn(),
-                authorMapper.toDomain(entity.getAuthor()) // ✔ doğru yazar
+                authorMapper.toDomain(entity.getAuthor())
         );
     }
 
@@ -27,7 +27,7 @@ public class BookPersistenceMapper {
         entity.setId(domain.getId());
         entity.setTitle(domain.getTitle());
         entity.setIsbn(domain.getIsbn());
-        entity.setAuthor(authorMapper.toEntity(domain.getAuthor())); // ✔ set etmeyi unutma
+        entity.setAuthor(authorMapper.toEntity(domain.getAuthor()));
         return entity;
     }
 }

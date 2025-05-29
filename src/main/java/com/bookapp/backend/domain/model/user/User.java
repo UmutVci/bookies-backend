@@ -3,6 +3,7 @@ package com.bookapp.backend.domain.model.user;
 import com.bookapp.backend.domain.model.base.BaseModel;
 import com.bookapp.backend.domain.model.base.NonNegativeInteger;
 import lombok.*;
+import lombok.experimental.SuperBuilder;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -13,6 +14,7 @@ import java.util.List;
 
 @Setter
 @Getter
+@SuperBuilder
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
 public class User extends BaseModel implements UserDetails {
