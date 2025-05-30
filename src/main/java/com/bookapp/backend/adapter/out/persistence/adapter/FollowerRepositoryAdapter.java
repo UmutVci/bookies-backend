@@ -1,49 +1,46 @@
 package com.bookapp.backend.adapter.out.persistence.adapter;
-
 import com.bookapp.backend.adapter.out.persistence.entity.FollowerEntity;
+import com.bookapp.backend.adapter.out.persistence.mapper.FollowerPersistenceMapper;
 import com.bookapp.backend.adapter.out.persistence.repository.IJpaFollowerRepository;
 import com.bookapp.backend.domain.model.follower.Follower;
 import com.bookapp.backend.domain.ports.out.IFollowerRepository;
 import com.bookapp.backend.domain.model.id.FollowerId;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 
 @Repository
+@RequiredArgsConstructor
 public class FollowerRepositoryAdapter implements IFollowerRepository {
 
-    @Autowired
-    private IJpaFollowerRepository iJpaFollowerRepository;
-
-    @Autowired
-    private IFollowerMapper iFollowerMapper;
+    private final IJpaFollowerRepository jpaFollowerRepository;
+    private final FollowerPersistenceMapper followerMapper;
 
     @Override
     public List<Follower> findAll() {
-        return iJpaFollowerRepository
-                .findAll()
-                .stream()
-                .map(iFollowerMapper::entityToModel)
+        return jpaFollowerRepository.findAll().stream()
+                .map(followerMapper::toDomain)
                 .toList();
     }
 
     @Override
     public Optional<Follower> findById(FollowerId id) {
-        return iJpaFollowerRepository.findById(id).map(iFollowerMapper::entityToModel);
+        return jpaFollowerRepository.findById(id)
+                .map(followerMapper::toDomain);
     }
 
     @Override
     public Follower save(Follower follower) {
-        FollowerEntity entity = iFollowerMapper.modelToEntity(follower);
-        FollowerEntity saved = iJpaFollowerRepository.save(entity);
-        return iFollowerMapper.entityToModel(saved);
+        FollowerEntity entity = followerMapper.toEntity(follower);
+        FollowerEntity saved = jpaFollowerRepository.save(entity);
+        return followerMapper.toDomain(saved);
     }
 
     @Override
     public void deleteById(FollowerId id) {
-        iJpaFollowerRepository.deleteById(id);
+        jpaFollowerRepository.deleteById(id);
     }
 
     @Override
@@ -52,4 +49,3 @@ public class FollowerRepositoryAdapter implements IFollowerRepository {
         return null;
     }
 }
-

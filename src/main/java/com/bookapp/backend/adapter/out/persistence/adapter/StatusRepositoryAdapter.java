@@ -1,44 +1,41 @@
 package com.bookapp.backend.adapter.out.persistence.adapter;
-
 import com.bookapp.backend.adapter.out.persistence.entity.StatusEntity;
-import com.bookapp.backend.adapter.out.persistence.mapper.IStatusMapper;
+import com.bookapp.backend.adapter.out.persistence.mapper.StatusPersistenceMapper;
 import com.bookapp.backend.adapter.out.persistence.repository.IJpaStatusRepository;
 import com.bookapp.backend.domain.model.status.Status;
 import com.bookapp.backend.domain.ports.out.IStatusRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 
 @Repository
+@RequiredArgsConstructor
 public class StatusRepositoryAdapter implements IStatusRepository {
 
-    @Autowired
-    private IJpaStatusRepository iJpaStatusRepository;
-
-    @Autowired
-    private IStatusMapper iStatusMapper;
+    private final IJpaStatusRepository iJpaStatusRepository;
+    private final StatusPersistenceMapper statusMapper;
 
     @Override
     public List<Status> findAll() {
         return iJpaStatusRepository
                 .findAll()
                 .stream()
-                .map(iStatusMapper::entityToModel)
+                .map(statusMapper::toDomain)
                 .toList();
     }
 
     @Override
     public Optional<Status> findById(Long aLong) {
-        return iJpaStatusRepository.findById(aLong).map(iStatusMapper::entityToModel);
+        return iJpaStatusRepository.findById(aLong).map(statusMapper::toDomain);
     }
 
     @Override
     public Status save(Status entity) {
-        StatusEntity statusEntity = iStatusMapper.modelToEntity(entity);
+        StatusEntity statusEntity = statusMapper.toEntity(entity);
         StatusEntity savedEntity = iJpaStatusRepository.save(statusEntity);
-        return iStatusMapper.entityToModel(savedEntity);
+        return statusMapper.toDomain(savedEntity);
     }
 
     @Override
