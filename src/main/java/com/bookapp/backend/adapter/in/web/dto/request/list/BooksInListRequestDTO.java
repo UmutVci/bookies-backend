@@ -11,4 +11,6 @@ public class BooksInListRequestDTO {
 
     @NotNull(message = "BookID muss zugewiesen worden sein")
     private long bookId;
+
+    private Integer orderInList;
 }

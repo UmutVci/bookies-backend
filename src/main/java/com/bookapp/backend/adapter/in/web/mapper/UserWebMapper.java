@@ -3,6 +3,7 @@ package com.bookapp.backend.adapter.in.web.mapper;
 import com.bookapp.backend.adapter.in.web.dto.request.user.UserLoginRequestDTO;
 import com.bookapp.backend.adapter.in.web.dto.request.user.UserUpdateRequestDTO;
 import com.bookapp.backend.adapter.in.web.dto.response.user.UserResponseDTO;
+import com.bookapp.backend.adapter.in.web.dto.response.user.UserShortResponseDTO;
 import com.bookapp.backend.domain.model.user.User;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -14,21 +15,26 @@ public class UserWebMapper {
     private final PasswordEncoder passwordEncoder;
 
     public User toDomain(UserLoginRequestDTO dto) {
-        return new User(
-                dto.getUsername(),
-                null,
-                dto.getPassword(),
-                null
-        );
+        User user = new User();
+        user.setUsername(dto.getUsername());
+        user.setPassword(dto.getPassword());
+        return user;
     }
 
-    public User updateRequestDTOtoDomain(UserUpdateRequestDTO dto){
-        return new User(
-                dto.getUsername(),
-                dto.getEmail(),
-                passwordEncoder.encode(dto.getPassword()),
-                dto.getBirthdayDate()
-        );
+    public User updateRequestDTOtoDomain(UserUpdateRequestDTO dto) {
+        User user = new User();
+        user.setUsername(dto.getUsername());
+        user.setEmail(dto.getEmail());
+        user.setPassword(passwordEncoder.encode(dto.getPassword()));
+        user.setBirthdayDate(dto.getBirthdayDate());
+        return user;
+    }
+
+    public UserShortResponseDTO toShortDto(User user) {
+        UserShortResponseDTO dto = new UserShortResponseDTO();
+        dto.setId(user.getId());
+        dto.setUsername(user.getUsername());
+        return dto;
     }
 
     public UserResponseDTO toResponseDTO(User user) {

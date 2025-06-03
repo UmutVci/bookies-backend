@@ -12,5 +12,4 @@ import lombok.NoArgsConstructor;
 public class ListShortResponseDTO {
     private Long id;
     private String title;
-    private int bookCount;
 }

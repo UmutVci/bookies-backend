@@ -14,13 +14,12 @@ public class UserWebLoginMapper {
     private final PasswordEncoder passwordEncoder;
 
     public User toDomain(UserLoginRequestDTO dto) {
-        return new User(
-                dto.getUsername(),
-                null,
-                passwordEncoder.encode(dto.getPassword()),
-                null
-        );
+        User user = new User();
+        user.setUsername(dto.getUsername());
+        user.setPassword(passwordEncoder.encode(dto.getPassword()));
+        return user;
     }
+
     public UserLoginResponseDTO toLoginResponseDto(User user, String jwtToken) {
         UserLoginResponseDTO dto = new UserLoginResponseDTO();
         dto.setId(user.getId());

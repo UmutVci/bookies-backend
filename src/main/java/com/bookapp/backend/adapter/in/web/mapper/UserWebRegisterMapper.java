@@ -10,13 +10,17 @@ import org.springframework.stereotype.Component;
 @Component
 @RequiredArgsConstructor
 public class UserWebRegisterMapper {
+
+    private final PasswordEncoder passwordEncoder;
+
     public User toDomain(UserRegisterRequestDTO dto) {
-        return new User(
+        User user = new User(
                 dto.getUsername(),
                 dto.getEmail(),
                 passwordEncoder.encode(dto.getPassword()),
                 null
         );
+        return user;
     }
 
     public UserRegisterResponseDTO toRegisterResponseDto(User user) {
@@ -27,8 +31,4 @@ public class UserWebRegisterMapper {
 
         return dto;
     }
-
-    private final PasswordEncoder passwordEncoder;
-
-
 }

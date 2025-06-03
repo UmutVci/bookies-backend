@@ -2,10 +2,8 @@ package com.bookapp.backend.domain.model.list;
 
 import com.bookapp.backend.domain.model.base.BaseModel;
 import com.bookapp.backend.domain.model.user.User;
-import lombok.Getter;
-import lombok.Setter;
-import lombok.ToString;
-import lombok.EqualsAndHashCode;
+import jakarta.validation.constraints.NotNull;
+import lombok.*;
 
 import java.util.Objects;
 
@@ -13,6 +11,8 @@ import java.util.Objects;
 @Getter
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
+@NoArgsConstructor
+@AllArgsConstructor
 public class List extends BaseModel {
 
     private User user;
@@ -27,8 +27,7 @@ public class List extends BaseModel {
         this.name = name;
     }
 
-    public List(Long id) {
-        super(id);
+    public List(@NotNull(message = "ListID muss zugewiesen worden sein") long listId) {
     }
 
     public void rename(String newName) {

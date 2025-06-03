@@ -1,7 +1,7 @@
 package com.bookapp.backend.adapter.in.web.mapper;
 
 import com.bookapp.backend.adapter.in.web.dto.request.author.AuthorBookRequestDTO;
-import com.bookapp.backend.adapter.in.web.dto.response.author.AuthorBookResponseDTO;
+import com.bookapp.backend.adapter.in.web.dto.response.author.AuthorBookSimpleResponseDTO;
 import com.bookapp.backend.domain.model.book.Author;
 import com.bookapp.backend.domain.model.book.AuthorBook;
 import com.bookapp.backend.domain.model.book.Book;
@@ -11,15 +11,14 @@ import org.springframework.stereotype.Component;
 public class AuthorBookWebMapper {
 
     public AuthorBook toDomain(AuthorBookRequestDTO dto) {
-        return new AuthorBook(
-                dto.getId(),
-                new Author(dto.getAuthorId()),
-                new Book(dto.getBookId())
-        );
+        AuthorBook entity = new AuthorBook();
+        entity.setAuthor(new Author(dto.getAuthorId()));
+        entity.setBook(new Book(dto.getBookId()));
+        return entity;
     }
 
-    public AuthorBookResponseDTO toResponseDto(AuthorBook entity) {
-        AuthorBookResponseDTO dto = new AuthorBookResponseDTO();
+    public AuthorBookSimpleResponseDTO toResponseDto(AuthorBook entity) {
+        AuthorBookSimpleResponseDTO dto = new AuthorBookSimpleResponseDTO();
         dto.setId(entity.getId());
         dto.setCreatedAt(entity.getCreatedAt());
         dto.setUpdatedAt(entity.getUpdatedAt());
@@ -27,4 +26,5 @@ public class AuthorBookWebMapper {
         dto.setBookId(entity.getBook().getId());
         return dto;
     }
+
 }

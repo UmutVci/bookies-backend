@@ -1,5 +1,7 @@
 package com.bookapp.backend.adapter.in.web.dto.response.book;
 
+import com.bookapp.backend.adapter.in.web.dto.response.author.AuthorResponseDTO;
+import com.bookapp.backend.adapter.in.web.dto.response.common.BaseResponseDTO;
 import com.bookapp.backend.adapter.in.web.dto.response.list.ListShortResponseDTO;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -10,10 +12,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class BooksInListResponseDTO {
-    private Long id;
+public class BooksInListResponseDTO extends BaseResponseDTO<BooksInListResponseDTO> {
     private BookShortResponseDTO book;
     private ListShortResponseDTO list;
-    private String note;
     private Integer orderInList;
 }

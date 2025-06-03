@@ -3,10 +3,7 @@ package com.bookapp.backend.domain.model.follower;
 import com.bookapp.backend.domain.model.base.BaseModel;
 import com.bookapp.backend.domain.model.book.Book;
 import com.bookapp.backend.domain.model.user.User;
-import lombok.Getter;
-import lombok.Setter;
-import lombok.ToString;
-import lombok.EqualsAndHashCode;
+import lombok.*;
 
 import java.util.Objects;
 
@@ -14,10 +11,12 @@ import java.util.Objects;
 @Getter
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
+@NoArgsConstructor
+@AllArgsConstructor
 public class LikedBook extends BaseModel {
 
-    private final User user;
-    private final Book book;
+    private User user;
+    private Book book;
 
     public LikedBook(Long id, User user, Book book) {
         super(id);

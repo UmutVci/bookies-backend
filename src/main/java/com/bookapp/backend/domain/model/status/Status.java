@@ -2,37 +2,38 @@ package com.bookapp.backend.domain.model.status;
 
 import com.bookapp.backend.domain.model.base.BaseModel;
 import com.bookapp.backend.domain.model.user.User;
-import lombok.Getter;
-import lombok.Setter;
-import lombok.ToString;
-import lombok.EqualsAndHashCode;
+import jakarta.validation.constraints.NotNull;
+import lombok.*;
 
 @Setter
 @Getter
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
+@NoArgsConstructor
+@AllArgsConstructor
+
 public class Status extends BaseModel {
 
-    private String name;
+    private String status;
     private User user;
 
-    public Status(Long id, String name, User user) {
+    public Status(Long id, String status, User user) {
         super(id);
-        if (name == null || name.isBlank()) {
+        if (status == null || status.isBlank()) {
             throw new IllegalArgumentException("Statusname darf nicht leer sein");
         }
-        this.name = name;
+        this.status = status;
         this.user = user;
     }
 
-    public Status(Long id) {
-        super(id);
+    public Status(@NotNull(message = "StatusID muss zugewiesen worden sein") Long statusId) {
     }
+
 
     public void rename(String newName) {
         if (newName == null || newName.isBlank()) {
             throw new IllegalArgumentException("Statusname darf nicht leer sein");
         }
-        this.name = newName;
+        this.status = newName;
     }
 }

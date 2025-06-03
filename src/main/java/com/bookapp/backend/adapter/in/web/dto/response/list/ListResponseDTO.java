@@ -1,26 +1,19 @@
 package com.bookapp.backend.adapter.in.web.dto.response.list;
 
 import com.bookapp.backend.adapter.in.web.dto.response.book.BookShortResponseDTO;
+import com.bookapp.backend.adapter.in.web.dto.response.common.BaseResponseDTO;
 import com.bookapp.backend.adapter.in.web.dto.response.user.UserShortResponseDTO;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class ListResponseDTO {
-    private Long id;
+public class ListResponseDTO extends BaseResponseDTO<ListResponseDTO> {
     private String title;
-    private String description;
-    private boolean isPublic;
-    private LocalDateTime createdAt;
-    private LocalDateTime updatedAt;
     private UserShortResponseDTO owner;
     private List<BookShortResponseDTO> books;
 }

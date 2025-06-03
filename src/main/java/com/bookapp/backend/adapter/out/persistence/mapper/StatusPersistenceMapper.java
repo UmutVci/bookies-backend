@@ -24,7 +24,7 @@ public class StatusPersistenceMapper {
         if (domain == null) return null;
         StatusEntity entity = new StatusEntity();
         entity.setId(domain.getId());
-        entity.setName(domain.getName());
+        entity.setName(domain.getStatus());
         entity.setUser(userMapper.toEntity(domain.getUser()));
         return entity;
     }

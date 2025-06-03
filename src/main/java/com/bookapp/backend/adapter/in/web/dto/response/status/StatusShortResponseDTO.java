@@ -12,5 +12,5 @@ import lombok.NoArgsConstructor;
 @Builder
 public class StatusShortResponseDTO {
     private Long id;
-    private Status status;
+    private String status;
 }

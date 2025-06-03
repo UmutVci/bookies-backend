@@ -13,7 +13,7 @@ public class UserPersistenceMapper {
         UserEntity entity = new UserEntity();
         entity.setId(user.getId());
         entity.setUsername(user.getUsername());
-        entity.setMail(user.getEmail());
+        entity.setEmail(user.getEmail());
         entity.setPassword(user.getPassword());
         entity.setBirthdayDate(user.getBirthdayDate());
         entity.setFollowersCount(
@@ -32,7 +32,7 @@ public class UserPersistenceMapper {
         return new User(
                 entity.getId(),
                 entity.getUsername(),
-                entity.getMail(),
+                entity.getEmail(),
                 entity.getPassword(),
                 entity.getBirthdayDate(),
                 new NonNegativeInteger(entity.getFollowersCount()),

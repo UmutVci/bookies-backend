@@ -17,6 +17,8 @@ import java.util.List;
 @SuperBuilder
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
+@NoArgsConstructor
+@AllArgsConstructor
 public class User extends BaseModel implements UserDetails {
 
     private String username;

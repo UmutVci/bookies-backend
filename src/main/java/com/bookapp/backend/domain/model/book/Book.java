@@ -1,10 +1,8 @@
 package com.bookapp.backend.domain.model.book;
 
 import com.bookapp.backend.domain.model.base.BaseModel;
-import lombok.Getter;
-import lombok.Setter;
-import lombok.ToString;
-import lombok.EqualsAndHashCode;
+import com.bookapp.backend.domain.model.status.Status;
+import lombok.*;
 import lombok.experimental.SuperBuilder;
 
 @Setter
@@ -12,8 +10,11 @@ import lombok.experimental.SuperBuilder;
 @SuperBuilder
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
+@AllArgsConstructor
+@NoArgsConstructor
 public class Book extends BaseModel {
     private Author author;
+    private Status status;
     private String title;
     private String isbn;
     //Sonradan ben ekledim kontrol edilmeli genel olarak bütün yapılar
@@ -23,7 +24,7 @@ public class Book extends BaseModel {
     private String publisher;
     private Integer publishedYear;
 
-    public Book(String title, String isbn, Author author, String description, String coverImageUrl, Integer pageCount, String publisher, Integer publishedYear) {
+    public Book(String title, String isbn, Author author, String description, String coverImageUrl, Integer pageCount, String publisher, Integer publishedYear, Status status) {
         super(null);
         if (title == null || title.isBlank()) {
             throw new IllegalArgumentException("Buchtitel darf nicht leer sein");
@@ -41,6 +42,7 @@ public class Book extends BaseModel {
         this.pageCount = pageCount;
         this.publisher = publisher;
         this.publishedYear = publishedYear;
+        this.status = status;
     }
 
     public Book(Long id) {

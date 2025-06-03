@@ -1,5 +1,6 @@
 package com.bookapp.backend.adapter.in.web.dto.response.status;
 
+import com.bookapp.backend.adapter.in.web.dto.response.common.BaseResponseDTO;
 import com.bookapp.backend.domain.model.status.Status;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -12,10 +13,6 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class StatusResponseDTO {
-    private Long id;
-    private Status status;
-    private String description;
-    private LocalDateTime createdAt;
-    private LocalDateTime updatedAt;
+public class StatusResponseDTO extends BaseResponseDTO<StatusResponseDTO> {
+    private String status;
 }

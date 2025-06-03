@@ -5,7 +5,11 @@ import lombok.Data;
 
 @Data
 public class StatusRequestDTO {
-    private Long id;
+
+    private Long id; //ileride güncelleme için gerekli olabilir ama olmayabilir de o yüzden notnull yok
+
+    @NotNull(message = "UserID darf nicht null sein")
+    private Long userId;
 
     @NotNull(message = "Statusname darf nicht null sein")
     private String statusName;

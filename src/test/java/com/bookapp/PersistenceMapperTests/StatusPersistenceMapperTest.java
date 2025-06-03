@@ -41,7 +41,7 @@ class StatusPersistenceMapperTest {
         // Assert
         assertNotNull(domain);
         assertEquals(5L, domain.getId());
-        assertEquals("Abgebrochen", domain.getName());
+        assertEquals("Abgebrochen", domain.getStatus());
         assertEquals(user, domain.getUser());
     }
 
