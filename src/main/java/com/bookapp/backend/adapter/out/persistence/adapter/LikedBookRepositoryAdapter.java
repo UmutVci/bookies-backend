@@ -1,6 +1,7 @@
 package com.bookapp.backend.adapter.out.persistence.adapter;
 
 import com.bookapp.backend.adapter.out.persistence.entity.LikedBookEntity;
+import com.bookapp.backend.adapter.out.persistence.mapper.LikedBookPersistenceMapper;
 import com.bookapp.backend.adapter.out.persistence.repository.IJpaLikedBookRepository;
 import com.bookapp.backend.domain.model.follower.LikedBook;
 import com.bookapp.backend.domain.model.id.LikedBookId;
@@ -18,27 +19,27 @@ public class LikedBookRepositoryAdapter implements ILikedBookRepository {
     private IJpaLikedBookRepository iJpaLikedBookRepository;
 
     @Autowired
-    private ILikedBookMapper iLikedBookMapper;
+    private LikedBookPersistenceMapper likedBookMapper;
 
     @Override
     public List<LikedBook> findAll() {
         return iJpaLikedBookRepository
                 .findAll()
                 .stream()
-                .map(iLikedBookMapper::entityToModel)
+                .map(likedBookMapper::toDomain)
                 .toList();
     }
 
     @Override
     public Optional<LikedBook> findById(LikedBookId id) {
-        return iJpaLikedBookRepository.findById(id).map(iLikedBookMapper::entityToModel);
+        return iJpaLikedBookRepository.findById(id).map(likedBookMapper::toDomain);
     }
 
     @Override
     public LikedBook save(LikedBook entity) {
-        LikedBookEntity likedBookEntity = iLikedBookMapper.modelToEntity(entity);
+        LikedBookEntity likedBookEntity = likedBookMapper.toEntity(entity);
         LikedBookEntity savedEntity = iJpaLikedBookRepository.save(likedBookEntity);
-        return iLikedBookMapper.entityToModel(savedEntity);
+        return likedBookMapper.toDomain(savedEntity);
     }
 
     @Override

@@ -25,20 +25,20 @@ public class UserRepositoryAdapter implements IUserRepository {
         return iJpaUserRepository
                 .findAll()
                 .stream()
-                .map(userPersistenceMapper::entityToModel)
+                .map(userPersistenceMapper::toDomain)
                 .toList();
     }
 
     @Override
     public Optional<User> findById(Long aLong) {
-        return iJpaUserRepository.findById(aLong).map(userPersistenceMapper::entityToModel);
+        return iJpaUserRepository.findById(aLong).map(userPersistenceMapper::toDomain);
     }
 
     @Override
     public User save(User entity) {
-        UserEntity userEntity = userPersistenceMapper.modelToEntity(entity);
+        UserEntity userEntity = userPersistenceMapper.toEntity(entity);
         UserEntity savedEntity = iJpaUserRepository.save(userEntity);
-        return userPersistenceMapper.entityToModel(savedEntity);
+        return userPersistenceMapper.toDomain(savedEntity);
     }
 
     @Override
@@ -54,7 +54,7 @@ public class UserRepositoryAdapter implements IUserRepository {
 
     @Override
     public Optional<User> findByUsername(String username) {
-        return iJpaUserRepository.findByUsername(username).map(userPersistenceMapper::entityToModel);
+        return iJpaUserRepository.findByUsername(username).map(userPersistenceMapper::toDomain);
     }
     public Optional<UserEntity> findByEmail(String email){
         return iJpaUserRepository.findByEmail(email);

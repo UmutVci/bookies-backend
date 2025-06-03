@@ -1,7 +1,7 @@
 package com.bookapp.backend.adapter.out.persistence.adapter;
 
 import com.bookapp.backend.adapter.out.persistence.entity.ListEntity;
-import com.bookapp.backend.adapter.out.persistence.mapper.IListMapper;
+import com.bookapp.backend.adapter.out.persistence.mapper.ListPersistenceMapper;
 import com.bookapp.backend.adapter.out.persistence.repository.IJpaListRepository;
 import com.bookapp.backend.domain.model.list.List;
 import com.bookapp.backend.domain.ports.out.IListRepository;
@@ -17,27 +17,27 @@ public class ListRepositoryAdapter implements IListRepository {
     private IJpaListRepository iJpaListRepository;
 
     @Autowired
-    private IListMapper iListMapper;
+    private ListPersistenceMapper listMapper;
 
     @Override
     public java.util.List<List> findAll() {
         return iJpaListRepository
                 .findAll()
                 .stream()
-                .map(iListMapper::entityToModel)
+                .map(listMapper::toDomain)
                 .toList();
     }
 
     @Override
     public Optional<List> findById(Long aLong) {
-        return iJpaListRepository.findById(aLong).map(iListMapper::entityToModel);
+        return iJpaListRepository.findById(aLong).map(listMapper::toDomain);
     }
 
     @Override
     public List save(List entity) {
-        ListEntity listEntity = iListMapper.modelToEntity(entity);
+        ListEntity listEntity = listMapper.toEntity(entity);
         ListEntity savedEntity = iJpaListRepository.save(listEntity);
-        return iListMapper.entityToModel(savedEntity);
+        return listMapper.toDomain(savedEntity);
     }
 
     @Override

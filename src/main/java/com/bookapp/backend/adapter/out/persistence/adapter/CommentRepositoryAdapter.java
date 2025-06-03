@@ -1,53 +1,58 @@
 package com.bookapp.backend.adapter.out.persistence.adapter;
-
 import com.bookapp.backend.adapter.out.persistence.entity.CommentEntity;
 import com.bookapp.backend.adapter.out.persistence.mapper.CommentPersistenceMapper;
 import com.bookapp.backend.adapter.out.persistence.repository.IJpaCommentRepository;
 import com.bookapp.backend.domain.model.book.Comment;
 import com.bookapp.backend.domain.ports.out.ICommentRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 
 @Repository
+@RequiredArgsConstructor
 public class CommentRepositoryAdapter implements ICommentRepository {
 
-    @Autowired
-    private IJpaCommentRepository iJpaCommentRepository;
-    @Autowired
-    private CommentPersistenceMapper iCommentMapper;
+    private final IJpaCommentRepository jpaRepository;
+    private final CommentPersistenceMapper commentMapper;
 
     @Override
     public List<Comment> findAll() {
-        return iJpaCommentRepository
-                .findAll()
-                .stream()
-                .map(iCommentMapper::entityToModel)
+        return jpaRepository.findAll().stream()
+                .map(commentMapper::toDomain)
                 .toList();
     }
 
     @Override
-    public Optional<Comment> findById(Long aLong) {
-        return iJpaCommentRepository.findById(aLong).map(iCommentMapper::entityToModel);
+    public Optional<Comment> findById(Long id) {
+        return jpaRepository.findById(id)
+                .map(commentMapper::toDomain);
     }
 
     @Override
-    public Comment save(Comment entity) {
-        CommentEntity commentEntity = iCommentMapper.modelToEntity(entity);
-        CommentEntity savedEntity = iJpaCommentRepository.save(commentEntity);
-        return iCommentMapper.entityToModel(savedEntity);
+    public Comment save(Comment comment) {
+        CommentEntity entity = commentMapper.toEntity(comment);
+        CommentEntity saved = jpaRepository.save(entity);
+        return commentMapper.toDomain(saved);
     }
 
     @Override
-    public void deleteById(Long aLong) {
-        iJpaCommentRepository.deleteById(aLong);
+    public void deleteById(Long id) {
+        jpaRepository.deleteById(id);
     }
 
     @Override
-    public Comment update(Comment dto, Long aLong) {
-        // TODO: Update logic will be implemented later
+    public Comment update(Comment dto, Long id) {
+        // Update-Logik wird später implementiert
         return null;
+    }
+
+    @Override
+    public Page<Comment> findAllByBookId(Long bookId, Pageable pageable) {
+        return jpaRepository.findAllByBookId(bookId, pageable)
+                .map(commentMapper::toDomain);
     }
 }
