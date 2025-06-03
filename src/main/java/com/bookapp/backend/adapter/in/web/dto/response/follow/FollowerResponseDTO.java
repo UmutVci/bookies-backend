@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.springframework.hateoas.RepresentationModel;
 
 import java.time.LocalDateTime;
 
@@ -12,7 +13,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class FollowerResponseDTO {
+public class FollowerResponseDTO extends RepresentationModel<FollowerResponseDTO> {
     private Long id;
     private UserShortResponseDTO follower;
     private UserShortResponseDTO following;

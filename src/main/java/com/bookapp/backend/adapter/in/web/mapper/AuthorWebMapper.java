@@ -32,7 +32,7 @@ public class AuthorWebMapper {
         dto.setUpdatedAt(author.getUpdatedAt());
         dto.setName(author.getName());
         dto.setDescription(author.getDescription());
-
+        dto.setBookCount(author.getBooks().size());
         return dto;
     }
 }

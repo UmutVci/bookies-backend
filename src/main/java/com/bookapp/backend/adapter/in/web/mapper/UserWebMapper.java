@@ -17,7 +17,7 @@ public class UserWebMapper {
     public User toDomain(UserLoginRequestDTO dto) {
         User user = new User();
         user.setUsername(dto.getUsername());
-        user.setPassword(dto.getPassword());
+        user.setPassword(passwordEncoder.encode(dto.getPassword()));
         return user;
     }
 
@@ -43,6 +43,8 @@ public class UserWebMapper {
         dto.setUsername(user.getUsername());
         dto.setEmail(user.getEmail());
         dto.setBirthdayDate(user.getBirthdayDate());
+        dto.setFollowersCount(user.getFollowersCount());
+        dto.setFollowingCount(user.getFollowingCount());
         return dto;
     }
 

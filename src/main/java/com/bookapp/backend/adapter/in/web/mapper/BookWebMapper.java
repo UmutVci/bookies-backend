@@ -54,6 +54,11 @@ public class BookWebMapper {
         dto.setUpdatedAt(book.getUpdatedAt());
         dto.setTitle(book.getTitle());
         dto.setIsbn(book.getIsbn());
+        dto.setDescription(book.getDescription());
+        dto.setCoverImageUrl(book.getCoverImageUrl());
+        dto.setPageCount(book.getPageCount());
+        dto.setPublisher(book.getPublisher());
+        dto.setPublishedYear(book.getPublishedYear());
 
         AuthorShortResponseDTO authorDto = new AuthorShortResponseDTO();
         authorDto.setId(book.getAuthor().getId());

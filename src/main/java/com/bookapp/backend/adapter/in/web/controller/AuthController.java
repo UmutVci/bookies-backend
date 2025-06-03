@@ -16,6 +16,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.validation.Valid;
+
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 
@@ -29,7 +31,7 @@ public class AuthController {
     private final AuthUseCases authService;
 
     @PostMapping("/login")
-    public ResponseEntity<UserLoginResponseDTO> login(@RequestBody UserLoginRequestDTO dto) {
+    public ResponseEntity<UserLoginResponseDTO> login(@Valid @RequestBody UserLoginRequestDTO dto) {
         User user = userWebLoginMapper.toDomain(dto);
         User authenticatedUser = authService.login(user);
 
@@ -48,8 +50,9 @@ public class AuthController {
                 .ok()
                 .body(response);
     }
+
     @PostMapping("/register")
-    public ResponseEntity<UserRegisterResponseDTO> register(@RequestBody UserRegisterRequestDTO dto) {
+    public ResponseEntity<UserRegisterResponseDTO> register(@Valid @RequestBody UserRegisterRequestDTO dto) {
         User user = userWebRegisterMapper.toDomain(dto);
 
         User savedUser = authService.register(user);
@@ -63,6 +66,7 @@ public class AuthController {
                 .created(linkTo(methodOn(UserController.class).getUserById(savedUser.getId())).toUri())
                 .body(responseDto);
     }
+
     @PostMapping("/logout")
     public ResponseEntity<?> logout() {
         return ResponseEntity

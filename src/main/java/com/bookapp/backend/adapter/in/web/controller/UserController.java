@@ -31,6 +31,8 @@ public class UserController {
         UserResponseDTO response = userWebMapper.toResponseDTO(user);
         response.add(linkTo(methodOn(UserController.class).getUserById(id)).withSelfRel());
         response.add(linkTo(methodOn(UserController.class).updateUserById(id, null)).withRel("update"));
+        //Burada Null atılmasına dikkat et ne olacağını kontrol et umuta sor
+        response.add(linkTo(methodOn(UserController.class).deleteUserById(id)).withRel("delete"));
         response.add(linkTo(methodOn(AuthController.class).logout()).withRel("logout"));
 
         return ResponseEntity
@@ -43,17 +45,20 @@ public class UserController {
     public ResponseEntity<UserResponseDTO> updateUserById(@PathVariable Long id,
                                                           @Valid @RequestBody UserUpdateRequestDTO updateRequestDTO) {
         User updatedUser = userWebMapper.updateRequestDTOtoDomain(updateRequestDTO);
+        updatedUser.setId(id);
         User updated = userService.update(id, updatedUser);
         UserResponseDTO response = userWebMapper.toResponseDTO(updated);
 
 
         response.add(linkTo(methodOn(UserController.class).getUserById(id)).withSelfRel());
+        response.add(linkTo(methodOn(UserController.class).deleteUserById(id)).withRel("delete"));
         response.add(linkTo(methodOn(AuthController.class).logout()).withRel("logout"));
 
         return ResponseEntity.ok(response);
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("#id == authentication.principal.id")
     public ResponseEntity<?> deleteUserById(@PathVariable Long id) {
         userService.getById(id).ifPresentOrElse(value -> {
                     userService.delete(id);

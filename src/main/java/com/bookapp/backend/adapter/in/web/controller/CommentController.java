@@ -1,6 +1,7 @@
 package com.bookapp.backend.adapter.in.web.controller;
 
 import com.bookapp.backend.adapter.in.web.dto.request.comment.CommentCreateRequestDTO;
+import com.bookapp.backend.adapter.in.web.dto.request.comment.CommentUpdateRequestDTO;
 import com.bookapp.backend.domain.model.book.Comment;
 import com.bookapp.backend.domain.model.user.User;
 import com.bookapp.backend.domain.ports.in.ICommentService;
@@ -33,11 +34,12 @@ public class CommentController {
 
         CommentResponseDTO response = commentWebMapper.toResponseDto(comment);
         response.add(linkTo(methodOn(CommentController.class).getCommentById(id)).withSelfRel());
-        response.add(linkTo(methodOn(CommentController.class).updateCommentById(id, new CommentCreateRequestDTO())).withRel("update"));
+        response.add(linkTo(methodOn(CommentController.class).updateCommentById(id, new CommentUpdateRequestDTO())).withRel("update"));
         response.add(linkTo(methodOn(AuthController.class).logout()).withRel("logout"));
 
         return ResponseEntity.ok(response);
     }
+
     @PostMapping
     public ResponseEntity<CommentResponseDTO> createComment(
             @Valid @RequestBody CommentCreateRequestDTO createRequestDTO,
@@ -61,7 +63,7 @@ public class CommentController {
     @PutMapping("/{id}")
     @PreAuthorize("@commentSecurity.isCommentOwner(#id, authentication.principal.id)")
     public ResponseEntity<CommentResponseDTO> updateCommentById(@PathVariable Long id,
-                                                                @Valid @RequestBody CommentCreateRequestDTO updateRequestDTO) {
+                                                                @Valid @RequestBody CommentUpdateRequestDTO updateRequestDTO) {
         Comment updatedComment = commentWebMapper.toDomain(updateRequestDTO);
         Comment updated = commentService.update(id, updatedComment);
         CommentResponseDTO response = commentWebMapper.toResponseDto(updated);
