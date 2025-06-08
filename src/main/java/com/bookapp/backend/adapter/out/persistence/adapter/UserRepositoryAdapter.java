@@ -78,4 +78,9 @@ public class UserRepositoryAdapter implements IUserRepository {
     public Page<User> findAll(Pageable pageable) {
         return convertToDomainPage(iJpaUserRepository.findAll(pageable));
     }
+
+    @Override
+    public Page<User> searchBook(String username, Pageable pageable) {
+        return convertToDomainPage(iJpaUserRepository.findByTitleContainingIgnoreCase(username, pageable));
+    }
 }

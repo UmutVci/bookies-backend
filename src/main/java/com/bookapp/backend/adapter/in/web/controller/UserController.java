@@ -16,6 +16,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.*;
 
@@ -115,5 +116,46 @@ public class UserController {
                 .noContent()
                 .build();
     }
+    @GetMapping("/search/{keyword}")
+    public ResponseEntity<CollectionModel<UserResponseDTO>> searchUser(@PathVariable String keyword,
+                                                                       @RequestParam(defaultValue = "0") int page,
+                                                                       @RequestParam(defaultValue = "12") int size) {
+
+        Page<User> userPage = userService.searchUser(keyword, page, size);
+
+        List<UserResponseDTO> responseList = userPage.getContent().stream()
+                .map(userWebMapper::toResponseDTO)
+                .peek(dto -> {
+                    dto.add(linkTo(methodOn(UserController.class).getUserById(dto.getId())).withSelfRel());
+                    dto.add(linkTo(methodOn(UserController.class).updateUserById(dto.getId(), null)).withRel("update"));
+                    dto.add(linkTo(methodOn(UserController.class).deleteUserById(dto.getId())).withRel("delete"));
+                })
+                .collect(Collectors.toList());
+
+        CollectionModel<UserResponseDTO> collectionModel = CollectionModel.of(responseList);
+
+        collectionModel.add(linkTo(methodOn(UserController.class)
+                .searchUser(keyword, page, size)).withSelfRel());
+
+        if (userPage.hasPrevious()) {
+            collectionModel.add(linkTo(methodOn(UserController.class)
+                    .searchUser(keyword, page - 1, size)).withRel("prev"));
+        }
+
+        if (userPage.hasNext()) {
+            collectionModel.add(linkTo(methodOn(UserController.class)
+                    .searchUser(keyword, page + 1, size)).withRel("next"));
+        }
+
+        collectionModel.add(linkTo(methodOn(UserController.class)
+                .searchUser(keyword, 0, size)).withRel("first"));
+
+        collectionModel.add(linkTo(methodOn(UserController.class)
+                .searchUser(keyword, userPage.getTotalPages() - 1, size)).withRel("last"));
+
+        return ResponseEntity.ok(collectionModel);
+    }
+
+
 }
 

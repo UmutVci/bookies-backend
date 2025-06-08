@@ -16,4 +16,6 @@ public interface IJpaUserRepository extends IJpaBaseRepository<UserEntity, Long>
     @Query("select u from UserEntity u where u.email = :email")
     Optional<UserEntity> findByEmail(@Param("email")String email);
     Page<UserEntity> findAll(Pageable pageable);
+    @Query("SELECT b FROM UserEntity b WHERE LOWER(b.username) LIKE LOWER(CONCAT('%', :keyword, '%'))")
+    Page<UserEntity> findByTitleContainingIgnoreCase(@Param("keyword")String username, Pageable pageable);
 }
