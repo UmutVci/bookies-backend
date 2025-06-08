@@ -37,10 +37,9 @@ public class AuthUseCases implements IAuthService {
         User existingUser = userRepository.findByUsername(user.getUsername())
                 .orElseThrow(() -> new UsernameNotFoundException("User with username " + user.getUsername() + " was not found"));
 
-        if (!passwordEncoder.matches(String.valueOf(user.getPassword()), existingUser.getPassword().toString())) {
+        if (!passwordEncoder.matches(String.valueOf(user.getPassword()), existingUser.getPassword())) {
             throw new BadCredentialsException("Invalid password");
         }
-
         return existingUser;
     }
 }

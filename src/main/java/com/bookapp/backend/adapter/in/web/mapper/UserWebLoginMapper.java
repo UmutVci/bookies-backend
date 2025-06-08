@@ -16,7 +16,7 @@ public class UserWebLoginMapper {
     public User toDomain(UserLoginRequestDTO dto) {
         User user = new User();
         user.setUsername(dto.getUsername());
-        user.setPassword(passwordEncoder.encode(dto.getPassword()));
+        user.setPassword(dto.getPassword());
         return user;
     }
 
