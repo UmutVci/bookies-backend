@@ -7,6 +7,9 @@ import com.bookapp.backend.domain.ports.out.ICommentRepository;
 import com.bookapp.backend.domain.ports.out.IUserRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -76,5 +79,11 @@ public class CommentUseCases implements ICommentService {
         if (userRepository.findById(userId).isEmpty()){
             throw new EntityNotFoundException("User with id " + userId + " was not found");
         }
+    }
+
+    @Override
+    public Page<Comment> getCommentsPaging(int page, int size, Long id) {
+        Pageable pageable = PageRequest.of(page, size);
+        return commentRepository.findAllByBookId(id,pageable);
     }
 }

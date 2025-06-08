@@ -1,11 +1,14 @@
 package com.bookapp.backend.adapter.out.persistence.adapter;
 import com.bookapp.backend.adapter.out.persistence.entity.CommentEntity;
+import com.bookapp.backend.adapter.out.persistence.entity.UserEntity;
 import com.bookapp.backend.adapter.out.persistence.mapper.CommentPersistenceMapper;
 import com.bookapp.backend.adapter.out.persistence.repository.IJpaCommentRepository;
 import com.bookapp.backend.domain.model.book.Comment;
+import com.bookapp.backend.domain.model.user.User;
 import com.bookapp.backend.domain.ports.out.ICommentRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
 
@@ -50,9 +53,18 @@ public class CommentRepositoryAdapter implements ICommentRepository {
         return null;
     }
 
+    private Page<Comment> convertToDomainPage(Page<CommentEntity> commentEntityPage) {
+        List<Comment> bookList = commentEntityPage.getContent()
+                .stream()
+                .map(commentMapper::toDomain)
+                .toList();
+
+        Pageable pageable = commentEntityPage.getPageable();
+        return new PageImpl<>(bookList, pageable, commentEntityPage.getTotalElements());
+    }
+
     @Override
     public Page<Comment> findAllByBookId(Long bookId, Pageable pageable) {
-        return jpaRepository.findAllByBookId(bookId, pageable)
-                .map(commentMapper::toDomain);
+        return convertToDomainPage(jpaRepository.findAllByBookId(bookId, pageable));
     }
 }

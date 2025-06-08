@@ -10,12 +10,17 @@ import com.bookapp.backend.adapter.in.web.mapper.CommentWebMapper;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.hateoas.CollectionModel;
 import org.springframework.hateoas.MediaTypes;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.stream.Collectors;
 
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.*;
 
@@ -34,11 +39,53 @@ public class CommentController {
 
         CommentResponseDTO response = commentWebMapper.toResponseDto(comment);
         response.add(linkTo(methodOn(CommentController.class).getCommentById(id)).withSelfRel());
-        response.add(linkTo(methodOn(CommentController.class).updateCommentById(id, new CommentUpdateRequestDTO())).withRel("update"));
-        response.add(linkTo(methodOn(AuthController.class).logout()).withRel("logout"));
 
         return ResponseEntity.ok(response);
     }
+
+    @GetMapping("/{bookId}")
+    public ResponseEntity<CollectionModel<CommentResponseDTO>> getCommentsByBookId(
+            @PathVariable Long bookId,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+
+        Page<Comment> commentPage = commentService.getCommentsPaging(page, size, bookId);
+
+        List<CommentResponseDTO> responseList = commentPage.getContent().stream()
+                .map(commentWebMapper::toResponseDto)
+                .peek(dto -> {
+                    dto.add(linkTo(methodOn(CommentController.class).getCommentById(dto.getId())).withSelfRel());
+                    dto.add(linkTo(methodOn(CommentController.class).updateCommentById(dto.getId(), null)).withRel("update"));
+                    dto.add(linkTo(methodOn(CommentController.class).deleteCommentById(dto.getId())).withRel("delete"));
+                })
+                .collect(Collectors.toList());
+
+        CollectionModel<CommentResponseDTO> collectionModel = CollectionModel.of(responseList);
+
+        // Self link
+        collectionModel.add(linkTo(methodOn(CommentController.class)
+                .getCommentsByBookId(bookId, page, size)).withSelfRel());
+
+        // Pagination links
+        if (commentPage.hasPrevious()) {
+            collectionModel.add(linkTo(methodOn(CommentController.class)
+                    .getCommentsByBookId(bookId, page - 1, size)).withRel("prev"));
+        }
+
+        if (commentPage.hasNext()) {
+            collectionModel.add(linkTo(methodOn(CommentController.class)
+                    .getCommentsByBookId(bookId, page + 1, size)).withRel("next"));
+        }
+
+        collectionModel.add(linkTo(methodOn(CommentController.class)
+                .getCommentsByBookId(bookId, 0, size)).withRel("first"));
+
+        collectionModel.add(linkTo(methodOn(CommentController.class)
+                .getCommentsByBookId(bookId, commentPage.getTotalPages() - 1, size)).withRel("last"));
+
+        return ResponseEntity.ok(collectionModel);
+    }
+
 
     @PostMapping
     public ResponseEntity<CommentResponseDTO> createComment(
