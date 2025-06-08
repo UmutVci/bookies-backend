@@ -2,7 +2,9 @@ package com.bookapp.backend.domain.ports.in;
 
 import com.bookapp.backend.domain.model.book.Book;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 public interface IBookService extends IBaseService<Book, Long> {
-    public Page<Book> getBooksPaging(int page, int size);
+    Page<Book> getBooksPaging(int page, int size);
+    Page<Book> searchBook(String keyword, int page, int size);
 }

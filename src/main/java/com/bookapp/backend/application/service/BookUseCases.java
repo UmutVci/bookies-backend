@@ -60,4 +60,12 @@ public class BookUseCases implements IBookService {
         Pageable pageable = PageRequest.of(page, size);
         return bookRepository.findAll(pageable);
     }
+
+    @Override
+    public Page<Book> searchBook(String keyword, int page, int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        return bookRepository.searchBook(keyword, pageable);
+    }
+
+
 }

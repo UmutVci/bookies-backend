@@ -67,4 +67,10 @@ public class BookRepositoryAdapter implements IBookRepository {
     public Page<Book> findAll(Pageable pageable) {
         return convertToDomainPage(iJpaBookRepository.findAll(pageable));
     }
+
+    @Override
+    public Page<Book> searchBook(String keyword, Pageable pageable) {
+        return convertToDomainPage(iJpaBookRepository.findByTitleContainingIgnoreCase(keyword, pageable));
+    }
+
 }

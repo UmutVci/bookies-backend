@@ -121,4 +121,44 @@ public class BookController {
         );
         return ResponseEntity.noContent().build();
     }
+    @GetMapping("/search/{keyword}")
+    public ResponseEntity<CollectionModel<BookResponseDTO>> searchBook(@PathVariable String keyword,
+                                                                       @RequestParam(defaultValue = "0") int page,
+                                                                       @RequestParam(defaultValue = "12") int size) {
+
+        Page<Book> bookPage = bookService.searchBook(keyword, page, size);
+
+        List<BookResponseDTO> responseList = bookPage.getContent().stream()
+                .map(bookWebMapper::toResponseDto)
+                .peek(dto -> {
+                    dto.add(linkTo(methodOn(BookController.class).getBookById(dto.getId())).withSelfRel());
+                    dto.add(linkTo(methodOn(BookController.class).updateBook(dto.getId(), null)).withRel("update"));
+                    dto.add(linkTo(methodOn(BookController.class).deleteBook(dto.getId())).withRel("delete"));
+                })
+                .collect(Collectors.toList());
+
+        CollectionModel<BookResponseDTO> collectionModel = CollectionModel.of(responseList);
+
+        collectionModel.add(linkTo(methodOn(BookController.class)
+                .searchBook(keyword, page, size)).withSelfRel());
+
+        if (bookPage.hasPrevious()) {
+            collectionModel.add(linkTo(methodOn(BookController.class)
+                    .searchBook(keyword, page - 1, size)).withRel("prev"));
+        }
+
+        if (bookPage.hasNext()) {
+            collectionModel.add(linkTo(methodOn(BookController.class)
+                    .searchBook(keyword, page + 1, size)).withRel("next"));
+        }
+
+        collectionModel.add(linkTo(methodOn(BookController.class)
+                .searchBook(keyword, 0, size)).withRel("first"));
+
+        collectionModel.add(linkTo(methodOn(BookController.class)
+                .searchBook(keyword, bookPage.getTotalPages() - 1, size)).withRel("last"));
+
+        return ResponseEntity.ok(collectionModel);
+    }
+
 }

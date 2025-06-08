@@ -1,6 +1,7 @@
 package com.bookapp.backend.application.service;
 
 import com.bookapp.backend.domain.model.user.User;
+import com.bookapp.backend.domain.ports.in.IJwtService;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
@@ -12,7 +13,7 @@ import java.util.Date;
 
 @Service
 @RequiredArgsConstructor
-public class JwtUseCases {
+public class JwtUseCases implements IJwtService {
     @Value("${app.jwt.secret}")
     private String secretKey;
 

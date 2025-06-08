@@ -51,7 +51,6 @@ public class ListUseCases implements IListService {
         return listRepository.update(list, id);
     }
 
-    // DRY prensibine uygun kontrol metodları
     private void ensureListExists(Long id) {
         if (listRepository.findById(id).isEmpty()) {
             throw new EntityNotFoundException("List with id " + id + " was not found");
