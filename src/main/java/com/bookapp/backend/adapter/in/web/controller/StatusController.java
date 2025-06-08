@@ -5,6 +5,10 @@ import com.bookapp.backend.adapter.in.web.dto.response.status.StatusResponseDTO;
 import com.bookapp.backend.adapter.in.web.mapper.StatusWebMapper;
 import com.bookapp.backend.domain.model.status.Status;
 import com.bookapp.backend.domain.ports.in.IStatusService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -18,6 +22,7 @@ import java.util.stream.Collectors;
 
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.*;
 
+@Tag(name = "Statuses", description = "Operations related to book reading statuses (e.g., reading, completed)")
 @RestController
 @RequestMapping(value = "/api/statuses", produces = MediaTypes.HAL_JSON_VALUE)
 @RequiredArgsConstructor
@@ -26,6 +31,10 @@ public class StatusController {
     private final IStatusService statusService;
     private final StatusWebMapper statusWebMapper;
 
+    @Operation(summary = "Get all statuses")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Statuses fetched successfully")
+    })
     @GetMapping
     public ResponseEntity<List<StatusResponseDTO>> getAllStatuses() {
         List<Status> statuses = statusService.getAll();
@@ -40,7 +49,11 @@ public class StatusController {
 
         return ResponseEntity.ok(responseList);
     }
-
+    @Operation(summary = "Get a status by ID")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Status fetched successfully"),
+            @ApiResponse(responseCode = "404", description = "Status not found")
+    })
     @GetMapping("/{id}")
     public ResponseEntity<StatusResponseDTO> getStatusById(@PathVariable Long id) {
         Status status = statusService.getById(id)
@@ -53,7 +66,11 @@ public class StatusController {
 
         return ResponseEntity.ok(dto);
     }
-
+    @Operation(summary = "Create a new status")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201", description = "Status created successfully"),
+            @ApiResponse(responseCode = "400", description = "Invalid request data")
+    })
     @PostMapping
     public ResponseEntity<StatusResponseDTO> createStatus(@Valid @RequestBody StatusRequestDTO requestDTO) {
         Status created = statusService.create(statusWebMapper.toDomain(requestDTO));
@@ -65,7 +82,12 @@ public class StatusController {
 
         return ResponseEntity.status(HttpStatus.CREATED).body(dto);
     }
-
+    @Operation(summary = "Update an existing status by ID")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Status updated successfully"),
+            @ApiResponse(responseCode = "404", description = "Status not found"),
+            @ApiResponse(responseCode = "400", description = "Invalid update data")
+    })
     @PutMapping("/{id}")
     public ResponseEntity<StatusResponseDTO> updateStatus(@PathVariable Long id,
                                                           @Valid @RequestBody StatusRequestDTO requestDTO) {
@@ -79,7 +101,11 @@ public class StatusController {
 
         return ResponseEntity.ok(dto);
     }
-
+    @Operation(summary = "Delete a status by ID")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "204", description = "Status deleted successfully"),
+            @ApiResponse(responseCode = "404", description = "Status not found")
+    })
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteStatus(@PathVariable Long id) {
         statusService.getById(id).ifPresentOrElse(

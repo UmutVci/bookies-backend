@@ -5,6 +5,10 @@ import com.bookapp.backend.adapter.in.web.dto.request.list.ListUpdateRequestDTO;
 import com.bookapp.backend.adapter.in.web.dto.response.list.ListResponseDTO;
 import com.bookapp.backend.adapter.in.web.mapper.ListWebMapper;
 import com.bookapp.backend.domain.ports.in.IListService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -18,6 +22,7 @@ import java.util.stream.Collectors;
 
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.*;
 
+@Tag(name = "Lists", description = "Operations for managing user-defined book lists")
 @RestController
 @RequestMapping(value = "/api/lists", produces = MediaTypes.HAL_JSON_VALUE)
 @RequiredArgsConstructor
@@ -26,6 +31,10 @@ public class ListController {
     private final IListService listService;
     private final ListWebMapper listWebMapper;
 
+    @Operation(summary = "Get all lists")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Lists fetched successfully")
+    })
     @GetMapping
     public ResponseEntity<List<ListResponseDTO>> getAllLists() {
         List<com.bookapp.backend.domain.model.list.List> lists = listService.getAll();
@@ -42,6 +51,11 @@ public class ListController {
         return ResponseEntity.ok(responseList);
     }
 
+    @Operation(summary = "Get a list by its ID")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "List fetched successfully"),
+            @ApiResponse(responseCode = "404", description = "List not found")
+    })
     @GetMapping("/{id}")
     public ResponseEntity<ListResponseDTO> getListById(@PathVariable Long id) {
         com.bookapp.backend.domain.model.list.List list = listService.getById(id)
@@ -54,7 +68,11 @@ public class ListController {
 
         return ResponseEntity.ok(dto);
     }
-
+    @Operation(summary = "Create a new list")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201", description = "List created successfully"),
+            @ApiResponse(responseCode = "400", description = "Invalid request data")
+    })
     @PostMapping
     public ResponseEntity<ListResponseDTO> createList(@Valid @RequestBody ListCreateRequestDTO requestDTO) {
         com.bookapp.backend.domain.model.list.List newList = listWebMapper.toDomain(requestDTO);
@@ -67,7 +85,12 @@ public class ListController {
 
         return ResponseEntity.status(HttpStatus.CREATED).body(dto);
     }
-
+    @Operation(summary = "Update a list by its ID")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "List updated successfully"),
+            @ApiResponse(responseCode = "404", description = "List not found"),
+            @ApiResponse(responseCode = "400", description = "Invalid update data")
+    })
     @PutMapping("/{id}")
     public ResponseEntity<ListResponseDTO> updateList(@PathVariable Long id,
                                                       @Valid @RequestBody ListUpdateRequestDTO requestDTO) {
@@ -84,7 +107,11 @@ public class ListController {
 
         return ResponseEntity.ok(dto);
     }
-
+    @Operation(summary = "Delete a list by its ID")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "204", description = "List deleted successfully"),
+            @ApiResponse(responseCode = "404", description = "List not found")
+    })
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteList(@PathVariable Long id) {
         listService.getById(id)

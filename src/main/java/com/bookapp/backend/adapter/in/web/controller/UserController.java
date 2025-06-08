@@ -5,6 +5,11 @@ import com.bookapp.backend.domain.model.user.User;
 import com.bookapp.backend.domain.ports.in.IUserService;
 import com.bookapp.backend.adapter.in.web.dto.response.user.UserResponseDTO;
 import com.bookapp.backend.adapter.in.web.mapper.UserWebMapper;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -20,6 +25,8 @@ import java.util.stream.Collectors;
 
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.*;
 
+@Tag(name = "Users", description = "User operations like read, update, delete, search")
+@SecurityRequirement(name = "bearerAuth")
 @RestController
 @RequestMapping(value = "/api/users", produces = MediaTypes.HAL_JSON_VALUE)
 @RequiredArgsConstructor
@@ -28,6 +35,10 @@ public class UserController {
     private final IUserService userService;
     private final UserWebMapper userWebMapper;
 
+    @Operation(summary = "Get paginated users list")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Users retrieved successfully")
+    })
     @GetMapping
     public ResponseEntity<CollectionModel<UserResponseDTO>> getUsersPaging(
             @RequestParam(defaultValue = "0") int page,
@@ -68,7 +79,11 @@ public class UserController {
         return ResponseEntity.ok(collectionModel);
     }
 
-
+    @Operation(summary = "Get user by ID")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "User retrieved successfully"),
+            @ApiResponse(responseCode = "404", description = "User not found")
+    })
     @GetMapping("/{id}")
     public ResponseEntity<UserResponseDTO> getUserById(@PathVariable Long id) {
         User user = userService.getById(id)
@@ -85,6 +100,13 @@ public class UserController {
                 .body(response);
     }
 
+    @Operation(summary = "Update user by ID")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "User updated successfully"),
+            @ApiResponse(responseCode = "403", description = "Forbidden – Not the user owner"),
+            @ApiResponse(responseCode = "404", description = "User not found"),
+            @ApiResponse(responseCode = "400", description = "Invalid request data")
+    })
     @PutMapping("/{id}")
     @PreAuthorize("#id == authentication.principal.id")
     public ResponseEntity<UserResponseDTO> updateUserById(@PathVariable Long id,
@@ -102,6 +124,12 @@ public class UserController {
         return ResponseEntity.ok(response);
     }
 
+    @Operation(summary = "Delete user by ID")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "204", description = "User deleted successfully"),
+            @ApiResponse(responseCode = "403", description = "Forbidden – Not the user owner"),
+            @ApiResponse(responseCode = "404", description = "User not found")
+    })
     @DeleteMapping("/{id}")
     @PreAuthorize("#id == authentication.principal.id")
     public ResponseEntity<?> deleteUserById(@PathVariable Long id) {
@@ -116,6 +144,10 @@ public class UserController {
                 .noContent()
                 .build();
     }
+    @Operation(summary = "Search users by keyword")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Search results returned")
+    })
     @GetMapping("/search/{keyword}")
     public ResponseEntity<CollectionModel<UserResponseDTO>> searchUser(@PathVariable String keyword,
                                                                        @RequestParam(defaultValue = "0") int page,

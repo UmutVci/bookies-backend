@@ -9,6 +9,10 @@ import com.bookapp.backend.adapter.in.web.mapper.UserWebRegisterMapper;
 import com.bookapp.backend.application.service.AuthUseCases;
 import com.bookapp.backend.application.service.JwtUseCases;
 import com.bookapp.backend.domain.model.user.User;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -21,6 +25,7 @@ import javax.validation.Valid;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 
+@Tag(name = "Authentication", description = "Login/Register/Logout")
 @RestController
 @RequestMapping("/api/auth")
 @RequiredArgsConstructor
@@ -30,6 +35,12 @@ public class AuthController {
     private final UserWebRegisterMapper userWebRegisterMapper;
     private final AuthUseCases authService;
 
+    @Operation(summary = "User Login")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Successful"),
+            @ApiResponse(responseCode = "401", description = "Username or password is incorrect."),
+            @ApiResponse(responseCode = "400", description = "Incorrect request data")
+    })
     @PostMapping("/login")
     public ResponseEntity<UserLoginResponseDTO> login(@Valid @RequestBody UserLoginRequestDTO dto) {
         User user = userWebLoginMapper.toDomain(dto);
@@ -50,7 +61,12 @@ public class AuthController {
                 .ok()
                 .body(response);
     }
-
+    @Operation(summary = "New user can register")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201", description = "Successful"),
+            @ApiResponse(responseCode = "409", description = "Email or username are already taken"),
+            @ApiResponse(responseCode = "400", description = "Incorrect request data")
+    })
     @PostMapping("/register")
     public ResponseEntity<UserRegisterResponseDTO> register(@Valid @RequestBody UserRegisterRequestDTO dto) {
         User user = userWebRegisterMapper.toDomain(dto);
@@ -66,7 +82,8 @@ public class AuthController {
                 .created(linkTo(methodOn(UserController.class).getUserById(savedUser.getId())).toUri())
                 .body(responseDto);
     }
-
+    @Operation(summary = "User log out (delete JWT TOKEN)")
+    @ApiResponse(responseCode = "204", description = "Successful")
     @PostMapping("/logout")
     public ResponseEntity<?> logout() {
         return ResponseEntity

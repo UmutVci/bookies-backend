@@ -6,6 +6,10 @@ import com.bookapp.backend.adapter.in.web.dto.response.author.AuthorResponseDTO;
 import com.bookapp.backend.adapter.in.web.mapper.AuthorWebMapper;
 import com.bookapp.backend.domain.model.book.Author;
 import com.bookapp.backend.domain.ports.in.IAuthorService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -21,6 +25,7 @@ import java.util.stream.Collectors;
 
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.*;
 
+@Tag(name = "Author Controller")
 @RestController
 @RequestMapping(value = "/api/authors", produces = MediaTypes.HAL_JSON_VALUE)
 @RequiredArgsConstructor
@@ -29,6 +34,10 @@ public class AuthorController {
     private final IAuthorService authorService;
     private final AuthorWebMapper authorWebMapper;
 
+    @Operation(summary = "Get all authors")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Successfully retrieved all authors")
+    })
     @GetMapping
     public ResponseEntity<List<AuthorResponseDTO>> getAllAuthors() {
         List<Author> authors = authorService.getAll();
@@ -43,7 +52,11 @@ public class AuthorController {
 
         return ResponseEntity.ok(responseList);
     }
-
+    @Operation(summary = "Get author by ID")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Author found"),
+            @ApiResponse(responseCode = "404", description = "Author not found")
+    })
     @GetMapping("/{id}")
     public ResponseEntity<AuthorResponseDTO> getAuthorById(@PathVariable Long id) {
         Author author = authorService.getById(id)
@@ -57,6 +70,11 @@ public class AuthorController {
         return ResponseEntity.ok(dto);
     }
 
+    @Operation(summary = "Create a new author")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201", description = "Author created successfully"),
+            @ApiResponse(responseCode = "400", description = "Invalid request data")
+    })
     @PostMapping
     public ResponseEntity<AuthorResponseDTO> createAuthor(@Valid @RequestBody AuthorCreateRequestDTO requestDTO) {
         Author createdAuthor = authorService.create(authorWebMapper.toDomain(requestDTO));
@@ -69,6 +87,12 @@ public class AuthorController {
         return ResponseEntity.status(HttpStatus.CREATED).body(dto);
     }
 
+    @Operation(summary = "Update an existing author")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Author updated successfully"),
+            @ApiResponse(responseCode = "400", description = "Invalid request"),
+            @ApiResponse(responseCode = "404", description = "Author not found")
+    })
     @PutMapping("/{id}")
     public ResponseEntity<AuthorResponseDTO> updateAuthor(@PathVariable Long id,
                                                           @Valid @RequestBody AuthorUpdateRequestDTO requestDTO) {
@@ -83,7 +107,11 @@ public class AuthorController {
         return ResponseEntity.ok(dto);
     }
 
-
+    @Operation(summary = "Delete an author by ID")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "204", description = "Author deleted successfully"),
+            @ApiResponse(responseCode = "404", description = "Author not found")
+    })
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteAuthor(@PathVariable Long id) {
         authorService.getById(id).ifPresentOrElse(
@@ -94,7 +122,11 @@ public class AuthorController {
         );
         return ResponseEntity.noContent().build();
     }
-
+    @Operation(summary = "Search authors by keyword with pagination")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Search results returned"),
+            @ApiResponse(responseCode = "400", description = "Invalid parameters")
+    })
     @GetMapping("/search/{keyword}")
     public ResponseEntity<CollectionModel<AuthorResponseDTO>> searchAuthor(@PathVariable String keyword,
                                                                            @RequestParam(defaultValue = "0") int page,

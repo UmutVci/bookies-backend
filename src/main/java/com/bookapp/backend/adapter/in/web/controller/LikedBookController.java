@@ -6,6 +6,10 @@ import com.bookapp.backend.adapter.in.web.mapper.LikedBookWebMapper;
 import com.bookapp.backend.domain.model.follower.LikedBook;
 import com.bookapp.backend.domain.model.id.LikedBookId;
 import com.bookapp.backend.domain.ports.in.ILikedBookService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -16,6 +20,7 @@ import org.springframework.web.bind.annotation.*;
 
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.*;
 
+@Tag(name = "Liked Books", description = "Endpoints for liking and unliking books")
 @RestController
 @RequestMapping(value = "/api/liked-books", produces = MediaTypes.HAL_JSON_VALUE)
 @RequiredArgsConstructor
@@ -24,6 +29,11 @@ public class LikedBookController {
     private final ILikedBookService likedBookService;
     private final LikedBookWebMapper likedBookWebMapper;
 
+    @Operation(summary = "Get a liked book relation by userId and bookId")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Liked book found successfully"),
+            @ApiResponse(responseCode = "404", description = "Liked book not found")
+    })
     @GetMapping("/user/{userId}/book/{bookId}")
     public ResponseEntity<LikedBookResponseDTO> getLikedBookById(@PathVariable Long userId,
                                                                  @PathVariable Long bookId) {
@@ -39,7 +49,11 @@ public class LikedBookController {
 
         return ResponseEntity.ok(dto);
     }
-
+    @Operation(summary = "Create a new liked book relation")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201", description = "Liked book created successfully"),
+            @ApiResponse(responseCode = "400", description = "Invalid request data")
+    })
     @PostMapping
     public ResponseEntity<LikedBookResponseDTO> createLikedBook(
             @Valid @RequestBody LikedBookRequestDTO requestDTO) {
@@ -59,7 +73,11 @@ public class LikedBookController {
 
         return ResponseEntity.status(HttpStatus.CREATED).body(dto);
     }
-
+    @Operation(summary = "Delete a liked book relation by userId and bookId")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "204", description = "Liked book deleted successfully"),
+            @ApiResponse(responseCode = "404", description = "Liked book not found")
+    })
     @DeleteMapping("/user/{userId}/book/{bookId}")
     public ResponseEntity<Void> deleteLikedBookById(@PathVariable Long userId,
                                                     @PathVariable Long bookId) {

@@ -6,6 +6,10 @@ import com.bookapp.backend.adapter.in.web.dto.response.book.BookResponseDTO;
 import com.bookapp.backend.adapter.in.web.mapper.BookWebMapper;
 import com.bookapp.backend.domain.model.book.Book;
 import com.bookapp.backend.domain.ports.in.IBookService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -22,6 +26,7 @@ import java.util.stream.Collectors;
 
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.*;
 
+@Tag(name = "Books", description = "Book-related operations")
 @RestController
 @RequestMapping(value = "/api/books", produces = MediaTypes.HAL_JSON_VALUE)
 @RequiredArgsConstructor
@@ -30,6 +35,10 @@ public class BookController {
     private final IBookService bookService;
     private final BookWebMapper bookWebMapper;
 
+    @Operation(summary = "Get all books with pagination")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Books retrieved successfully")
+    })
     @GetMapping
     public ResponseEntity<CollectionModel<BookResponseDTO>> getAllBooks(
             @RequestParam(defaultValue = "0") int page,
@@ -69,6 +78,11 @@ public class BookController {
         return ResponseEntity.ok(collectionModel);
     }
 
+    @Operation(summary = "Get a book by its ID")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Book found"),
+            @ApiResponse(responseCode = "404", description = "Book not found")
+    })
     @GetMapping("/{id}")
     public ResponseEntity<BookResponseDTO> getBookById(@PathVariable Long id) {
         Book book = bookService.getById(id)
@@ -82,6 +96,11 @@ public class BookController {
         return ResponseEntity.ok(dto);
     }
 
+    @Operation(summary = "Create a new book")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201", description = "Book created successfully"),
+            @ApiResponse(responseCode = "400", description = "Invalid input data")
+    })
     @PostMapping
     public ResponseEntity<BookResponseDTO> createBook(@Valid @RequestBody BookCreateRequestDTO requestDTO) {
         Book createdBook = bookService.create(bookWebMapper.toDomain(requestDTO));
@@ -94,6 +113,12 @@ public class BookController {
         return ResponseEntity.status(HttpStatus.CREATED).body(dto);
     }
 
+    @Operation(summary = "Update an existing book by its ID")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Book updated successfully"),
+            @ApiResponse(responseCode = "400", description = "Invalid input"),
+            @ApiResponse(responseCode = "404", description = "Book not found")
+    })
     @PutMapping("/{id}")
     public ResponseEntity<BookResponseDTO> updateBook(@PathVariable Long id,
                                                       @Valid @RequestBody BookUpdateRequestDTO requestDTO) {
@@ -110,7 +135,11 @@ public class BookController {
         return ResponseEntity.ok(dto);
     }
 
-
+    @Operation(summary = "Delete a book by its ID")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "204", description = "Book deleted successfully"),
+            @ApiResponse(responseCode = "404", description = "Book not found")
+    })
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteBook(@PathVariable Long id) {
         bookService.getById(id).ifPresentOrElse(
@@ -121,6 +150,11 @@ public class BookController {
         );
         return ResponseEntity.noContent().build();
     }
+    @Operation(summary = "Search books by keyword with pagination")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Books retrieved based on search"),
+            @ApiResponse(responseCode = "400", description = "Invalid search parameters")
+    })
     @GetMapping("/search/{keyword}")
     public ResponseEntity<CollectionModel<BookResponseDTO>> searchBook(@PathVariable String keyword,
                                                                        @RequestParam(defaultValue = "0") int page,

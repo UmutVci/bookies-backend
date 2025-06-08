@@ -7,6 +7,10 @@ import com.bookapp.backend.domain.model.user.User;
 import com.bookapp.backend.domain.ports.in.ICommentService;
 import com.bookapp.backend.adapter.in.web.dto.response.comment.CommentResponseDTO;
 import com.bookapp.backend.adapter.in.web.mapper.CommentWebMapper;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -24,6 +28,7 @@ import java.util.stream.Collectors;
 
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.*;
 
+@Tag(name = "Comments", description = "Endpoints related to user comments on books")
 @RestController
 @RequestMapping(value = "/api/comments", produces = MediaTypes.HAL_JSON_VALUE)
 @RequiredArgsConstructor
@@ -32,6 +37,11 @@ public class CommentController {
     private final ICommentService commentService;
     private final CommentWebMapper commentWebMapper;
 
+    @Operation(summary = "Get a comment by ID")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Comment retrieved successfully"),
+            @ApiResponse(responseCode = "404", description = "Comment not found")
+    })
     @GetMapping("/{id}")
     public ResponseEntity<CommentResponseDTO> getCommentById(@PathVariable Long id) {
         Comment comment = commentService.getById(id)
@@ -42,7 +52,10 @@ public class CommentController {
 
         return ResponseEntity.ok(response);
     }
-
+    @Operation(summary = "Get paginated comments for a specific book")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Comments retrieved successfully")
+    })
     @GetMapping("/{bookId}")
     public ResponseEntity<CollectionModel<CommentResponseDTO>> getCommentsByBookId(
             @PathVariable Long bookId,
@@ -86,7 +99,11 @@ public class CommentController {
         return ResponseEntity.ok(collectionModel);
     }
 
-
+    @Operation(summary = "Create a new comment for a book")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201", description = "Comment created successfully"),
+            @ApiResponse(responseCode = "400", description = "Invalid input")
+    })
     @PostMapping
     public ResponseEntity<CommentResponseDTO> createComment(
             @Valid @RequestBody CommentCreateRequestDTO createRequestDTO,
@@ -106,7 +123,13 @@ public class CommentController {
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-
+    @Operation(summary = "Update an existing comment")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Comment updated successfully"),
+            @ApiResponse(responseCode = "400", description = "Invalid input"),
+            @ApiResponse(responseCode = "403", description = "Access denied (not the owner)"),
+            @ApiResponse(responseCode = "404", description = "Comment not found")
+    })
     @PutMapping("/{id}")
     @PreAuthorize("@commentSecurity.isCommentOwner(#id, authentication.principal.id)")
     public ResponseEntity<CommentResponseDTO> updateCommentById(@PathVariable Long id,
@@ -120,7 +143,12 @@ public class CommentController {
 
         return ResponseEntity.ok(response);
     }
-
+    @Operation(summary = "Delete a comment by ID")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "204", description = "Comment deleted successfully"),
+            @ApiResponse(responseCode = "403", description = "Access denied (not the owner)"),
+            @ApiResponse(responseCode = "404", description = "Comment not found")
+    })
     @DeleteMapping("/{id}")
     @PreAuthorize("@commentSecurity.isCommentOwner(#id, authentication.principal.id)")
     public ResponseEntity<?> deleteCommentById(@PathVariable Long id) {
