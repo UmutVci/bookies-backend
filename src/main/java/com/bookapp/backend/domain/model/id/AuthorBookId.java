@@ -1,8 +1,11 @@
 package com.bookapp.backend.domain.model.id;
 
+import com.bookapp.backend.domain.model.base.BaseModel;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 import lombok.*;
+
+import java.io.Serializable;
 
 @Embeddable
 @Getter
@@ -10,8 +13,7 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 
-public class AuthorBookId {
-
+public class AuthorBookId extends BaseModel implements Serializable {
     @Column(name = "author_id")
     private Long authorId;
 

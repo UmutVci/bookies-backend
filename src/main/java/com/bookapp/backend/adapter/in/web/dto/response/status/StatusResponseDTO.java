@@ -12,7 +12,6 @@ import java.time.LocalDateTime;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
 public class StatusResponseDTO extends BaseResponseDTO<StatusResponseDTO> {
     private String status;
 }

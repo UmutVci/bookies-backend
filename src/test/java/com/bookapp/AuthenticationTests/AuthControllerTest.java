@@ -1,10 +1,10 @@
 package com.bookapp.AuthenticationTests;
 
 import com.bookapp.backend.adapter.in.web.controller.AuthController;
-import com.bookapp.backend.adapter.in.web.dto.request.UserLoginRequestDTO;
-import com.bookapp.backend.adapter.in.web.dto.request.UserRegisterRequestDTO;
-import com.bookapp.backend.adapter.in.web.dto.response.UserLoginResponseDTO;
-import com.bookapp.backend.adapter.in.web.dto.response.UserRegisterResponseDTO;
+import com.bookapp.backend.adapter.in.web.dto.request.user.UserLoginRequestDTO;
+import com.bookapp.backend.adapter.in.web.dto.request.user.UserRegisterRequestDTO;
+import com.bookapp.backend.adapter.in.web.dto.response.user.UserLoginResponseDTO;
+import com.bookapp.backend.adapter.in.web.dto.response.user.UserRegisterResponseDTO;
 import com.bookapp.backend.adapter.in.web.mapper.UserWebLoginMapper;
 import com.bookapp.backend.adapter.in.web.mapper.UserWebRegisterMapper;
 import com.bookapp.backend.application.service.AuthUseCases;

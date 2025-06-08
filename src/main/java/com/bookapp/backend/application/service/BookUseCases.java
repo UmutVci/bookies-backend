@@ -46,7 +46,6 @@ public class BookUseCases implements IBookService {
         return bookRepository.update(book, id);
     }
 
-    // DRY prensibine uygun ortak kontrol metodu
     private void ensureBookExists(Long id) {
         if (bookRepository.findById(id).isEmpty()) {
             throw new EntityNotFoundException("Book with id " + id + " was not found");

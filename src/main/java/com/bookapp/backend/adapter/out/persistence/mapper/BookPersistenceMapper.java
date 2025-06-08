@@ -13,12 +13,12 @@ public class BookPersistenceMapper {
 
     public Book toDomain(BookEntity entity) {
         if (entity == null) return null;
-        return new Book(
-                entity.getId(),
-                entity.getTitle(),
-                entity.getIsbn(),
-                authorMapper.toDomain(entity.getAuthor())
-        );
+        Book newBook = new Book();
+        newBook.setId(entity.getId());
+        newBook.setTitle(entity.getTitle());
+        newBook.setIsbn(entity.getIsbn());
+        newBook.setAuthor(authorMapper.toDomain(entity.getAuthor()));
+        return newBook;
     }
 
     public BookEntity toEntity(Book domain) {
@@ -31,3 +31,4 @@ public class BookPersistenceMapper {
         return entity;
     }
 }
+

@@ -15,13 +15,12 @@ public class AuthorBookPersistenceMapper {
 
     public AuthorBook toDomain(AuthorBookEntity entity) {
         if (entity == null) return null;
-        Long id = entity.getId().getBookId();
+        AuthorBook authorBook = new AuthorBook();
+        authorBook.setId(entity.getId().getId());
+        authorBook.setAuthor(authorMapper.toDomain(entity.getAuthor()));
+        authorBook.setBook(bookMapper.toDomain(entity.getBook()));
 
-        return new AuthorBook(
-                id,
-                authorMapper.toDomain(entity.getAuthor()),
-                bookMapper.toDomain(entity.getBook())
-        );
+        return authorBook;
     }
 
     public AuthorBookEntity toEntity(AuthorBook domain) {

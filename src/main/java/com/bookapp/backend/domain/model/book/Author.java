@@ -10,14 +10,21 @@ import java.util.List;
 @AllArgsConstructor
 @Setter
 @Getter
-@SuperBuilder
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
+@SuperBuilder
 public class Author extends BaseModel {
 
     private String name;
     private String description;
     private List<Book> books;
+
+    public Author(long id, String authorName, String authorDescription, List<Book> list) {
+        super(id);
+        this.name = authorName;
+        this.description = authorDescription;
+        this.books = list;
+    }
 
     public void updateDescription(String newDesc) {
         if (newDesc == null) {

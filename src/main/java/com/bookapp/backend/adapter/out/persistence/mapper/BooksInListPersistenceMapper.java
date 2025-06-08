@@ -15,12 +15,11 @@ public class BooksInListPersistenceMapper {
 
     public BooksInList toDomain(BooksInListEntity entity) {
         if (entity == null) return null;
-
-        return new BooksInList(
-                entity.getBook().getId(),
-                listMapper.toDomain(entity.getList()),
-                bookMapper.toDomain(entity.getBook())
-        );
+        BooksInList list = new BooksInList();
+        list.setBook(bookMapper.toDomain(entity.getBook()));
+        list.setList(listMapper.toDomain(entity.getList()));
+        list.setId(entity.getBook().getId()); // IT CAN BE WRONG
+        return list;
     }
 
     public BooksInListEntity toEntity(BooksInList domain) {

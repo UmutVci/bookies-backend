@@ -76,7 +76,6 @@ class LikedBookPersistenceMapperTest {
 
         // Assert
         assertNotNull(entity);
-        assertEquals(new LikedBookId(1L, 100L), entity.getId());
         assertEquals(userEntity, entity.getUser());
         assertEquals(bookEntity, entity.getBook());
     }

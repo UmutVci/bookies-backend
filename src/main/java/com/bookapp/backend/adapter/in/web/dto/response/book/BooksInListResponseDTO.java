@@ -11,7 +11,6 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
 public class BooksInListResponseDTO extends BaseResponseDTO<BooksInListResponseDTO> {
     private BookShortResponseDTO book;
     private ListShortResponseDTO list;

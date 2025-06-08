@@ -7,7 +7,6 @@ import lombok.*;
 @EqualsAndHashCode(callSuper = true)
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
 public class UserLoginResponseDTO extends BaseResponseDTO<UserLoginResponseDTO> {
     private Long id;
     private String username;

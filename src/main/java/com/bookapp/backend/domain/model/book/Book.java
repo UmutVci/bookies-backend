@@ -14,7 +14,6 @@ import lombok.experimental.SuperBuilder;
 @NoArgsConstructor
 public class Book extends BaseModel {
     private Author author;
-    private Status status;
     private String title;
     private String isbn;
     //Sonradan ben ekledim kontrol edilmeli genel olarak bütün yapılar
@@ -24,8 +23,8 @@ public class Book extends BaseModel {
     private String publisher;
     private Integer publishedYear;
 
-    public Book(String title, String isbn, Author author, String description, String coverImageUrl, Integer pageCount, String publisher, Integer publishedYear, Status status) {
-        super(null);
+    public Book(String title, String isbn, Author author, String description, String coverImageUrl, Integer pageCount, String publisher, Integer publishedYear) {
+        super();
         if (title == null || title.isBlank()) {
             throw new IllegalArgumentException("Buchtitel darf nicht leer sein");
         }
@@ -42,7 +41,25 @@ public class Book extends BaseModel {
         this.pageCount = pageCount;
         this.publisher = publisher;
         this.publishedYear = publishedYear;
-        this.status = status;
+    }
+    public Book(Long id, String title, String isbn, Author author, String description, String coverImageUrl, Integer pageCount, String publisher, Integer publishedYear) {
+        super(id);
+        if (title == null || title.isBlank()) {
+            throw new IllegalArgumentException("Buchtitel darf nicht leer sein");
+        }
+        this.title = title;
+
+        if (isbn == null || isbn.isBlank()) {
+            throw new IllegalArgumentException("ISBN darf nicht leer sein");
+        }
+        this.isbn = isbn;
+        this.author = author;
+
+        this.description = description;
+        this.coverImageUrl = coverImageUrl;
+        this.pageCount = pageCount;
+        this.publisher = publisher;
+        this.publishedYear = publishedYear;
     }
 
     public Book(Long id) {

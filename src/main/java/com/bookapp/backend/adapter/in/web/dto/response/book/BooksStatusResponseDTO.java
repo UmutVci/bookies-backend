@@ -10,7 +10,6 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
 public class BooksStatusResponseDTO extends BaseResponseDTO<BooksStatusResponseDTO> {
     private BookShortResponseDTO book;
     private StatusShortResponseDTO status;

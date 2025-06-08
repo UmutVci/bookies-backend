@@ -11,6 +11,6 @@ import java.util.Optional;
 public interface IJpaUserRepository extends IJpaBaseRepository<UserEntity, Long>{
     @Query("select u from UserEntity u where u.username = :username")
     Optional<UserEntity> findByUsername(@Param("username")String username);
-    @Query("select u from UserEntity u where u.mail = :email")
+    @Query("select u from UserEntity u where u.email = :email")
     Optional<UserEntity> findByEmail(@Param("email")String email);
 }

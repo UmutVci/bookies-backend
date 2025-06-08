@@ -10,7 +10,6 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
 public class LikedBookResponseDTO extends BaseResponseDTO<LikedBookResponseDTO> {
     private BookShortResponseDTO book;
     private UserShortResponseDTO user;

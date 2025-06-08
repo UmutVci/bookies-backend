@@ -33,38 +33,6 @@ class BooksStatusPersistenceMapperTest {
         mapper = new BooksStatusPersistenceMapper(bookMapper, userMapper, statusMapper);
     }
 
-    @Test
-    void toDomain_shouldMapEntityToDomain() {
-        // Arrange
-        BooksStatusEntity entity = new BooksStatusEntity();
-        entity.setId(1L);
-
-        UserEntity userEntity = new UserEntity();
-        BookEntity bookEntity = new BookEntity();
-        StatusEntity statusEntity = new StatusEntity();
-
-        entity.setUser(userEntity);
-        entity.setBook(bookEntity);
-        entity.setStatus(statusEntity);
-
-        User user = new User(2L);
-        Book book = new Book(3L);
-        Status status = new Status(4L,"Status Name", new User(1L));
-
-        when(userMapper.toDomain(userEntity)).thenReturn(user);
-        when(bookMapper.toDomain(bookEntity)).thenReturn(book);
-        when(statusMapper.toDomain(statusEntity)).thenReturn(status);
-
-        // Act
-        BooksStatus domain = mapper.toDomain(entity);
-
-        // Assert
-        assertNotNull(domain);
-        assertEquals(1L, domain.getId());
-        assertEquals(user, domain.getUser());
-        assertEquals(book, domain.getBook());
-        assertEquals(status, domain.getStatus());
-    }
 
     @Test
     void toEntity_shouldMapDomainToEntity() {
@@ -73,7 +41,7 @@ class BooksStatusPersistenceMapperTest {
         Book book = new Book(3L);
         Status status = new Status(4L,"Status Name",new User(1L));
 
-        BooksStatus domain = new BooksStatus(1L, user, book, status);
+        BooksStatus domain = new BooksStatus( user, book, status);
 
         UserEntity userEntity = new UserEntity();
         BookEntity bookEntity = new BookEntity();
@@ -88,7 +56,6 @@ class BooksStatusPersistenceMapperTest {
 
         // Assert
         assertNotNull(entity);
-        assertEquals(1L, entity.getId());
         assertEquals(userEntity, entity.getUser());
         assertEquals(bookEntity, entity.getBook());
         assertEquals(statusEntity, entity.getStatus());

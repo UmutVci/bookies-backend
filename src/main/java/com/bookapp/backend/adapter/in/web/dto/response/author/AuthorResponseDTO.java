@@ -7,8 +7,6 @@ import lombok.*;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
-
 public class AuthorResponseDTO extends BaseResponseDTO<AuthorResponseDTO> {
     private String name;
     private String description;

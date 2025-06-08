@@ -15,13 +15,11 @@ public class BooksStatusPersistenceMapper {
 
     public BooksStatus toDomain(BooksStatusEntity entity) {
         if (entity == null) return null;
-
-        return new BooksStatus(
-                entity.getId(),
-                userMapper.toDomain(entity.getUser()),
-                bookMapper.toDomain(entity.getBook()),
-                statusMapper.toDomain(entity.getStatus())
-        );
+        BooksStatus booksStatus = new BooksStatus();
+        booksStatus.setId(entity.getId());
+        booksStatus.setBook(bookMapper.toDomain(entity.getBook()));
+        booksStatus.setStatus(statusMapper.toDomain(entity.getStatus()));
+        return booksStatus;
     }
 
     public BooksStatusEntity toEntity(BooksStatus domain) {

@@ -29,7 +29,6 @@ public class User extends BaseModel implements UserDetails {
     private NonNegativeInteger followingCount = new NonNegativeInteger(0);
 
     public User(String username, String email, String password, LocalDate birthdayDate) {
-        super(null);
         if (username == null || username.isBlank()) {
             throw new IllegalArgumentException("Benutzername darf nicht leer sein");
         }
@@ -37,6 +36,9 @@ public class User extends BaseModel implements UserDetails {
         this.email = email;
         this.password = password;
         this.birthdayDate = birthdayDate;
+    }
+    public User(Long id){
+        this.id = id;
     }
 
     public User(
@@ -55,10 +57,6 @@ public class User extends BaseModel implements UserDetails {
         this.birthdayDate = birthdayDate;
         this.followersCount = followersCount;
         this.followingCount = followingCount;
-    }
-
-    public User(Long userId) {
-        super(userId);
     }
 
     public void follow(User other) {

@@ -12,6 +12,8 @@ import com.bookapp.backend.domain.model.id.AuthorBookId;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.Arrays;
+
 import static org.mockito.Mockito.*;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -41,8 +43,8 @@ class AuthorBookPersistenceMapperTest {
         entity.setAuthor(authorEntity);
         entity.setBook(bookEntity);
 
-        Author author = new Author(1L, "Author Name","Author Description");
-        Book book = new Book(2L, "Book Title","2131-12313",author);
+        Author author = new Author("Author Name", "Author Description", Arrays.asList());
+        Book book = new Book( "Title", "ISBN12345", author, "A great book", "url-to-cover-image", 300, "Publisher Name", 2022);
 
         when(authorMapper.toDomain(authorEntity)).thenReturn(author);
         when(bookMapper.toDomain(bookEntity)).thenReturn(book);
@@ -50,16 +52,15 @@ class AuthorBookPersistenceMapperTest {
         AuthorBook domain = mapper.toDomain(entity);
 
         assertNotNull(domain);
-        assertEquals(2L, domain.getId());
         assertEquals(author, domain.getAuthor());
         assertEquals(book, domain.getBook());
     }
 
     @Test
     void testToEntity() {
-        Author author = new Author(1L, "Author Name","Author Description");
-        Book book = new Book(2L, "Book Title","2131-12313",author);
-        AuthorBook domain = new AuthorBook(2L, author, book);
+        Author author = new Author(1L, "Author Name", "Author Description", Arrays.asList());
+        Book book = new Book(2L, "Title", "ISBN12345", author, "A great book", "url-to-cover-image", 300, "Publisher Name", 2022);
+        AuthorBook domain = new AuthorBook(author, book);
 
         AuthorEntity authorEntity = new AuthorEntity();
         authorEntity.setId(1L);

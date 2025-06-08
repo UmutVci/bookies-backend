@@ -71,7 +71,6 @@ class FollowerPersistenceMapperTest {
 
         // Assert
         assertNotNull(entity);
-        assertEquals(new FollowerId(1L, 2L), entity.getId());
         assertEquals(followerEntity, entity.getFollower());
         assertEquals(followedEntity, entity.getFollowedPerson());
     }

@@ -11,7 +11,6 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
 public class ListResponseDTO extends BaseResponseDTO<ListResponseDTO> {
     private String title;
     private UserShortResponseDTO owner;

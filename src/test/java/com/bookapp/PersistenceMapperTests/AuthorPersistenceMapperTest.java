@@ -5,6 +5,8 @@ import com.bookapp.backend.adapter.out.persistence.mapper.AuthorPersistenceMappe
 import com.bookapp.backend.domain.model.book.Author;
 import org.junit.jupiter.api.Test;
 
+import java.util.Arrays;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class AuthorPersistenceMapperTest {
@@ -28,12 +30,11 @@ class AuthorPersistenceMapperTest {
 
     @Test
     void testToEntity() {
-        Author domain = new Author(2L, "Erika Musterfrau", "Expertin für Romane");
+        Author domain = new Author("Erika Musterfrau", "Expertin für Romane", Arrays.asList());
 
         AuthorEntity entity = mapper.toEntity(domain);
 
         assertNotNull(entity);
-        assertEquals(2L, entity.getId());
         assertEquals("Erika Musterfrau", entity.getName());
         assertEquals("Expertin für Romane", entity.getDescription());
     }

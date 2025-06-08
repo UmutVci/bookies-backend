@@ -65,11 +65,6 @@ public class BookWebMapper {
         authorDto.setName(book.getAuthor().getName());
         dto.setAuthor(authorDto);
 
-        StatusShortResponseDTO statusDto = new StatusShortResponseDTO();
-        statusDto.setId(book.getStatus().getId());
-        statusDto.setStatus(book.getStatus().getStatus());
-        dto.setStatus(statusDto);
-
         return dto;
     }
 }

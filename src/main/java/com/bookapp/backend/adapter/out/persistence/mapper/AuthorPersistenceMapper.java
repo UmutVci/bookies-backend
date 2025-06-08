@@ -11,11 +11,11 @@ public class AuthorPersistenceMapper {
 
     public Author toDomain(AuthorEntity entity) {
         if (entity == null) return null;
-        return new Author(
-                entity.getId(),
-                entity.getName(),
-                entity.getDescription()
-        );
+        Author newAut = new Author();
+        newAut.setId(entity.getId());
+        newAut.setName(entity.getName());
+        newAut.setDescription(entity.getDescription());
+        return newAut;
     }
 
     public AuthorEntity toEntity(Author domain) {

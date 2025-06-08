@@ -1,10 +1,8 @@
 package com.bookapp.backend.domain.model.base;
 
 import com.bookapp.backend.domain.model.id.AuthorBookId;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
+import lombok.experimental.SuperBuilder;
 
 import java.time.LocalDateTime;
 
@@ -12,15 +10,14 @@ import java.time.LocalDateTime;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@SuperBuilder
 public abstract class BaseModel {
     protected Long id;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
 
-    protected BaseModel(Long id) {
+    public BaseModel(long id) {
         this.id = id;
     }
-
-
 }
