@@ -80,7 +80,7 @@ public class UserRepositoryAdapter implements IUserRepository {
     }
 
     @Override
-    public Page<User> searchBook(String username, Pageable pageable) {
+    public Page<User> searchUser(String username, Pageable pageable) {
         return convertToDomainPage(iJpaUserRepository.findByTitleContainingIgnoreCase(username, pageable));
     }
 }

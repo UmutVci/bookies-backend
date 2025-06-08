@@ -1,11 +1,16 @@
 package com.bookapp.backend.adapter.out.persistence.adapter;
 
 import com.bookapp.backend.adapter.out.persistence.entity.AuthorEntity;
+import com.bookapp.backend.adapter.out.persistence.entity.UserEntity;
 import com.bookapp.backend.adapter.out.persistence.mapper.AuthorPersistenceMapper;
 import com.bookapp.backend.adapter.out.persistence.repository.IJpaAuthorRepository;
 import com.bookapp.backend.domain.model.book.Author;
+import com.bookapp.backend.domain.model.user.User;
 import com.bookapp.backend.domain.ports.out.IAuthorRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -48,5 +53,20 @@ public class AuthorRepositoryAdapter implements IAuthorRepository {
     public Author update(Author dto, Long aLong) {
         // TODO: Update code will be added later
         return null;
+    }
+
+    private Page<Author> convertToDomainPage(Page<AuthorEntity> authorEntityPage) {
+        List<Author> bookList = authorEntityPage.getContent()
+                .stream()
+                .map(authorMapper::toDomain)
+                .toList();
+
+        Pageable pageable = authorEntityPage.getPageable();
+        return new PageImpl<>(bookList, pageable, authorEntityPage.getTotalElements());
+    }
+
+    @Override
+    public Page<Author> searchAuthor(String name, Pageable pageable) {
+        return convertToDomainPage(iJpaAuthorRepository.findByTitleContainingIgnoreCase(name, pageable));
     }
 }

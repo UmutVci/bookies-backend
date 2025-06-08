@@ -5,6 +5,9 @@ import com.bookapp.backend.domain.ports.in.IAuthorService;
 import com.bookapp.backend.domain.ports.out.IAuthorRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -52,4 +55,9 @@ public class AuthorUseCases implements IAuthorService {
         }
     }
 
+    @Override
+    public Page<Author> searchAuthor(String name, int page, int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        return authorRepository.searchAuthor(name,pageable);
+    }
 }

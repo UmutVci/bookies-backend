@@ -11,5 +11,5 @@ public interface IUserRepository extends IBaseRepository<User, Long>{
     Optional<User> findByUsername(String username);
     Optional<User> findByEmail(String email);
     Page<User> findAll(Pageable pageable);
-    Page<User> searchBook(String username, Pageable pageable);
+    Page<User> searchUser(String username, Pageable pageable);
 }

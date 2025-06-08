@@ -9,6 +9,8 @@ import com.bookapp.backend.domain.ports.in.IAuthorService;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.hateoas.CollectionModel;
 import org.springframework.hateoas.MediaTypes;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -92,4 +94,45 @@ public class AuthorController {
         );
         return ResponseEntity.noContent().build();
     }
+
+    @GetMapping("/search/{keyword}")
+    public ResponseEntity<CollectionModel<AuthorResponseDTO>> searchAuthor(@PathVariable String keyword,
+                                                                           @RequestParam(defaultValue = "0") int page,
+                                                                           @RequestParam(defaultValue = "12") int size) {
+
+        Page<Author> authorPage = authorService.searchAuthor(keyword, page, size);
+
+        List<AuthorResponseDTO> responseList = authorPage.getContent().stream()
+                .map(authorWebMapper::toResponseDto)
+                .peek(dto -> {
+                    dto.add(linkTo(methodOn(AuthorController.class).getAuthorById(dto.getId())).withSelfRel());
+                    dto.add(linkTo(methodOn(AuthorController.class).updateAuthor(dto.getId(), null)).withRel("update"));
+                    dto.add(linkTo(methodOn(AuthorController.class).deleteAuthor(dto.getId())).withRel("delete"));
+                })
+                .collect(Collectors.toList());
+
+        CollectionModel<AuthorResponseDTO> collectionModel = CollectionModel.of(responseList);
+
+        collectionModel.add(linkTo(methodOn(AuthorController.class)
+                .searchAuthor(keyword, page, size)).withSelfRel());
+
+        if (authorPage.hasPrevious()) {
+            collectionModel.add(linkTo(methodOn(AuthorController.class)
+                    .searchAuthor(keyword, page - 1, size)).withRel("prev"));
+        }
+
+        if (authorPage.hasNext()) {
+            collectionModel.add(linkTo(methodOn(AuthorController.class)
+                    .searchAuthor(keyword, page + 1, size)).withRel("next"));
+        }
+
+        collectionModel.add(linkTo(methodOn(AuthorController.class)
+                .searchAuthor(keyword, 0, size)).withRel("first"));
+
+        collectionModel.add(linkTo(methodOn(AuthorController.class)
+                .searchAuthor(keyword, authorPage.getTotalPages() - 1, size)).withRel("last"));
+
+        return ResponseEntity.ok(collectionModel);
+    }
+
 }

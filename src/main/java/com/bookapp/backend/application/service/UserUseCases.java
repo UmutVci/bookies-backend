@@ -82,6 +82,6 @@ public class UserUseCases implements IUserService {
     @Override
     public Page<User> searchUser(String username, int page, int size) {
         Pageable pageable = PageRequest.of(page, size);
-        return userRepository.searchBook(username, pageable);
+        return userRepository.searchUser(username, pageable);
     }
 }
