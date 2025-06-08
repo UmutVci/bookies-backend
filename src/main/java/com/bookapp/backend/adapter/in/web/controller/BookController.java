@@ -9,6 +9,9 @@ import com.bookapp.backend.domain.ports.in.IBookService;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.hateoas.CollectionModel;
 import org.springframework.hateoas.MediaTypes;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -28,9 +31,12 @@ public class BookController {
     private final BookWebMapper bookWebMapper;
 
     @GetMapping
-    public ResponseEntity<List<BookResponseDTO>> getAllBooks() {
-        List<Book> books = bookService.getAll();
-        List<BookResponseDTO> responseList = books.stream()
+    public ResponseEntity<CollectionModel<BookResponseDTO>> getAllBooks(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "12") int size) {
+
+        Page<Book> bookPage = bookService.getBooksPaging(page, size);
+        List<BookResponseDTO> responseList = bookPage.getContent().stream()
                 .map(bookWebMapper::toResponseDto)
                 .peek(dto -> {
                     dto.add(linkTo(methodOn(BookController.class).getBookById(dto.getId())).withSelfRel());
@@ -39,7 +45,28 @@ public class BookController {
                 })
                 .collect(Collectors.toList());
 
-        return ResponseEntity.ok(responseList);
+        CollectionModel<BookResponseDTO> collectionModel = CollectionModel.of(responseList);
+
+        collectionModel.add(linkTo(methodOn(BookController.class)
+                .getAllBooks(page, size)).withSelfRel());
+
+        if (bookPage.hasPrevious()) {
+            collectionModel.add(linkTo(methodOn(BookController.class)
+                    .getAllBooks(page - 1, size)).withRel("prev"));
+        }
+
+        if (bookPage.hasNext()) {
+            collectionModel.add(linkTo(methodOn(BookController.class)
+                    .getAllBooks(page + 1, size)).withRel("next"));
+        }
+
+        collectionModel.add(linkTo(methodOn(BookController.class)
+                .getAllBooks(0, size)).withRel("first"));
+
+        collectionModel.add(linkTo(methodOn(BookController.class)
+                .getAllBooks(bookPage.getTotalPages() - 1, size)).withRel("last"));
+
+        return ResponseEntity.ok(collectionModel);
     }
 
     @GetMapping("/{id}")

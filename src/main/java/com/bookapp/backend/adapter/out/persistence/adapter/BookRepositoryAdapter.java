@@ -6,10 +6,14 @@ import com.bookapp.backend.adapter.out.persistence.repository.IJpaBookRepository
 import com.bookapp.backend.domain.model.book.Book;
 import com.bookapp.backend.domain.ports.out.IBookRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Repository
 @RequiredArgsConstructor
@@ -48,5 +52,19 @@ public class BookRepositoryAdapter implements IBookRepository {
     public Book update(Book dto, Long aLong) {
         // TODO: Update logic will be implemented later
         return null;
+    }
+
+    private Page<Book> convertToDomainPage(Page<BookEntity> bookEntityPage) {
+        List<Book> bookList = bookEntityPage.getContent().stream()
+                .map(bookMapper::toDomain)
+                .collect(Collectors.toList());
+
+        Pageable pageable = bookEntityPage.getPageable();
+        return new PageImpl<>(bookList, pageable, bookEntityPage.getTotalElements());
+    }
+
+    @Override
+    public Page<Book> findAll(Pageable pageable) {
+        return convertToDomainPage(iJpaBookRepository.findAll(pageable));
     }
 }

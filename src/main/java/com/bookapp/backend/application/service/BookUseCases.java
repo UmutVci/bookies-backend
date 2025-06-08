@@ -5,6 +5,9 @@ import com.bookapp.backend.domain.ports.in.IBookService;
 import com.bookapp.backend.domain.ports.out.IBookRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -50,5 +53,11 @@ public class BookUseCases implements IBookService {
         if (bookRepository.findById(id).isEmpty()) {
             throw new EntityNotFoundException("Book with id " + id + " was not found");
         }
+    }
+
+    @Override
+    public Page<Book> getBooksPaging(int page, int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        return bookRepository.findAll(pageable);
     }
 }

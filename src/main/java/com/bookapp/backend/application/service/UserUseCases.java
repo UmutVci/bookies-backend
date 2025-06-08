@@ -5,6 +5,9 @@ import com.bookapp.backend.domain.ports.in.IUserService;
 import com.bookapp.backend.domain.ports.out.IUserRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -68,5 +71,11 @@ public class UserUseCases implements IUserService {
         if (userRepository.findById(id).isEmpty()) {
             throw new EntityNotFoundException("User with id " + id + " was not found");
         }
+    }
+
+    @Override
+    public Page<User> getUsersPaging(int page, int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        return userRepository.findAll(pageable);
     }
 }

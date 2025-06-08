@@ -8,10 +8,14 @@ import com.bookapp.backend.adapter.in.web.mapper.UserWebMapper;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.hateoas.CollectionModel;
 import org.springframework.hateoas.MediaTypes;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.*;
 
@@ -23,6 +27,47 @@ public class UserController {
     private final IUserService userService;
     private final UserWebMapper userWebMapper;
 
+    @GetMapping
+    public ResponseEntity<CollectionModel<UserResponseDTO>> getUsersPaging(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size
+    ) {
+        Page<User> userPage = userService.getUsersPaging(page, size);
+
+        List<UserResponseDTO> responseList = userPage.getContent().stream()
+                .map(userWebMapper::toResponseDTO)
+                .peek(dto -> {
+                    dto.add(linkTo(methodOn(UserController.class).getUserById(dto.getId())).withSelfRel());
+                    dto.add(linkTo(methodOn(UserController.class).updateUserById(dto.getId(), null)).withRel("update"));
+                    dto.add(linkTo(methodOn(UserController.class).deleteUserById(dto.getId())).withRel("delete"));
+                })
+                .toList();
+
+        CollectionModel<UserResponseDTO> collectionModel = CollectionModel.of(responseList);
+
+        collectionModel.add(linkTo(methodOn(UserController.class)
+                .getUsersPaging(page, size)).withSelfRel());
+
+        if (userPage.hasPrevious()) {
+            collectionModel.add(linkTo(methodOn(UserController.class)
+                    .getUsersPaging(page - 1, size)).withRel("prev"));
+        }
+
+        if (userPage.hasNext()) {
+            collectionModel.add(linkTo(methodOn(UserController.class)
+                    .getUsersPaging(page + 1, size)).withRel("next"));
+        }
+
+        collectionModel.add(linkTo(methodOn(UserController.class)
+                .getUsersPaging(0, size)).withRel("first"));
+
+        collectionModel.add(linkTo(methodOn(UserController.class)
+                .getUsersPaging(userPage.getTotalPages() - 1, size)).withRel("last"));
+
+        return ResponseEntity.ok(collectionModel);
+    }
+
+
     @GetMapping("/{id}")
     public ResponseEntity<UserResponseDTO> getUserById(@PathVariable Long id) {
         User user = userService.getById(id)
@@ -31,7 +76,6 @@ public class UserController {
         UserResponseDTO response = userWebMapper.toResponseDTO(user);
         response.add(linkTo(methodOn(UserController.class).getUserById(id)).withSelfRel());
         response.add(linkTo(methodOn(UserController.class).updateUserById(id, null)).withRel("update"));
-        //Burada Null atılmasına dikkat et ne olacağını kontrol et umuta sor
         response.add(linkTo(methodOn(UserController.class).deleteUserById(id)).withRel("delete"));
         response.add(linkTo(methodOn(AuthController.class).logout()).withRel("logout"));
 
