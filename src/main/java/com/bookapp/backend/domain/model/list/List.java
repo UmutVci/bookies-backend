@@ -17,6 +17,8 @@ public class List extends BaseModel {
 
     private User user;
     private String name;
+    private java.util.List<String> items = new java.util.ArrayList<>();
+
 
     public List(Long id, User user, String name) {
         super(id);
@@ -31,6 +33,10 @@ public class List extends BaseModel {
         super(listId);
     }
 
+    public static java.util.List<List> of(List... lists) {
+        return java.util.List.of(lists);
+    }
+
     public void rename(String newName) {
         if (newName == null || newName.isBlank()) {
             throw new IllegalArgumentException("Listenname darf nicht leer sein");
@@ -40,4 +46,9 @@ public class List extends BaseModel {
     public List(Long id) {
         super(id);
     }
+    public int size() {
+        return items.size();
+    }
+
+
 }

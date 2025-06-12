@@ -14,9 +14,8 @@ import java.util.Objects;
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
 public class Follower extends BaseModel {
-
-    private final User follower;
-    private final User followed;
+    private  User follower;
+    private  User followed;
 
     public Follower(Long id, User follower, User followed) {
         super(id);
@@ -25,5 +24,9 @@ public class Follower extends BaseModel {
         if (follower.equals(followed)) {
             throw new IllegalStateException("Ein Benutzer kann sich nicht selbst folgen");
         }
+    }
+
+    public Follower() {
+
     }
 }
