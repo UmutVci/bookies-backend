@@ -28,6 +28,7 @@ public class List extends BaseModel {
     }
 
     public List(@NotNull(message = "ListID muss zugewiesen worden sein") long listId) {
+        super(listId);
     }
 
     public void rename(String newName) {
@@ -35,5 +36,8 @@ public class List extends BaseModel {
             throw new IllegalArgumentException("Listenname darf nicht leer sein");
         }
         this.name = newName;
+    }
+    public List(Long id) {
+        super(id);
     }
 }
