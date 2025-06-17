@@ -1,4 +1,4 @@
-package com.bookapp.AuthenticationTests;
+package com.bookapp.ControllerTests;
 
 import com.bookapp.backend.adapter.in.web.controller.AuthController;
 import com.bookapp.backend.adapter.in.web.dto.request.user.UserLoginRequestDTO;

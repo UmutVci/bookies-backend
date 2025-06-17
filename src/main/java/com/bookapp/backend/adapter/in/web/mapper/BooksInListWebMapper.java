@@ -22,6 +22,7 @@ public class BooksInListWebMapper {
 
     public BooksInListResponseDTO toResponseDto(BooksInList entity) {
         BooksInListResponseDTO dto = new BooksInListResponseDTO();
+
         dto.setId(entity.getId());
         dto.setCreatedAt(entity.getCreatedAt());
         dto.setUpdatedAt(entity.getUpdatedAt());
@@ -35,7 +36,9 @@ public class BooksInListWebMapper {
         listDto.setId(entity.getList().getId());
         listDto.setTitle(entity.getList().getName());
         dto.setList(listDto);
+
         dto.setOrderInList(entity.getOrderInList());
+
         return dto;
     }
 }

@@ -18,3 +18,4 @@ public class BooksStatus extends BaseModel {
     private Status status;
 }
 
+

@@ -80,6 +80,20 @@ public class User extends BaseModel implements UserDetails {
         this.followingCount = this.followingCount.decrement();
         other.followersCount = other.followersCount.decrement();
     }
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof User)) return false;
+        User user = (User) o;
+        return id != null && id.equals(user.id);
+    }
+    @Override
+    public int hashCode() {
+        return id != null ? id.hashCode() : 0;
+    }
+
+
+
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {

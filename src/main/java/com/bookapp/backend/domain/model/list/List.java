@@ -17,6 +17,8 @@ public class List extends BaseModel {
 
     private User user;
     private String name;
+    private java.util.List<String> items = new java.util.ArrayList<>();
+
 
     public List(Long id, User user, String name) {
         super(id);
@@ -28,6 +30,11 @@ public class List extends BaseModel {
     }
 
     public List(@NotNull(message = "ListID muss zugewiesen worden sein") long listId) {
+        super(listId);
+    }
+
+    public static java.util.List<List> of(List... lists) {
+        return java.util.List.of(lists);
     }
 
     public void rename(String newName) {
@@ -36,4 +43,12 @@ public class List extends BaseModel {
         }
         this.name = newName;
     }
+    public List(Long id) {
+        super(id);
+    }
+    public int size() {
+        return items.size();
+    }
+
+
 }
