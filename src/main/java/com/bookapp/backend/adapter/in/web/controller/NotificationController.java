@@ -40,4 +40,8 @@ public class NotificationController {
         return CollectionModel.of(dtoList);
     }
 
+    @PatchMapping("/{id}/read")
+    public void markAsRead(@PathVariable Long id) {
+        notificationService.markAsRead(id);
+    }
 }

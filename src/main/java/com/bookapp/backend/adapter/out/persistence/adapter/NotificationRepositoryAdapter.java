@@ -2,7 +2,7 @@ package com.bookapp.backend.adapter.out.persistence.adapter;
 
 import com.bookapp.backend.adapter.out.persistence.entity.NotificationEntity;
 import com.bookapp.backend.adapter.out.persistence.mapper.NotificationPersistenceMapper;
-import com.bookapp.backend.adapter.out.persistence.repository.INotificationJpaRepository;
+import com.bookapp.backend.adapter.out.persistence.repository.IJpaNotificationRepository;
 import com.bookapp.backend.domain.model.notification.Notification;
 import com.bookapp.backend.domain.ports.out.INotificationRepository;
 import lombok.RequiredArgsConstructor;
@@ -16,7 +16,7 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class NotificationRepositoryAdapter implements INotificationRepository {
 
-    private final INotificationJpaRepository jpaRepository;
+    private final IJpaNotificationRepository jpaRepository;
     private final NotificationPersistenceMapper mapper;
 
     @Override

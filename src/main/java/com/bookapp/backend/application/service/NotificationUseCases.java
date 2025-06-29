@@ -53,12 +53,6 @@ public class NotificationUseCases implements INotificationService {
     }
 
     @Override
-    public void createLikeReviewNotification(Long senderId, Long receiverId, String reviewId) {
-        Notification n = new Notification(senderId, receiverId, NotificationType.LIKE_REVIEW, reviewId, false);
-        notificationRepository.save(n);
-    }
-
-    @Override
     public void createFollowListNotification(Long senderId, Long receiverId, String listId) {
         Notification n = new Notification(senderId, receiverId, NotificationType.FOLLOW_LIST, listId, false);
         notificationRepository.save(n);
@@ -69,4 +63,13 @@ public class NotificationUseCases implements INotificationService {
         Notification n = new Notification(senderId, receiverId, NotificationType.LIKE_COMMENT, commentId, false);
         notificationRepository.save(n);
     }
+
+    @Override
+    public void markAsRead(Long id) {
+        notificationRepository.findById(id).ifPresent(n -> {
+            n.setRead(true);
+            notificationRepository.save(n);
+        });
+    }
+
 }
