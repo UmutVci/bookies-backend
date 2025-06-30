@@ -1,12 +1,16 @@
 package com.bookapp.backend.domain.model.likedcomment;
 
-import com.bookapp.backend.domain.model.base.BaseModel;
 import com.bookapp.backend.domain.model.id.LikedCommentId;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
 import lombok.*;
 
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class LikedComment extends BaseModel {
+@Entity
+public class LikedComment {
+
+    @EmbeddedId
     private LikedCommentId id;
 }

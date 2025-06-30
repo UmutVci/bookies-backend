@@ -2,6 +2,8 @@ package com.bookapp.backend.domain.model.listfollow;
 
 import com.bookapp.backend.domain.model.base.BaseModel;
 import com.bookapp.backend.domain.model.id.ListFollowId;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -9,6 +11,9 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class ListFollow extends BaseModel {
+@Entity
+public class ListFollow {
+
+    @EmbeddedId
     private ListFollowId id;
 }

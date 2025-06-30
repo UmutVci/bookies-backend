@@ -12,7 +12,9 @@ import lombok.experimental.SuperBuilder;
 @NoArgsConstructor
 @AllArgsConstructor
 @SuperBuilder
-public class LikedCommentEntity extends BaseEntity<LikedCommentId> {
+public class LikedCommentEntity {
+    @EmbeddedId
+    private LikedCommentId id;
 
     @MapsId("userId")
     @ManyToOne(fetch = FetchType.LAZY)

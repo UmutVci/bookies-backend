@@ -1,6 +1,7 @@
 package com.bookapp.backend.adapter.out.persistence.entity;
 
 import com.bookapp.backend.domain.model.id.BooksInListId;
+import com.bookapp.backend.domain.model.id.FollowerId;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
@@ -12,7 +13,10 @@ import lombok.experimental.SuperBuilder;
 @NoArgsConstructor
 @AllArgsConstructor
 @SuperBuilder
-public class BooksInListEntity extends BaseEntity<BooksInListId> {
+public class BooksInListEntity {
+
+    @EmbeddedId
+    private BooksInListId id;
 
     @MapsId("listId")
     @ManyToOne(fetch = FetchType.LAZY)

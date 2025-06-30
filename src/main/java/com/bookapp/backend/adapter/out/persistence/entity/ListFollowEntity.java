@@ -12,7 +12,10 @@ import lombok.experimental.SuperBuilder;
 @NoArgsConstructor
 @AllArgsConstructor
 @SuperBuilder
-public class ListFollowEntity extends BaseEntity<ListFollowId> {
+public class ListFollowEntity {
+
+    @EmbeddedId
+    private ListFollowId id;
 
     @MapsId("userId")
     @ManyToOne(fetch = FetchType.LAZY)
