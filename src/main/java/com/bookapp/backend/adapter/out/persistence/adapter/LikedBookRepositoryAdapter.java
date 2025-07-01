@@ -49,7 +49,8 @@ public class LikedBookRepositoryAdapter implements ILikedBookRepository {
 
     @Override
     public LikedBook update(LikedBook dto, LikedBookId id) {
-        // TODO: Update logic will be implemented later
-        return null;
+        LikedBookEntity likedBookEntity = likedBookMapper.toEntity(dto);
+        LikedBookEntity updatedLikedBook = iJpaLikedBookRepository.save(likedBookEntity);
+        return likedBookMapper.toDomain(updatedLikedBook);
     }
 }

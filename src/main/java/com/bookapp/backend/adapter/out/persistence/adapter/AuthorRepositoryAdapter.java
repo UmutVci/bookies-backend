@@ -1,11 +1,9 @@
 package com.bookapp.backend.adapter.out.persistence.adapter;
 
 import com.bookapp.backend.adapter.out.persistence.entity.AuthorEntity;
-import com.bookapp.backend.adapter.out.persistence.entity.UserEntity;
 import com.bookapp.backend.adapter.out.persistence.mapper.AuthorPersistenceMapper;
 import com.bookapp.backend.adapter.out.persistence.repository.IJpaAuthorRepository;
 import com.bookapp.backend.domain.model.book.Author;
-import com.bookapp.backend.domain.model.user.User;
 import com.bookapp.backend.domain.ports.out.IAuthorRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -31,6 +29,7 @@ public class AuthorRepositoryAdapter implements IAuthorRepository {
                 .map(authorMapper::toDomain)
                 .toList();
     }
+    // Peter.riegler@thws.de
 
     @Override
     public Optional<Author> findById(Long aLong) {
@@ -51,8 +50,9 @@ public class AuthorRepositoryAdapter implements IAuthorRepository {
 
     @Override
     public Author update(Author dto, Long aLong) {
-        // TODO: Update code will be added later
-        return null;
+        AuthorEntity authorEntity = authorMapper.toEntity(dto);
+        AuthorEntity updatedEntity = iJpaAuthorRepository.save(authorEntity);
+        return authorMapper.toDomain(updatedEntity);
     }
 
     private Page<Author> convertToDomainPage(Page<AuthorEntity> authorEntityPage) {

@@ -45,7 +45,8 @@ public class StatusRepositoryAdapter implements IStatusRepository {
 
     @Override
     public Status update(Status dto, Long aLong) {
-        // TODO: Update logic will be implemented later
-        return null;
+        StatusEntity statusEntity = statusMapper.toEntity(dto);
+        StatusEntity updatedStatus = iJpaStatusRepository.save(statusEntity);
+        return statusMapper.toDomain(updatedStatus);
     }
 }

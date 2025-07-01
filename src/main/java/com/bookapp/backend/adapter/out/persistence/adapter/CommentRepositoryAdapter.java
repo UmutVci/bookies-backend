@@ -49,8 +49,9 @@ public class CommentRepositoryAdapter implements ICommentRepository {
 
     @Override
     public Comment update(Comment dto, Long id) {
-        // Update-Logik wird später implementiert
-        return null;
+        CommentEntity comment = commentMapper.toEntity(dto);
+        CommentEntity updatedComment = jpaRepository.save(comment);
+        return commentMapper.toDomain(updatedComment);
     }
 
     private Page<Comment> convertToDomainPage(Page<CommentEntity> commentEntityPage) {

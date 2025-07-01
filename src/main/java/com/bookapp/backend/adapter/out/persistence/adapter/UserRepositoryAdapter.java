@@ -53,8 +53,9 @@ public class UserRepositoryAdapter implements IUserRepository {
 
     @Override
     public User update(User dto, Long aLong) {
-        // TODO: Update logic will be implemented later
-        return null;
+        UserEntity user = userPersistenceMapper.toEntity(dto);
+        UserEntity updatedUser = iJpaUserRepository.save(user);
+        return userPersistenceMapper.toDomain(updatedUser);
     }
 
     @Override

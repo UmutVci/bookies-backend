@@ -97,7 +97,7 @@ public class AuthorController {
     public ResponseEntity<AuthorResponseDTO> updateAuthor(@PathVariable Long id,
                                                           @Valid @RequestBody AuthorUpdateRequestDTO requestDTO) {
         Author updatedAuthor = authorWebMapper.toDomain(requestDTO);
-        updatedAuthor.setId(id); // sadece burada id atanır kontrol etsek tatlı olur sonrasında
+        updatedAuthor.setId(id);
         Author result = authorService.update(id, updatedAuthor);
         AuthorResponseDTO dto = authorWebMapper.toResponseDto(result);
 

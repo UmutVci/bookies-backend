@@ -50,8 +50,9 @@ public class BookRepositoryAdapter implements IBookRepository {
 
     @Override
     public Book update(Book dto, Long aLong) {
-        // TODO: Update logic will be implemented later
-        return null;
+        BookEntity book = bookMapper.toEntity(dto);
+        BookEntity updatedBook = iJpaBookRepository.save(book);
+        return bookMapper.toDomain(updatedBook);
     }
 
     private Page<Book> convertToDomainPage(Page<BookEntity> bookEntityPage) {

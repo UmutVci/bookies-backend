@@ -46,6 +46,8 @@ public class FollowerRepositoryAdapter implements IFollowerRepository {
     @Override
     public Follower update(Follower follower, FollowerId id) {
         // TODO: Update logic will be implemented later
-        return null;
+        FollowerEntity followerEntity = followerMapper.toEntity(follower);
+        FollowerEntity updatedFollower = jpaFollowerRepository.save(followerEntity);
+        return followerMapper.toDomain(updatedFollower);
     }
 }

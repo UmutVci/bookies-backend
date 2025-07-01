@@ -47,7 +47,8 @@ public class ListRepositoryAdapter implements IListRepository {
 
     @Override
     public List update(List dto, Long aLong) {
-        // TODO: Update logic will be implemented later
-        return null;
+        ListEntity list = listMapper.toEntity(dto);
+        ListEntity updatedList = iJpaListRepository.save(list);
+        return listMapper.toDomain(updatedList);
     }
 }
