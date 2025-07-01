@@ -6,12 +6,14 @@ import lombok.experimental.SuperBuilder;
 
 @Entity
 @Table(name = "books_status")
+@AttributeOverride(name = "id", column = @Column(name = "id"))
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @SuperBuilder
 public class BooksStatusEntity extends BaseEntity<Long> {
+
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")

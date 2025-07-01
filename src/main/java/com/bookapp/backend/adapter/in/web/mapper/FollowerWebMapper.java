@@ -13,9 +13,14 @@ import org.springframework.stereotype.Component;
 public class FollowerWebMapper {
 
     public Follower toDomain(FollowerRequestDTO dto) {
+        System.out.println("FollowerId: " + dto.getFollowerId());
+        System.out.println("FollowedId: " + dto.getFollowedId());
         User follower = new User(dto.getFollowerId());
         User followed = new User(dto.getFollowedId());
-        return new Follower(null, follower, followed);
+        if (dto.getFollowerId() == null || dto.getFollowedId() == null) {
+            throw new IllegalArgumentException("FollowerId oder FollowedId darf nicht null sein");
+        }
+        return new Follower(follower.getId(), follower, followed);
     }
 
 

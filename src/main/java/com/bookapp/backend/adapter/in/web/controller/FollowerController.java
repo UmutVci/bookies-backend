@@ -3,6 +3,7 @@ package com.bookapp.backend.adapter.in.web.controller;
 import com.bookapp.backend.adapter.in.web.dto.request.follow.FollowerRequestDTO;
 import com.bookapp.backend.adapter.in.web.dto.response.follow.FollowerResponseDTO;
 import com.bookapp.backend.adapter.in.web.mapper.FollowerWebMapper;
+import com.bookapp.backend.application.service.NotificationUseCases;
 import com.bookapp.backend.domain.model.follower.Follower;
 import com.bookapp.backend.domain.model.id.FollowerId;
 import com.bookapp.backend.domain.ports.in.IFollowerService;
@@ -28,6 +29,7 @@ public class FollowerController {
 
     private final IFollowerService followerService;
     private final FollowerWebMapper followerWebMapper;
+    private final NotificationUseCases notificationUseCases;
 
     @Operation(summary = "Get follower relation by composite ID")
     @ApiResponses(value = {
@@ -45,6 +47,7 @@ public class FollowerController {
 
         return ResponseEntity.ok(dto);
     }
+
     @Operation(summary = "Create a new follower relation")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "201", description = "Follower relation created successfully"),
@@ -54,6 +57,11 @@ public class FollowerController {
     public ResponseEntity<FollowerResponseDTO> createFollower(@Valid @RequestBody FollowerRequestDTO requestDTO) {
         Follower newFollower = followerWebMapper.toDomain(requestDTO);
         Follower saved = followerService.create(newFollower);
+
+        notificationUseCases.createFollowUserNotification(
+                saved.getFollower().getId(),
+                saved.getFollowed().getId()
+        );
 
         FollowerId id = new FollowerId(
                 saved.getFollower().getId(),
@@ -66,6 +74,7 @@ public class FollowerController {
 
         return ResponseEntity.status(HttpStatus.CREATED).body(dto);
     }
+
     @Operation(summary = "Delete a follower relation by composite ID")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "204", description = "Follower relation deleted successfully"),

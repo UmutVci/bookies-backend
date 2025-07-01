@@ -14,6 +14,9 @@ import lombok.experimental.SuperBuilder;
 @SuperBuilder
 public class FollowerEntity extends BaseEntity<FollowerId> {
 
+    @EmbeddedId
+    private FollowerId id;
+
     @MapsId("followerId")
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "follower_id", insertable = false, updatable = false)

@@ -27,8 +27,8 @@ public class Status extends BaseModel {
     }
 
     public Status(@NotNull(message = "StatusID muss zugewiesen worden sein") Long statusId) {
+        super(statusId);
     }
-
 
     public void rename(String newName) {
         if (newName == null || newName.isBlank()) {
