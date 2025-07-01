@@ -135,6 +135,7 @@ public class CommentController {
     public ResponseEntity<CommentResponseDTO> updateCommentById(@PathVariable Long id,
                                                                 @Valid @RequestBody CommentUpdateRequestDTO updateRequestDTO) {
         Comment updatedComment = commentWebMapper.toDomain(updateRequestDTO);
+        updatedComment.setId(id);
         Comment updated = commentService.update(id, updatedComment);
         CommentResponseDTO response = commentWebMapper.toResponseDto(updated);
 
