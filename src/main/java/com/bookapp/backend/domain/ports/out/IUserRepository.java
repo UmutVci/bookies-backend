@@ -8,6 +8,8 @@ import org.springframework.data.domain.Pageable;
 import java.util.Optional;
 
 public interface IUserRepository extends IBaseRepository<User, Long>{
+    void deleteAll();
+
     Optional<User> findByUsername(String username);
     Optional<User> findByEmail(String email);
     Page<User> findAll(Pageable pageable);

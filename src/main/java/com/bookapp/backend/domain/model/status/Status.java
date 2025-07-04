@@ -18,7 +18,7 @@ public class Status extends BaseModel {
     private User user;
 
     public Status(Long id, String status, User user) {
-        super(id);
+        super(id != null ? id : 0L);
         if (status == null || status.isBlank()) {
             throw new IllegalArgumentException("Statusname darf nicht leer sein");
         }

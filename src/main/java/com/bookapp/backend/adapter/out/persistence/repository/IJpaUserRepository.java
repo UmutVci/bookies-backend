@@ -18,4 +18,6 @@ public interface IJpaUserRepository extends IJpaBaseRepository<UserEntity, Long>
     Page<UserEntity> findAll(Pageable pageable);
     @Query("SELECT b FROM UserEntity b WHERE LOWER(b.username) LIKE LOWER(CONCAT('%', :keyword, '%'))")
     Page<UserEntity> findByTitleContainingIgnoreCase(@Param("keyword")String username, Pageable pageable);
+    void deleteAll();
+
 }

@@ -1,10 +1,8 @@
 package com.bookapp.backend.adapter.out.persistence.adapter;
 
-import com.bookapp.backend.adapter.out.persistence.entity.BookEntity;
 import com.bookapp.backend.adapter.out.persistence.entity.UserEntity;
 import com.bookapp.backend.adapter.out.persistence.mapper.UserPersistenceMapper;
 import com.bookapp.backend.adapter.out.persistence.repository.IJpaUserRepository;
-import com.bookapp.backend.domain.model.book.Book;
 import com.bookapp.backend.domain.model.user.User;
 import com.bookapp.backend.domain.ports.out.IUserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,6 +36,11 @@ public class UserRepositoryAdapter implements IUserRepository {
     public Optional<User> findById(Long aLong) {
         return iJpaUserRepository.findById(aLong).map(userPersistenceMapper::toDomain);
     }
+    @Override
+    public void deleteAll() {
+        iJpaUserRepository.deleteAll();
+    }
+
 
     @Override
     public User save(User entity) {
