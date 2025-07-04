@@ -11,6 +11,7 @@ import com.bookapp.backend.application.service.AuthUseCases;
 import com.bookapp.backend.application.service.JwtUseCases;
 import com.bookapp.backend.domain.model.user.User;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.ResponseEntity;
 
@@ -35,10 +36,14 @@ class AuthControllerTest {
     }
 
     @Test
+    @DisplayName("Login returns token and user info successfully")
     void login_shouldReturnTokenAndUserInfo() {
         // Arrange
-        UserLoginRequestDTO dto = new UserLoginRequestDTO();
-        User user = new User(1L);
+        var dto = new UserLoginRequestDTO();
+        dto.setUsername("testuser");
+        dto.setPassword("password123");  // falls Passwort nötig ist
+
+        var user = new User(1L);
         user.setUsername("testuser");
 
         when(userWebLoginMapper.toDomain(dto)).thenReturn(user);
@@ -51,20 +56,30 @@ class AuthControllerTest {
         // Assert
         assertEquals(200, response.getStatusCodeValue());
         assertNotNull(response.getBody());
-        assertEquals(1L, response.getBody().getId());
-        assertEquals("testuser", response.getBody().getUsername());
-        assertEquals("fake-jwt-token", response.getBody().getToken());
+
+        var body = response.getBody();
+        assertEquals(1L, body.getId());
+        assertEquals("testuser", body.getUsername());
+        assertEquals("fake-jwt-token", body.getToken());
+
+        // Verify interactions
+        verify(userWebLoginMapper).toDomain(dto);
+        verify(authService).login(user);
+        verify(jwtService).generateToken(user);
     }
 
     @Test
+    @DisplayName("Register creates and returns new user")
     void register_shouldReturnCreatedUser() {
         // Arrange
-        UserRegisterRequestDTO dto = new UserRegisterRequestDTO();
+        var dto = new UserRegisterRequestDTO();
+        dto.setUsername("testuser");
+        dto.setPassword("password123");
 
-        User user = new User(1L);
+        var user = new User(1L);
         user.setUsername("testuser");
 
-        UserRegisterResponseDTO responseDto = new UserRegisterResponseDTO();
+        var responseDto = new UserRegisterResponseDTO();
         responseDto.setId(1L);
         responseDto.setUsername("testuser");
 
@@ -78,11 +93,19 @@ class AuthControllerTest {
         // Assert
         assertEquals(201, response.getStatusCodeValue());
         assertNotNull(response.getBody());
-        assertEquals(1L, response.getBody().getId());
-        assertEquals("testuser", response.getBody().getUsername());
+
+        var body = response.getBody();
+        assertEquals(1L, body.getId());
+        assertEquals("testuser", body.getUsername());
+
+        // Verify interactions
+        verify(userWebRegisterMapper).toDomain(dto);
+        verify(authService).register(user);
+        verify(userWebRegisterMapper).toRegisterResponseDto(user);
     }
 
     @Test
+    @DisplayName("Logout returns no content status")
     void logout_shouldReturnNoContent() {
         // Act
         ResponseEntity<?> response = controller.logout();
