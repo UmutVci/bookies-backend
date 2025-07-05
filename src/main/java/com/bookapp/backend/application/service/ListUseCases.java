@@ -62,4 +62,9 @@ public class ListUseCases implements IListService {
             throw new EntityNotFoundException("User with id " + id + " was not found");
         }
     }
+
+    @Override
+    public List<com.bookapp.backend.domain.model.list.List> getAllListByUserId(Long id) {
+        return listRepository.getAllListByUserId(id);
+    }
 }

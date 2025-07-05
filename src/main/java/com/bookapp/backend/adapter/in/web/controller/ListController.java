@@ -124,4 +124,20 @@ public class ListController {
 
         return ResponseEntity.noContent().build();
     }
+
+    @GetMapping("/user/{id}")
+    public ResponseEntity<List<ListResponseDTO>> getAllListFromUser(@PathVariable Long id) {
+        List<com.bookapp.backend.domain.model.list.List> lists = listService.getAllListByUserId(id);
+
+        List<ListResponseDTO> responseList = lists.stream()
+                .map(listWebMapper::toResponseDto)
+                .peek(dto -> {
+                    dto.add(linkTo(methodOn(ListController.class).getListById(dto.getId())).withSelfRel());
+                    dto.add(linkTo(methodOn(ListController.class).updateList(dto.getId(), null)).withRel("update"));
+                    dto.add(linkTo(methodOn(ListController.class).deleteList(dto.getId())).withRel("delete"));
+                })
+                .collect(Collectors.toList());
+
+        return ResponseEntity.ok(responseList);
+    }
 }

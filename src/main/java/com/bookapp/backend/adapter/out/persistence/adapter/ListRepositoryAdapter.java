@@ -52,4 +52,9 @@ public class ListRepositoryAdapter implements IListRepository {
         ListEntity updatedList = iJpaListRepository.save(list);
         return listMapper.toDomain(updatedList);
     }
+
+    @Override
+    public java.util.List<List> getAllListByUserId(Long id) {
+        return iJpaListRepository.getAllListByUserId(id).stream().map(listMapper::toDomain).toList();
+    }
 }
