@@ -16,8 +16,11 @@ public class UserDetailsUseCases implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        return
-                userRepository.findByUsername(username)
-                        .orElseThrow(() -> new EntityNotFoundException("User with username " + username + " was not found"));
+        return userRepository.findByUsername(username)
+                .orElseThrow(() -> {
+                    System.out.println("User couldnt find " + username);
+                    return new UsernameNotFoundException("User couldnt find: " + username);
+                });
     }
+
 }
