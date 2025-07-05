@@ -18,6 +18,11 @@ public class BookPersistenceMapper {
         newBook.setTitle(entity.getTitle());
         newBook.setIsbn(entity.getIsbn());
         newBook.setAuthor(authorMapper.toDomain(entity.getAuthor()));
+        newBook.setCoverImageUrl(entity.getCoverImageUrl());
+        newBook.setDescription(entity.getDescription());
+        newBook.setPageCount(entity.getPageCount());
+        newBook.setPublishedYear(entity.getPublishedYear());
+        newBook.setPublisher(entity.getPublisher());
         return newBook;
     }
 
@@ -28,6 +33,11 @@ public class BookPersistenceMapper {
         entity.setTitle(domain.getTitle());
         entity.setIsbn(domain.getIsbn());
         entity.setAuthor(authorMapper.toEntity(domain.getAuthor()));
+        entity.setCoverImageUrl(domain.getCoverImageUrl());
+        entity.setDescription(domain.getDescription());
+        entity.setPageCount(domain.getPageCount());
+        entity.setPublishedYear(domain.getPublishedYear());
+        entity.setPublisher(domain.getPublisher());
         return entity;
     }
 }

@@ -16,7 +16,6 @@ public class Book extends BaseModel {
     private Author author;
     private String title;
     private String isbn;
-    //Sonradan ben ekledim kontrol edilmeli genel olarak bütün yapılar
     private String description;
     private String coverImageUrl;
     private Integer pageCount;

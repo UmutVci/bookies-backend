@@ -10,7 +10,6 @@ import lombok.Setter;
 @Setter
 public class BookCreateRequestDTO {
 
-    @NotNull(message = "Author-ID darf nicht null sein")
     private Long authorId;
 
     @NotBlank(message = "Buchtitel darf nicht leer sein")

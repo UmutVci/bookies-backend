@@ -28,10 +28,18 @@ public class BookEntity extends BaseEntity<Long> {
     @Column(name = "publisher")
     private String publisher;
 
+    private String description;
+
+    private String coverImageUrl;
+
+    private Integer pageCount;
+
+    private Integer publishedYear;
+
     @OneToMany(mappedBy = "book", cascade = CascadeType.ALL, orphanRemoval = true, targetEntity = AuthorBookEntity.class)
     private List<AuthorBookEntity> bookAuthors = new ArrayList<>();
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "author_id", nullable = false)
     private AuthorEntity author;
+
 }
