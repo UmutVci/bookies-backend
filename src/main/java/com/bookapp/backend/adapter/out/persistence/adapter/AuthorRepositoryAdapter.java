@@ -1,8 +1,5 @@
 package com.bookapp.backend.adapter.out.persistence.adapter;
 
-import com.bookapp.backend.adapter.out.persistence.entity.AuthorEntity;
-import com.bookapp.backend.adapter.out.persistence.mapper.AuthorPersistenceMapper;
-import com.bookapp.backend.adapter.out.persistence.repository.IJpaAuthorRepository;
 import com.bookapp.backend.domain.model.book.Author;
 import com.bookapp.backend.domain.ports.out.IAuthorRepository;
 import lombok.RequiredArgsConstructor;
@@ -13,7 +10,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
-
+/*
 @Repository
 @RequiredArgsConstructor
 public class AuthorRepositoryAdapter implements IAuthorRepository {
@@ -70,3 +67,4 @@ public class AuthorRepositoryAdapter implements IAuthorRepository {
         return convertToDomainPage(iJpaAuthorRepository.findByTitleContainingIgnoreCase(name, pageable));
     }
 }
+*/

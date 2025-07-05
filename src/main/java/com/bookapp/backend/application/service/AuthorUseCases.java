@@ -2,7 +2,6 @@ package com.bookapp.backend.application.service;
 
 import com.bookapp.backend.domain.model.book.Author;
 import com.bookapp.backend.domain.ports.in.IAuthorService;
-import com.bookapp.backend.domain.ports.out.IAuthorRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -12,12 +11,11 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
-
+/*
 @Service
 @RequiredArgsConstructor
 public class AuthorUseCases implements IAuthorService {
 
-    private final IAuthorRepository authorRepository;
 
     @Override
     public List<Author> getAll() {
@@ -61,3 +59,4 @@ public class AuthorUseCases implements IAuthorService {
         return authorRepository.searchAuthor(name,pageable);
     }
 }
+*/

@@ -7,7 +7,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
-
+/*
 @Entity
 @Table(name = "author_book")
 @Getter
@@ -31,3 +31,5 @@ public class AuthorBookEntity  {
     @JoinColumn(name = "book_id", insertable = false, updatable = false)
     private BookEntity book;
 }
+
+ */

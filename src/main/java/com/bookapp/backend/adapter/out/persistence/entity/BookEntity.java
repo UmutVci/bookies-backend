@@ -36,10 +36,6 @@ public class BookEntity extends BaseEntity<Long> {
 
     private Integer publishedYear;
 
-    @OneToMany(mappedBy = "book", cascade = CascadeType.ALL, orphanRemoval = true, targetEntity = AuthorBookEntity.class)
-    private List<AuthorBookEntity> bookAuthors = new ArrayList<>();
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    private AuthorEntity author;
+    private String author;
 
 }

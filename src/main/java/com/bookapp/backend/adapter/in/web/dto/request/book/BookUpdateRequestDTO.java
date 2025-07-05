@@ -23,5 +23,5 @@ public class BookUpdateRequestDTO {
     private String publisher;
     private Integer publishedYear;
 
-    private Long authorId;
+    private String author;
 }

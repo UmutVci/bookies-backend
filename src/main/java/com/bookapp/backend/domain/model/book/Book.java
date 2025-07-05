@@ -10,10 +10,9 @@ import lombok.experimental.SuperBuilder;
 @SuperBuilder
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
-@AllArgsConstructor
 @NoArgsConstructor
 public class Book extends BaseModel {
-    private Author author;
+    private String author;
     private String title;
     private String isbn;
     private String description;
@@ -22,7 +21,7 @@ public class Book extends BaseModel {
     private String publisher;
     private Integer publishedYear;
 
-    public Book(String title, String isbn, Author author, String description, String coverImageUrl, Integer pageCount, String publisher, Integer publishedYear) {
+    public Book(String title, String isbn, String author, String description, String coverImageUrl, Integer pageCount, String publisher, Integer publishedYear) {
         super();
         if (title == null || title.isBlank()) {
             throw new IllegalArgumentException("Buchtitel darf nicht leer sein");
@@ -41,7 +40,7 @@ public class Book extends BaseModel {
         this.publisher = publisher;
         this.publishedYear = publishedYear;
     }
-    public Book(Long id, String title, String isbn, Author author, String description, String coverImageUrl, Integer pageCount, String publisher, Integer publishedYear) {
+    public Book(Long id, String title, String isbn, String author, String description, String coverImageUrl, Integer pageCount, String publisher, Integer publishedYear) {
         super(id);
         if (title == null || title.isBlank()) {
             throw new IllegalArgumentException("Buchtitel darf nicht leer sein");

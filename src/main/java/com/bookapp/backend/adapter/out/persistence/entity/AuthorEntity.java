@@ -6,7 +6,7 @@ import lombok.experimental.SuperBuilder;
 
 import java.util.ArrayList;
 import java.util.List;
-
+/*
 @Entity
 @Table(name = "authors")
 @Getter
@@ -25,3 +25,5 @@ public class AuthorEntity extends BaseEntity<Long> {
     @OneToMany(mappedBy = "author", cascade = CascadeType.ALL, orphanRemoval = true, targetEntity = AuthorBookEntity.class)
     private List<AuthorBookEntity> authoredBooks = new ArrayList<>();
 }
+
+ */

@@ -24,7 +24,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.*;
-
+/*
 @Tag(name = "Author Controller")
 @RestController
 @RequestMapping(value = "/api/authors", produces = MediaTypes.HAL_JSON_VALUE)
@@ -168,3 +168,4 @@ public class AuthorController {
     }
 
 }
+*/

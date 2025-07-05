@@ -1,11 +1,10 @@
 package com.bookapp.backend.adapter.out.persistence.mapper;
 
-import com.bookapp.backend.adapter.out.persistence.entity.AuthorBookEntity;
 import com.bookapp.backend.domain.model.book.AuthorBook;
 import com.bookapp.backend.domain.model.id.AuthorBookId;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
-
+/*
 @Component
 @RequiredArgsConstructor
 public class AuthorBookPersistenceMapper {
@@ -36,3 +35,5 @@ public class AuthorBookPersistenceMapper {
         return entity;
     }
 }
+
+ */

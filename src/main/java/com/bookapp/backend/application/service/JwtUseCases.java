@@ -32,8 +32,8 @@ public class JwtUseCases implements IJwtService {
         Date expiryDate = new Date(now.getTime() + 86400000);
 
         return Jwts.builder()
-                .setSubject(user.getId().toString())
-                .claim("username", user.getUsername())
+                .setSubject(user.getUsername())
+                .claim("userId", user.getId())
                 .setIssuedAt(now)
                 .setExpiration(expiryDate)
                 .signWith(key)
@@ -52,5 +52,8 @@ public class JwtUseCases implements IJwtService {
     public void setSecretKey(String secretKey) {
         this.secretKey = secretKey;
         this.key = Keys.hmacShaKeyFor(secretKey.getBytes());
+    }
+    public String extractUserId(String token) {
+        return parseToken(token).getSubject(); // ID stored in subject
     }
 }

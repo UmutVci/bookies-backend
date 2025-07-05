@@ -9,15 +9,13 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class BookPersistenceMapper {
 
-    private final AuthorPersistenceMapper authorMapper;
-
     public Book toDomain(BookEntity entity) {
         if (entity == null) return null;
         Book newBook = new Book();
         newBook.setId(entity.getId());
         newBook.setTitle(entity.getTitle());
         newBook.setIsbn(entity.getIsbn());
-        newBook.setAuthor(authorMapper.toDomain(entity.getAuthor()));
+        newBook.setAuthor(entity.getAuthor());
         newBook.setCoverImageUrl(entity.getCoverImageUrl());
         newBook.setDescription(entity.getDescription());
         newBook.setPageCount(entity.getPageCount());
@@ -32,7 +30,7 @@ public class BookPersistenceMapper {
         entity.setId(domain.getId());
         entity.setTitle(domain.getTitle());
         entity.setIsbn(domain.getIsbn());
-        entity.setAuthor(authorMapper.toEntity(domain.getAuthor()));
+        entity.setAuthor(domain.getAuthor());
         entity.setCoverImageUrl(domain.getCoverImageUrl());
         entity.setDescription(domain.getDescription());
         entity.setPageCount(domain.getPageCount());

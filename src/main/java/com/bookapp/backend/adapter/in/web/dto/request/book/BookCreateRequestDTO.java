@@ -10,7 +10,7 @@ import lombok.Setter;
 @Setter
 public class BookCreateRequestDTO {
 
-    private Long authorId;
+    private String author;
 
     @NotBlank(message = "Buchtitel darf nicht leer sein")
     @Size(max = 255)
