@@ -61,7 +61,7 @@ public class CommentController {
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Comments retrieved successfully")
     })
-    @GetMapping("/{bookId}")
+    @GetMapping("/book/{bookId}")
     public ResponseEntity<CollectionModel<CommentResponseDTO>> getCommentsByBookId(
             @PathVariable Long bookId,
             @RequestParam(defaultValue = "0") int page,
