@@ -1,8 +1,10 @@
 package com.bookapp.backend.adapter.out.persistence.adapter;
 import com.bookapp.backend.adapter.out.persistence.entity.FollowerEntity;
 import com.bookapp.backend.adapter.out.persistence.mapper.FollowerPersistenceMapper;
+import com.bookapp.backend.adapter.out.persistence.mapper.UserPersistenceMapper;
 import com.bookapp.backend.adapter.out.persistence.repository.IJpaFollowerRepository;
 import com.bookapp.backend.domain.model.follower.Follower;
+import com.bookapp.backend.domain.model.user.User;
 import com.bookapp.backend.domain.ports.out.IFollowerRepository;
 import com.bookapp.backend.domain.model.id.FollowerId;
 import lombok.RequiredArgsConstructor;
@@ -17,6 +19,7 @@ public class FollowerRepositoryAdapter implements IFollowerRepository {
 
     private final IJpaFollowerRepository jpaFollowerRepository;
     private final FollowerPersistenceMapper followerMapper;
+    private final UserPersistenceMapper userMapper;
 
     @Override
     public List<Follower> findAll() {
@@ -49,5 +52,15 @@ public class FollowerRepositoryAdapter implements IFollowerRepository {
         FollowerEntity followerEntity = followerMapper.toEntity(follower);
         FollowerEntity updatedFollower = jpaFollowerRepository.save(followerEntity);
         return followerMapper.toDomain(updatedFollower);
+    }
+
+    @Override
+    public List<User> getAllFollowersByUserId(Long id) {
+        return jpaFollowerRepository.getAllFollowersByUserId(id).stream().map(userMapper::toDomain).toList();
+    }
+
+    @Override
+    public List<User> getAllFollowedUsersByUserId(Long id) {
+        return jpaFollowerRepository.getAllFollowedUsersByUserId(id).stream().map(userMapper::toDomain).toList();
     }
 }

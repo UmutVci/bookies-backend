@@ -26,7 +26,7 @@ public class CommentRepositoryAdapter implements ICommentRepository {
     public List<Comment> findAll() {
         return jpaRepository.findAll().stream()
                 .map(commentMapper::toDomain)
-                .toList();
+                .toList().reversed();
     }
 
     @Override

@@ -1,11 +1,16 @@
 package com.bookapp.backend.adapter.in.web.controller;
 
 import com.bookapp.backend.adapter.in.web.dto.request.follow.FollowerRequestDTO;
+import com.bookapp.backend.adapter.in.web.dto.response.comment.CommentResponseDTO;
 import com.bookapp.backend.adapter.in.web.dto.response.follow.FollowerResponseDTO;
+import com.bookapp.backend.adapter.in.web.dto.response.user.UserResponseDTO;
 import com.bookapp.backend.adapter.in.web.mapper.FollowerWebMapper;
+import com.bookapp.backend.adapter.in.web.mapper.UserWebMapper;
 import com.bookapp.backend.application.service.NotificationUseCases;
+import com.bookapp.backend.domain.model.book.Comment;
 import com.bookapp.backend.domain.model.follower.Follower;
 import com.bookapp.backend.domain.model.id.FollowerId;
+import com.bookapp.backend.domain.model.user.User;
 import com.bookapp.backend.domain.ports.in.IFollowerService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -14,10 +19,13 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.hateoas.CollectionModel;
 import org.springframework.hateoas.MediaTypes;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.*;
 
@@ -30,6 +38,7 @@ public class FollowerController {
     private final IFollowerService followerService;
     private final FollowerWebMapper followerWebMapper;
     private final NotificationUseCases notificationUseCases;
+    private final UserWebMapper userWebMapper;
 
     @Operation(summary = "Get follower relation by composite ID")
     @ApiResponses(value = {
@@ -89,5 +98,54 @@ public class FollowerController {
                 }
         );
         return ResponseEntity.noContent().build();
+    }
+    @Operation(summary = "Get all followers by user id")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Followers fetched successfully")
+    })
+    @GetMapping("/{id}")
+    public ResponseEntity<CollectionModel<UserResponseDTO>> getAllFollowers(@PathVariable Long id) {
+        List<User> followers = followerService.getAllFollowersByUserId(id);
+
+        List<UserResponseDTO> userResponseDTOS = followers.stream()
+                .map(followers1 -> {
+                    UserResponseDTO dto = userWebMapper.toResponseDTO(followers1);
+                    dto.add(linkTo(methodOn(UserController.class).getUserById(followers1.getId())).withSelfRel());
+                    return dto;
+                })
+                .toList();
+
+        CollectionModel<UserResponseDTO> collectionModel = CollectionModel.of(
+                userResponseDTOS,
+                linkTo(methodOn(FollowerController.class).getAllFollowers(1L)).withSelfRel()
+        );
+
+        return ResponseEntity.ok(collectionModel);
+    }
+
+    @GetMapping("/followed/{id}")
+    public ResponseEntity<CollectionModel<UserResponseDTO>> getAllFollowedUsers(@PathVariable Long id) {
+        List<User> followers = followerService.getAllFollowedUsersByUserId(id);
+
+        List<UserResponseDTO> userResponseDTOS = followers.stream()
+                .map(followers1 -> {
+                    UserResponseDTO dto = userWebMapper.toResponseDTO(followers1);
+                    dto.add(linkTo(methodOn(UserController.class).getUserById(followers1.getId())).withSelfRel());
+                    return dto;
+                })
+                .toList();
+
+        CollectionModel<UserResponseDTO> collectionModel = CollectionModel.of(
+                userResponseDTOS,
+                linkTo(methodOn(FollowerController.class).getAllFollowedUsers(1L)).withSelfRel()
+        );
+
+        return ResponseEntity.ok(collectionModel);
+    }
+
+
+    @ExceptionHandler(EntityNotFoundException.class)
+    public ResponseEntity<String> handleEntityNotFoundException(EntityNotFoundException ex) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ex.getMessage());
     }
 }

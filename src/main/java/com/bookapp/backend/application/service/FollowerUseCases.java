@@ -2,6 +2,7 @@ package com.bookapp.backend.application.service;
 
 import com.bookapp.backend.domain.model.id.FollowerId;
 import com.bookapp.backend.domain.model.follower.Follower;
+import com.bookapp.backend.domain.model.user.User;
 import com.bookapp.backend.domain.ports.in.IFollowerService;
 import com.bookapp.backend.domain.ports.out.IFollowerRepository;
 import com.bookapp.backend.domain.ports.out.IUserRepository;
@@ -72,5 +73,15 @@ public class FollowerUseCases implements IFollowerService {
         if (followerRepository.findById(followerId).isEmpty()) {
             throw new EntityNotFoundException("Follower relation with id " + followerId + " was not found");
         }
+    }
+
+    @Override
+    public List<User> getAllFollowersByUserId(Long id) {
+        return followerRepository.getAllFollowersByUserId(id);
+    }
+
+    @Override
+    public List<User> getAllFollowedUsersByUserId(Long id) {
+        return followerRepository.getAllFollowedUsersByUserId(id);
     }
 }
