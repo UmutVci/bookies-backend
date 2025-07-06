@@ -8,4 +8,6 @@ import org.springframework.stereotype.Repository;
 public interface IJpaListRepository extends IJpaBaseRepository<ListEntity, Long>{
     @Query("select u from ListEntity u where u.user.id = :id")
     java.util.List<ListEntity> getAllListByUserId(Long id);
+    @Query("SELECT lf.list  FROM ListFollowEntity lf  GROUP BY lf.list  ORDER BY COUNT(lf) DESC LIMIT 12")
+    java.util.List<ListEntity> getAllListByMoreFollow();
 }

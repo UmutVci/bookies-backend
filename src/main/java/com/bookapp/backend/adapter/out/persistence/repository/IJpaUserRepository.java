@@ -3,6 +3,7 @@ package com.bookapp.backend.adapter.out.persistence.repository;
 import com.bookapp.backend.adapter.out.persistence.entity.UserEntity;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -18,6 +19,8 @@ public interface IJpaUserRepository extends IJpaBaseRepository<UserEntity, Long>
     Page<UserEntity> findAll(Pageable pageable);
     @Query("SELECT b FROM UserEntity b WHERE LOWER(b.username) LIKE LOWER(CONCAT('%', :keyword, '%'))")
     Page<UserEntity> findByTitleContainingIgnoreCase(@Param("keyword")String username, Pageable pageable);
+    @Modifying
+    @Query("DELETE FROM UserEntity ")
     void deleteAll();
 
 }
