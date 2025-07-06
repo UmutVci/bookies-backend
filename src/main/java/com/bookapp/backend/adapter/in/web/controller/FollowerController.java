@@ -123,6 +123,10 @@ public class FollowerController {
         return ResponseEntity.ok(collectionModel);
     }
 
+    @Operation(summary = "Get all followed users by user id")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Followed fetched successfully")
+    })
     @GetMapping("/followed/{id}")
     public ResponseEntity<CollectionModel<UserResponseDTO>> getAllFollowedUsers(@PathVariable Long id) {
         List<User> followers = followerService.getAllFollowedUsersByUserId(id);
