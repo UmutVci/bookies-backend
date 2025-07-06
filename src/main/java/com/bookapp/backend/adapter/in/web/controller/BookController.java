@@ -199,7 +199,7 @@ public class BookController {
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Lists fetched successfully")
     })
-    @GetMapping
+    @GetMapping("/popular")
     public ResponseEntity<List<BookResponseDTO>> getPopularBooks() {
         List<Book> books = bookService.getPopularBooks();
 
