@@ -74,4 +74,9 @@ public class BookRepositoryAdapter implements IBookRepository {
         return convertToDomainPage(iJpaBookRepository.findByTitleContainingIgnoreCase(keyword, pageable));
     }
 
+    @Override
+    public List<Book> getPopularBooks() {
+        return iJpaBookRepository.popularBooks().stream().map(bookMapper::toDomain).toList();
+    }
+
 }

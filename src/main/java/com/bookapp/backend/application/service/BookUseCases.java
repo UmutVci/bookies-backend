@@ -67,5 +67,10 @@ public class BookUseCases implements IBookService {
         return bookRepository.searchBook(keyword, pageable);
     }
 
+    @Override
+    public List<Book> getPopularBooks() {
+        return bookRepository.getPopularBooks();
+    }
+
 
 }

@@ -3,6 +3,7 @@ package com.bookapp.backend.adapter.in.web.controller;
 import com.bookapp.backend.adapter.in.web.dto.request.book.BookCreateRequestDTO;
 import com.bookapp.backend.adapter.in.web.dto.request.book.BookUpdateRequestDTO;
 import com.bookapp.backend.adapter.in.web.dto.response.book.BookResponseDTO;
+import com.bookapp.backend.adapter.in.web.dto.response.list.ListResponseDTO;
 import com.bookapp.backend.adapter.in.web.mapper.BookWebMapper;
 import com.bookapp.backend.domain.model.book.Book;
 import com.bookapp.backend.domain.ports.in.IBookService;
@@ -194,5 +195,23 @@ public class BookController {
 
         return ResponseEntity.ok(collectionModel);
     }
+    @Operation(summary = "Get all lists")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Lists fetched successfully")
+    })
+    @GetMapping
+    public ResponseEntity<List<BookResponseDTO>> getPopularBooks() {
+        List<Book> books = bookService.getPopularBooks();
 
+        List<BookResponseDTO> responseBook = books.stream()
+                .map(bookWebMapper::toResponseDto)
+                .peek(dto -> {
+                    dto.add(linkTo(methodOn(BookController.class).getBookById(dto.getId())).withSelfRel());
+                    dto.add(linkTo(methodOn(BookController.class).updateBook(dto.getId(), null)).withRel("update"));
+                    dto.add(linkTo(methodOn(BookController.class).deleteBook(dto.getId())).withRel("delete"));
+                })
+                .collect(Collectors.toList());
+
+        return ResponseEntity.ok(responseBook);
+    }
 }
