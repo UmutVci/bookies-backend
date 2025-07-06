@@ -56,6 +56,7 @@ public class CommentController {
 
         return ResponseEntity.ok(response);
     }
+
     @Operation(summary = "Get paginated comments for a specific book")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Comments retrieved successfully")
@@ -166,6 +167,31 @@ public class CommentController {
         );
         return ResponseEntity.noContent().build();
     }
+    @Operation(summary = "Get all comments")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Comments retrieved successfully")
+    })
+    @GetMapping
+    public ResponseEntity<CollectionModel<CommentResponseDTO>> getAllComments() {
+        List<Comment> comments = commentService.getAll();
+
+        List<CommentResponseDTO> commentDTOs = comments.stream()
+                .map(comment -> {
+                    CommentResponseDTO dto = commentWebMapper.toResponseDto(comment);
+                    dto.add(linkTo(methodOn(CommentController.class).getCommentById(comment.getId())).withSelfRel());
+                    return dto;
+                })
+                .toList();
+
+        CollectionModel<CommentResponseDTO> collectionModel = CollectionModel.of(
+                commentDTOs,
+                linkTo(methodOn(CommentController.class).getAllComments()).withSelfRel()
+        );
+
+        return ResponseEntity.ok(collectionModel);
+    }
+
+
     @ExceptionHandler(EntityNotFoundException.class)
     public ResponseEntity<String> handleEntityNotFoundException(EntityNotFoundException ex) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ex.getMessage());
