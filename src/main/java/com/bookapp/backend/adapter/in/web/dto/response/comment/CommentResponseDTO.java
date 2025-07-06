@@ -22,4 +22,5 @@ public class CommentResponseDTO extends RepresentationModel<CommentResponseDTO> 
     private LocalDateTime updatedAt;
     private BookShortResponseDTO book;
     private UserShortResponseDTO user;
+    private int score;
 }

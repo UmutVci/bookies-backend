@@ -35,6 +35,7 @@ public class CommentWebMapper {
         dto.setCreatedAt(comment.getCreatedAt());
         dto.setUpdatedAt(comment.getUpdatedAt());
         dto.setContent(comment.getComment());
+        dto.setScore(comment.getScore());
 
         UserShortResponseDTO userDto = new UserShortResponseDTO();
         userDto.setId(comment.getUser().getId());
