@@ -195,9 +195,9 @@ public class BookController {
 
         return ResponseEntity.ok(collectionModel);
     }
-    @Operation(summary = "Get all lists")
+    @Operation(summary = "Get popular books")
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Lists fetched successfully")
+            @ApiResponse(responseCode = "200", description = "Books fetched successfully")
     })
     @GetMapping("/popular")
     public ResponseEntity<List<BookResponseDTO>> getPopularBooks() {
