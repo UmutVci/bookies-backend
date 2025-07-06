@@ -67,4 +67,9 @@ public class ListUseCases implements IListService {
     public List<com.bookapp.backend.domain.model.list.List> getAllListByUserId(Long id) {
         return listRepository.getAllListByUserId(id);
     }
+
+    @Override
+    public List<com.bookapp.backend.domain.model.list.List> exploreList() {
+        return listRepository.exploreList();
+    }
 }

@@ -57,4 +57,9 @@ public class ListRepositoryAdapter implements IListRepository {
     public java.util.List<List> getAllListByUserId(Long id) {
         return iJpaListRepository.getAllListByUserId(id).stream().map(listMapper::toDomain).toList();
     }
+
+    @Override
+    public java.util.List<List> exploreList() {
+        return iJpaListRepository.getAllListByMoreFollow().stream().map(listMapper::toDomain).toList();
+    }
 }

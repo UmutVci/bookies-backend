@@ -140,4 +140,23 @@ public class ListController {
 
         return ResponseEntity.ok(responseList);
     }
+    @Operation(summary = "Get all lists")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Lists fetched successfully")
+    })
+    @GetMapping("/explore")
+    public ResponseEntity<List<ListResponseDTO>> exploreList() {
+        List<com.bookapp.backend.domain.model.list.List> lists = listService.exploreList();
+
+        List<ListResponseDTO> responseList = lists.stream()
+                .map(listWebMapper::toResponseDto)
+                .peek(dto -> {
+                    dto.add(linkTo(methodOn(ListController.class).getListById(dto.getId())).withSelfRel());
+                    dto.add(linkTo(methodOn(ListController.class).updateList(dto.getId(), null)).withRel("update"));
+                    dto.add(linkTo(methodOn(ListController.class).deleteList(dto.getId())).withRel("delete"));
+                })
+                .collect(Collectors.toList());
+
+        return ResponseEntity.ok(responseList);
+    }
 }
