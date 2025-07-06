@@ -14,14 +14,16 @@ public class CommentPersistenceMapper {
 
     public Comment toDomain(CommentEntity entity) {
         if (entity == null) return null;
+        Comment comment = new Comment();
+        comment.setId(entity.getId());
+        comment.setUser(userMapper.toDomain(entity.getUser()));
+        comment.setBook(bookMapper.toDomain(entity.getBook()));
+        comment.setScore(entity.getScore());
+        comment.setUpdatedAt(entity.getUpdatedAt());
+        comment.setCreatedAt(entity.getCreatedAt());
+        comment.setComment(entity.getComment());
 
-        return new Comment(
-                entity.getId(),
-                userMapper.toDomain(entity.getUser()),
-                bookMapper.toDomain(entity.getBook()),
-                entity.getScore(),
-                entity.getComment()
-        );
+        return comment;
     }
 
     public CommentEntity toEntity(Comment domain) {

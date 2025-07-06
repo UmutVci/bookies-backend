@@ -45,6 +45,8 @@ public class CommentWebMapper {
         BookShortResponseDTO bookDto = new BookShortResponseDTO();
         bookDto.setId(comment.getBook().getId());
         bookDto.setTitle(comment.getBook().getTitle());
+        bookDto.setIsbn(comment.getBook().getIsbn());
+        bookDto.setCoverImageUrl(comment.getBook().getCoverImageUrl());
         dto.setBook(bookDto);
 
         return dto;
