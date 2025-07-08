@@ -1,17 +1,13 @@
 package com.bookapp.backend.adapter.in.web.controller;
 
 import com.bookapp.backend.adapter.in.web.dto.request.avatar.AvatarUpdateDto;
-import com.bookapp.backend.adapter.in.web.dto.request.book.BookUpdateRequestDTO;
 import com.bookapp.backend.adapter.in.web.dto.response.avatar.AvatarResponseDto;
-import com.bookapp.backend.adapter.in.web.dto.response.book.BookResponseDTO;
 import com.bookapp.backend.adapter.in.web.mapper.AvatarWebMapper;
-import com.bookapp.backend.domain.model.book.Book;
 import com.bookapp.backend.domain.model.user.Avatar;
 import com.bookapp.backend.domain.ports.in.IAvatarService;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import org.springframework.hateoas.CollectionModel;
-import org.springframework.hateoas.MediaTypes;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.persistence.EntityNotFoundException;
@@ -22,6 +18,7 @@ import org.springframework.web.bind.annotation.*;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 
+@Tag(name = "Avatar", description = "Avatar-related operations")
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/avatar")

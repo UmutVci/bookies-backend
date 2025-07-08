@@ -1,16 +1,21 @@
 package com.bookapp.backend.adapter.in.web.controller;
 
-import com.bookapp.backend.adapter.in.web.dto.request.comment.LikedCommentCreateRequestDTO;
-import com.bookapp.backend.adapter.in.web.mapper.LikedCommentWebMapper;
 import com.bookapp.backend.domain.model.id.LikedCommentId;
 import com.bookapp.backend.domain.model.likedcomment.LikedComment;
+import com.bookapp.backend.adapter.in.web.dto.request.comment.LikedCommentCreateRequestDTO;
+import com.bookapp.backend.adapter.in.web.mapper.LikedCommentWebMapper;
 import com.bookapp.backend.domain.ports.in.ILikedCommentService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+@Tag(name = "Liked Comments", description = "Operations related to comment likes")
 @RestController
 @RequestMapping("/api/liked-comments")
 @RequiredArgsConstructor
@@ -19,6 +24,11 @@ public class LikedCommentController {
     private final ILikedCommentService service;
     private final LikedCommentWebMapper mapper;
 
+    @Operation(summary = "Like a comment")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201", description = "Comment liked successfully"),
+            @ApiResponse(responseCode = "400", description = "Invalid request data")
+    })
     @PostMapping
     public ResponseEntity<Void> likeComment(@Valid @RequestBody LikedCommentCreateRequestDTO dto) {
         LikedComment liked = mapper.toDomain(dto);
@@ -26,20 +36,36 @@ public class LikedCommentController {
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
+    @Operation(summary = "Check if a user liked a comment")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Like status retrieved successfully"),
+            @ApiResponse(responseCode = "400", description = "Invalid user or comment ID")
+    })
     @GetMapping("/user/{userId}/comment/{commentId}/is-liked")
     public ResponseEntity<Boolean> isLiked(@PathVariable Long userId, @PathVariable Long commentId) {
         boolean liked = service.isCommentLiked(userId, commentId);
         return ResponseEntity.ok(liked);
     }
 
+    @Operation(summary = "Count likes on a comment")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Like count retrieved successfully"),
+            @ApiResponse(responseCode = "400", description = "Invalid comment ID")
+    })
     @GetMapping("/comment/{commentId}/count")
     public ResponseEntity<Long> countLikes(@PathVariable Long commentId) {
         return ResponseEntity.ok(service.countByCommentId(commentId));
     }
 
+    @Operation(summary = "Unlike a comment by a user")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "204", description = "Like removed successfully"),
+            @ApiResponse(responseCode = "400", description = "Invalid user or comment ID")
+    })
     @DeleteMapping("/user/{userId}/comment/{commentId}")
     public ResponseEntity<Void> unlike(@PathVariable Long userId, @PathVariable Long commentId) {
         service.delete(new LikedCommentId(userId, commentId));
         return ResponseEntity.noContent().build();
     }
 }
+
