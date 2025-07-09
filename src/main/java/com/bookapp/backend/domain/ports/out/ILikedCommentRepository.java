@@ -9,4 +9,5 @@ public interface ILikedCommentRepository extends IBaseRepository<LikedComment, L
     Long countByCommentId(Long commentId);
 
     Long countLikedCommentsByBookId(Long bookId);
+
 }

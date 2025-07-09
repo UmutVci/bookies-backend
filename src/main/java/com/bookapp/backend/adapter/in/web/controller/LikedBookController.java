@@ -1,8 +1,12 @@
 package com.bookapp.backend.adapter.in.web.controller;
 
 import com.bookapp.backend.adapter.in.web.dto.request.follow.LikedBookRequestDTO;
+import com.bookapp.backend.adapter.in.web.dto.response.book.BookResponseDTO;
 import com.bookapp.backend.adapter.in.web.dto.response.book.LikedBookResponseDTO;
+import com.bookapp.backend.adapter.in.web.mapper.BookWebMapper;
 import com.bookapp.backend.adapter.in.web.mapper.LikedBookWebMapper;
+import com.bookapp.backend.adapter.out.persistence.entity.BookEntity;
+import com.bookapp.backend.domain.model.book.Book;
 import com.bookapp.backend.domain.model.follower.LikedBook;
 import com.bookapp.backend.domain.model.id.LikedBookId;
 import com.bookapp.backend.domain.ports.in.ILikedBookService;
@@ -18,6 +22,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.*;
 
 @Tag(name = "Liked Books", description = "Endpoints for liking and unliking books")
@@ -28,6 +35,7 @@ public class LikedBookController {
 
     private final ILikedBookService likedBookService;
     private final LikedBookWebMapper likedBookWebMapper;
+    private final BookWebMapper bookWebMapper;
 
     @Operation(summary = "Get a liked book relation by userId and bookId")
     @ApiResponses(value = {
@@ -89,5 +97,26 @@ public class LikedBookController {
                 }
         );
         return ResponseEntity.noContent().build();
+    }
+
+    @Operation(summary = "Get liked books relation by userId")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Liked book found successfully"),
+            @ApiResponse(responseCode = "404", description = "Liked book not found")
+    })
+    @GetMapping("/user/{userId}")
+    public ResponseEntity<List<BookResponseDTO>> getLikedBooksByUserId(@PathVariable Long userId) {
+        List<Book> books = likedBookService.getLikedBooksByUserId(userId);
+
+        List<BookResponseDTO> responseBook = books.stream()
+                .map(bookWebMapper::toResponseDto)
+                .peek(dto -> {
+                    dto.add(linkTo(methodOn(BookController.class).getBookById(dto.getId())).withSelfRel());
+                    dto.add(linkTo(methodOn(BookController.class).updateBook(dto.getId(), null)).withRel("update"));
+                    dto.add(linkTo(methodOn(BookController.class).deleteBook(dto.getId())).withRel("delete"));
+                })
+                .collect(Collectors.toList());
+
+        return ResponseEntity.ok(responseBook);
     }
 }

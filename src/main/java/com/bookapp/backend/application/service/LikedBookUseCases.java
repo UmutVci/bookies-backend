@@ -1,5 +1,7 @@
 package com.bookapp.backend.application.service;
 
+import com.bookapp.backend.adapter.out.persistence.entity.BookEntity;
+import com.bookapp.backend.domain.model.book.Book;
 import com.bookapp.backend.domain.model.follower.LikedBook;
 import com.bookapp.backend.domain.model.id.LikedBookId;
 import com.bookapp.backend.domain.ports.in.ILikedBookService;
@@ -46,8 +48,14 @@ public class LikedBookUseCases implements ILikedBookService {
 
     @Override
     public int countByBookId(Long bookId) {
-        return 0;
+        return likedBookRepository.countByBookId(bookId);
     }
+
+    @Override
+    public List<Book> getLikedBooksByUserId(Long userId) {
+        return likedBookRepository.getLikedBooksByUserId(userId);
+    }
+
     private void ensureBookExist(Long bookId){
         if (bookRepository.findById(bookId).isEmpty()) {
             throw new EntityNotFoundException("Book with id " + bookId + " was not found");

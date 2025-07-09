@@ -1,8 +1,10 @@
 package com.bookapp.backend.adapter.out.persistence.adapter;
 
 import com.bookapp.backend.adapter.out.persistence.entity.LikedBookEntity;
+import com.bookapp.backend.adapter.out.persistence.mapper.BookPersistenceMapper;
 import com.bookapp.backend.adapter.out.persistence.mapper.LikedBookPersistenceMapper;
 import com.bookapp.backend.adapter.out.persistence.repository.IJpaLikedBookRepository;
+import com.bookapp.backend.domain.model.book.Book;
 import com.bookapp.backend.domain.model.follower.LikedBook;
 import com.bookapp.backend.domain.model.id.LikedBookId;
 import com.bookapp.backend.domain.ports.out.ILikedBookRepository;
@@ -20,6 +22,9 @@ public class LikedBookRepositoryAdapter implements ILikedBookRepository {
 
     @Autowired
     private LikedBookPersistenceMapper likedBookMapper;
+
+    @Autowired
+    private BookPersistenceMapper bookPersistenceMapper;
 
     @Override
     public List<LikedBook> findAll() {
@@ -57,5 +62,13 @@ public class LikedBookRepositoryAdapter implements ILikedBookRepository {
     @Override
     public int countByBookId(Long bookId) {
         return iJpaLikedBookRepository.countByBookId(bookId);
+    }
+
+    @Override
+    public List<Book> getLikedBooksByUserId(Long userId) {
+        return iJpaLikedBookRepository.getLikedBooksByUserId(userId)
+                .stream()
+                .map(bookPersistenceMapper::toDomain)
+                .toList();
     }
 }
