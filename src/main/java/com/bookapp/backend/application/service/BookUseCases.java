@@ -71,7 +71,8 @@ public class BookUseCases implements IBookService {
 
     @Override
     public List<Book> getPopularBooks() {
-        return bookRepository.findAll().stream().sorted(mostPopularBooksComparator).toList();
+        List<Book> sortedBooks = bookRepository.findAll().stream().sorted(mostPopularBooksComparator).toList();
+        return sortedBooks;
     }
 
 
