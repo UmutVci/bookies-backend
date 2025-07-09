@@ -4,6 +4,7 @@ import com.bookapp.backend.domain.model.id.ListFollowId;
 import com.bookapp.backend.domain.model.listfollow.ListFollow;
 import com.bookapp.backend.domain.ports.in.IListFollowService;
 import com.bookapp.backend.domain.ports.in.INotificationService;
+import com.bookapp.backend.domain.ports.out.IBookRepository;
 import com.bookapp.backend.domain.ports.out.IListFollowRepository;
 import com.bookapp.backend.domain.ports.out.IListRepository;
 import com.bookapp.backend.domain.ports.out.IUserRepository;
@@ -22,6 +23,7 @@ public class ListFollowUseCases implements IListFollowService {
     private final IUserRepository userRepository;
     private final IListRepository listRepository;
     private final INotificationService notificationService;
+    private final IBookRepository bookRepository;
 
     @Override
     public List<ListFollow> getAll() {
@@ -80,6 +82,12 @@ public class ListFollowUseCases implements IListFollowService {
         return listFollowRepository.countFollowersOfListsContainingBook(bookId);
     }
 
+    @Override
+    public List<com.bookapp.backend.domain.model.list.List> getFollowedListsByUserId(Long userId) {
+        ensureUserExists(userId);
+        return listFollowRepository.getFollowedListsByUserId(userId);
+    }
+
     private void ensureUserExists(Long userId) {
         if (userRepository.findById(userId).isEmpty()) {
             throw new EntityNotFoundException("User with id " + userId + " was not found.");
@@ -91,4 +99,5 @@ public class ListFollowUseCases implements IListFollowService {
             throw new EntityNotFoundException("List with id " + listId + " was not found.");
         }
     }
+
 }

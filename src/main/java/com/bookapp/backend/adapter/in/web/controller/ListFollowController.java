@@ -2,7 +2,9 @@ package com.bookapp.backend.adapter.in.web.controller;
 
 import com.bookapp.backend.adapter.in.web.dto.request.follow.ListFollowCreateRequestDTO;
 import com.bookapp.backend.adapter.in.web.dto.response.follow.ListFollowResponseDTO;
+import com.bookapp.backend.adapter.in.web.dto.response.list.ListResponseDTO;
 import com.bookapp.backend.adapter.in.web.mapper.ListFollowWebMapper;
+import com.bookapp.backend.adapter.in.web.mapper.ListWebMapper;
 import com.bookapp.backend.domain.model.id.ListFollowId;
 import com.bookapp.backend.domain.model.listfollow.ListFollow;
 import com.bookapp.backend.domain.ports.in.IListFollowService;
@@ -18,6 +20,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.*;
 
 @Tag(name = "List Follows", description = "Endpoints for following and unfollowing lists")
@@ -28,6 +33,7 @@ public class ListFollowController {
 
     private final IListFollowService listFollowService;
     private final ListFollowWebMapper listFollowWebMapper;
+    private final ListWebMapper listWebMapper;
 
     @Operation(summary = "Get a list follow relation by userId and listId")
     @ApiResponses(value = {
@@ -113,5 +119,25 @@ public class ListFollowController {
                 }
         );
         return ResponseEntity.noContent().build();
+    }
+
+    @Operation(summary = "Get all followed lists by user id")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Lists fetched successfully")
+    })
+    @GetMapping("/user/{userId}")
+    public ResponseEntity<List<ListResponseDTO>> getAllLists(@PathVariable Long userId) {
+        List<com.bookapp.backend.domain.model.list.List> lists = listFollowService.getFollowedListsByUserId(userId);
+
+        List<ListResponseDTO> responseList = lists.stream()
+                .map(listWebMapper::toResponseDto)
+                .peek(dto -> {
+                    dto.add(linkTo(methodOn(ListController.class).getListById(dto.getId())).withSelfRel());
+                    dto.add(linkTo(methodOn(ListController.class).updateList(dto.getId(), null)).withRel("update"));
+                    dto.add(linkTo(methodOn(ListController.class).deleteList(dto.getId())).withRel("delete"));
+                })
+                .collect(Collectors.toList());
+
+        return ResponseEntity.ok(responseList);
     }
 }

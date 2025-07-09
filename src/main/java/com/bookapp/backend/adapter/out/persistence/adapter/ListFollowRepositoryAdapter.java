@@ -2,6 +2,7 @@ package com.bookapp.backend.adapter.out.persistence.adapter;
 
 import com.bookapp.backend.adapter.out.persistence.entity.ListFollowEntity;
 import com.bookapp.backend.adapter.out.persistence.mapper.ListFollowPersistenceMapper;
+import com.bookapp.backend.adapter.out.persistence.mapper.ListPersistenceMapper;
 import com.bookapp.backend.adapter.out.persistence.repository.IJpaListFollowRepository;
 import com.bookapp.backend.domain.model.id.ListFollowId;
 import com.bookapp.backend.domain.model.listfollow.ListFollow;
@@ -18,6 +19,7 @@ public class ListFollowRepositoryAdapter implements IListFollowRepository {
 
     private final IJpaListFollowRepository jpaRepository;
     private final ListFollowPersistenceMapper mapper;
+    private final ListPersistenceMapper listPersistenceMapper;
 
     @Override
     public List<ListFollow> findAll() {
@@ -64,6 +66,14 @@ public class ListFollowRepositoryAdapter implements IListFollowRepository {
     @Override
     public Long countFollowersOfListsContainingBook(Long bookId) {
         return jpaRepository.countFollowersOfListsContainingBook(bookId);
+    }
+
+    @Override
+    public List<com.bookapp.backend.domain.model.list.List> getFollowedListsByUserId(Long userId) {
+        return jpaRepository.getFollowedListByUserId(userId)
+                .stream()
+                .map(listPersistenceMapper::toDomain)
+                .toList();
     }
 
 }
