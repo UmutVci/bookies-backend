@@ -16,7 +16,6 @@ public class BooksInListWebMapper {
         BooksInList entity = new BooksInList();
         entity.setList(new List(dto.getListId()));
         entity.setBook(new Book(dto.getBookId()));
-        entity.setOrderInList(dto.getOrderInList());
         return entity;
     }
 
@@ -36,8 +35,6 @@ public class BooksInListWebMapper {
         listDto.setId(entity.getList().getId());
         listDto.setTitle(entity.getList().getName());
         dto.setList(listDto);
-
-        dto.setOrderInList(entity.getOrderInList());
 
         return dto;
     }
