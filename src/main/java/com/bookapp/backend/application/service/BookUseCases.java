@@ -1,5 +1,6 @@
 package com.bookapp.backend.application.service;
 
+import com.bookapp.backend.application.config.MostPopularBooksComparator;
 import com.bookapp.backend.domain.model.book.Book;
 import com.bookapp.backend.domain.ports.in.IBookService;
 import com.bookapp.backend.domain.ports.out.IBookRepository;
@@ -18,6 +19,7 @@ import java.util.Optional;
 public class BookUseCases implements IBookService {
 
     private final IBookRepository bookRepository;
+    private final MostPopularBooksComparator mostPopularBooksComparator;
 
     @Override
     public List<Book> getAll() {
@@ -69,7 +71,7 @@ public class BookUseCases implements IBookService {
 
     @Override
     public List<Book> getPopularBooks() {
-        return bookRepository.getPopularBooks();
+        return bookRepository.findAll().stream().sorted(mostPopularBooksComparator).toList();
     }
 
 

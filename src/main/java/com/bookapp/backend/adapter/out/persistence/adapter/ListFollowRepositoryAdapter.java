@@ -60,4 +60,10 @@ public class ListFollowRepositoryAdapter implements IListFollowRepository {
     public boolean existsByUserIdAndListId(Long userId, Long listId) {
         return jpaRepository.existsById(new ListFollowId(userId, listId));
     }
+
+    @Override
+    public Long countFollowersOfListsContainingBook(Long bookId) {
+        return jpaRepository.countFollowersOfListsContainingBook(bookId);
+    }
+
 }

@@ -62,4 +62,8 @@ public class ListRepositoryAdapter implements IListRepository {
     public java.util.List<List> exploreList() {
         return iJpaListRepository.getAllListByMoreFollow().stream().map(listMapper::toDomain).toList();
     }
+    @Override
+    public Long countListsContainingBook(Long bookId) {
+        return iJpaListRepository.countListsContainingBook(bookId);
+    }
 }

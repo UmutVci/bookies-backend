@@ -7,4 +7,7 @@ public interface IListFollowRepository extends IBaseRepository<ListFollow, ListF
     Long countById_ListId(Long listId);
 
     boolean existsByUserIdAndListId(Long userId, Long listId);
+
+    Long countFollowersOfListsContainingBook(Long bookId);
+
 }

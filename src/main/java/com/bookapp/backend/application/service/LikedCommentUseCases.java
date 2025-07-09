@@ -65,4 +65,10 @@ public class LikedCommentUseCases implements ILikedCommentService {
     public Long countByCommentId(Long commentId) {
         return repository.countByCommentId(commentId);
     }
+
+    @Override
+    public Long countLikedCommentsByBookId(Long bookId) {
+        return repository.countLikedCommentsByBookId(bookId);
+    }
+
 }

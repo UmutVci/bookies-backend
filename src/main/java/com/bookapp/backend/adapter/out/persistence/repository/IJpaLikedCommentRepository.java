@@ -11,4 +11,7 @@ import org.springframework.stereotype.Repository;
 public interface IJpaLikedCommentRepository extends JpaRepository<LikedCommentEntity, LikedCommentId> {
     @Query("select count(u) from LikedCommentEntity u where u.comment.id = :commentId")
     Long countByComment_Id(@Param("commentId") Long commentId);
+
+    @Query("select count(u) from LikedCommentEntity u where u.comment.book.id = :bookId")
+    Long countLikedCommentsByBookId(@Param("bookId") Long bookId);
 }

@@ -30,6 +30,11 @@ public class LikedCommentRepositoryAdapter implements ILikedCommentRepository {
     }
 
     @Override
+    public Long countLikedCommentsByBookId(Long bookId) {
+        return jpaRepository.countLikedCommentsByBookId(bookId);
+    }
+
+    @Override
     public LikedComment save(LikedComment likedComment) {
         LikedCommentEntity entity = mapper.toEntity(likedComment);
         return mapper.toDomain(jpaRepository.save(entity));

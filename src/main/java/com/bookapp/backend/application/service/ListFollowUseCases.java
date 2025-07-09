@@ -75,6 +75,11 @@ public class ListFollowUseCases implements IListFollowService {
         return listFollowRepository.countById_ListId(listId);
     }
 
+    @Override
+    public Long countFollowersOfListsContainingBook(Long bookId) {
+        return listFollowRepository.countFollowersOfListsContainingBook(bookId);
+    }
+
     private void ensureUserExists(Long userId) {
         if (userRepository.findById(userId).isEmpty()) {
             throw new EntityNotFoundException("User with id " + userId + " was not found.");

@@ -9,5 +9,4 @@ import java.util.List;
 public interface IBookRepository extends IBaseRepository<Book, Long>{
     Page<Book> findAll(Pageable pageable);
     Page<Book> searchBook(String keyword, Pageable pageable);
-    List<Book> getPopularBooks();
 }

@@ -53,4 +53,9 @@ public class LikedBookRepositoryAdapter implements ILikedBookRepository {
         LikedBookEntity updatedLikedBook = iJpaLikedBookRepository.save(likedBookEntity);
         return likedBookMapper.toDomain(updatedLikedBook);
     }
+
+    @Override
+    public int countByBookId(Long bookId) {
+        return iJpaLikedBookRepository.countByBookId(bookId);
+    }
 }

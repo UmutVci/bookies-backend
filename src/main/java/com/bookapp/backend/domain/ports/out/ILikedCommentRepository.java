@@ -7,4 +7,6 @@ public interface ILikedCommentRepository extends IBaseRepository<LikedComment, L
     boolean existsByUserIdAndCommentId(Long userId, Long commentId);
 
     Long countByCommentId(Long commentId);
+
+    Long countLikedCommentsByBookId(Long bookId);
 }

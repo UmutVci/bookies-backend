@@ -3,7 +3,9 @@ package com.bookapp.backend.application.service;
 import com.bookapp.backend.domain.model.follower.LikedBook;
 import com.bookapp.backend.domain.model.id.LikedBookId;
 import com.bookapp.backend.domain.ports.in.ILikedBookService;
+import com.bookapp.backend.domain.ports.out.IBookRepository;
 import com.bookapp.backend.domain.ports.out.ILikedBookRepository;
+import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -15,6 +17,7 @@ import java.util.Optional;
 public class LikedBookUseCases implements ILikedBookService {
 
     private final ILikedBookRepository likedBookRepository;
+    private final IBookRepository bookRepository;
 
     @Override
     public List<LikedBook> getAll() {
@@ -39,5 +42,15 @@ public class LikedBookUseCases implements ILikedBookService {
     @Override
     public LikedBook update(LikedBookId id, LikedBook likedBook) {
         throw new UnsupportedOperationException("LikedBook kann nicht aktualisiert werden.");
+    }
+
+    @Override
+    public int countByBookId(Long bookId) {
+        return 0;
+    }
+    private void ensureBookExist(Long bookId){
+        if (bookRepository.findById(bookId).isEmpty()) {
+            throw new EntityNotFoundException("Book with id " + bookId + " was not found");
+        }
     }
 }

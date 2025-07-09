@@ -10,4 +10,11 @@ public interface IJpaListRepository extends IJpaBaseRepository<ListEntity, Long>
     java.util.List<ListEntity> getAllListByUserId(Long id);
     @Query("SELECT lf.list  FROM ListFollowEntity lf  GROUP BY lf.list  ORDER BY COUNT(lf) DESC LIMIT 12")
     java.util.List<ListEntity> getAllListByMoreFollow();
+    @Query("""
+        SELECT COUNT(l)
+        FROM BooksInListEntity l
+        JOIN l.book b
+        WHERE b.id = :bookId
+    """)
+    Long countListsContainingBook(Long bookId);
 }

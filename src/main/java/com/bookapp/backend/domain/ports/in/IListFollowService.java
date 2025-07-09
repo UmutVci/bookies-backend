@@ -6,4 +6,5 @@ import com.bookapp.backend.domain.model.id.ListFollowId;
 public interface IListFollowService extends IBaseService<ListFollow, ListFollowId> {
     boolean isFollowing(Long userId, Long listId);
     Long countById_ListId(Long listId);
+    Long countFollowersOfListsContainingBook(Long bookId);
 }

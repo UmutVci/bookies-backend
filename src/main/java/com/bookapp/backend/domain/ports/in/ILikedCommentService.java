@@ -7,4 +7,7 @@ public interface ILikedCommentService extends IBaseService<LikedComment, LikedCo
     boolean isCommentLiked(Long userId, Long commentId);
 
     Long countByCommentId(Long commentId);
+
+    Long countLikedCommentsByBookId(Long bookId);
+
 }
