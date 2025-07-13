@@ -18,6 +18,7 @@ public class ListPersistenceMapper {
         if (entity == null) return null;
         List list = new List();
         list.setId(entity.getId());
+        list.setUpdatedAt(entity.getUpdatedAt());
         list.setCreatedAt(entity.getCreatedAt());
         list.setName(entity.getListName());
         list.setUser(userMapper.toDomain(entity.getUser()));

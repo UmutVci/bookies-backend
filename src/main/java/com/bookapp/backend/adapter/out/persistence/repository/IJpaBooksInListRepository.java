@@ -13,7 +13,7 @@ public interface IJpaBooksInListRepository extends JpaRepository<BooksInListEnti
     @Query("""
       SELECT bil.book
       FROM   BooksInListEntity bil
-      WHERE  bil.list = :listId
+      WHERE  bil.list.id = :listId
     """)
     java.util.List<BookEntity> findBooksByListId(@Param("listId")Long listId);
 }

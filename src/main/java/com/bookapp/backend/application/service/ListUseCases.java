@@ -26,11 +26,8 @@ public class ListUseCases implements IListService {
 
     @Override
     public List<com.bookapp.backend.domain.model.list.List> getAll() {
-        return listRepository.findAll()
-                .stream()
-                .peek(d ->
-            d.setBooksList(booksInListRepository.findBooksInList(d.getId())))
-                .toList();
+        return listRepository.findAll().stream().peek(list ->
+                list.setBooksList(booksInListRepository.findBooksInList(list.getId()))).toList();
     }
 
     @Override
