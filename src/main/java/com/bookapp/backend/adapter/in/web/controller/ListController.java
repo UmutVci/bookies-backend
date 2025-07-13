@@ -3,7 +3,10 @@ package com.bookapp.backend.adapter.in.web.controller;
 import com.bookapp.backend.adapter.in.web.dto.request.list.ListCreateRequestDTO;
 import com.bookapp.backend.adapter.in.web.dto.request.list.ListUpdateRequestDTO;
 import com.bookapp.backend.adapter.in.web.dto.response.list.ListResponseDTO;
+import com.bookapp.backend.adapter.in.web.mapper.BookWebMapper;
 import com.bookapp.backend.adapter.in.web.mapper.ListWebMapper;
+import com.bookapp.backend.domain.model.book.Book;
+import com.bookapp.backend.domain.ports.in.IBooksInListService;
 import com.bookapp.backend.domain.ports.in.IListService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -30,6 +33,8 @@ public class ListController {
 
     private final IListService listService;
     private final ListWebMapper listWebMapper;
+    private final IBooksInListService booksInListService;
+    private final BookWebMapper bookWebMapper;
 
     @Operation(summary = "Get all lists")
     @ApiResponses(value = {
@@ -40,6 +45,13 @@ public class ListController {
         List<com.bookapp.backend.domain.model.list.List> lists = listService.getAll();
         List<ListResponseDTO> responseList = lists.stream()
                 .map(listWebMapper::toResponseDto)
+                .peek(d -> d.setBooks(
+                        booksInListService
+                                .findBooksInList(d.getId())
+                                .stream()
+                                .map(bookWebMapper::toShortDto)
+                                .toList()
+                ))
                 .peek(dto -> {
                     dto.add(linkTo(methodOn(ListController.class).getListById(dto.getId())).withSelfRel());
                     dto.add(linkTo(methodOn(ListController.class).updateList(dto.getId(), null)).withRel("update"));
@@ -61,6 +73,13 @@ public class ListController {
                 .orElseThrow(() -> new EntityNotFoundException("List with id " + id + " not found"));
 
         ListResponseDTO dto = listWebMapper.toResponseDto(list);
+        dto.setBooks(
+                booksInListService
+                        .findBooksInList(dto.getId())
+                        .stream()
+                        .map(bookWebMapper::toShortDto)
+                        .toList()
+        );
         dto.add(linkTo(methodOn(ListController.class).getListById(id)).withSelfRel());
         dto.add(linkTo(methodOn(ListController.class).updateList(id, null)).withRel("update"));
         dto.add(linkTo(methodOn(ListController.class).deleteList(id)).withRel("delete"));
@@ -130,6 +149,13 @@ public class ListController {
 
         List<ListResponseDTO> responseList = lists.stream()
                 .map(listWebMapper::toResponseDto)
+                .peek(d -> d.setBooks(
+                        booksInListService
+                                .findBooksInList(d.getId())
+                                .stream()
+                                .map(bookWebMapper::toShortDto)
+                                .toList()
+                ))
                 .peek(dto -> {
                     dto.add(linkTo(methodOn(ListController.class).getListById(dto.getId())).withSelfRel());
                     dto.add(linkTo(methodOn(ListController.class).updateList(dto.getId(), null)).withRel("update"));
@@ -149,6 +175,13 @@ public class ListController {
 
         List<ListResponseDTO> responseList = lists.stream()
                 .map(listWebMapper::toResponseDto)
+                .peek(d -> d.setBooks(
+                        booksInListService
+                                .findBooksInList(d.getId())
+                                .stream()
+                                .map(bookWebMapper::toShortDto)
+                                .toList()
+                ))
                 .peek(dto -> {
                     dto.add(linkTo(methodOn(ListController.class).getListById(dto.getId())).withSelfRel());
                     dto.add(linkTo(methodOn(ListController.class).updateList(dto.getId(), null)).withRel("update"));

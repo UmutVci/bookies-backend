@@ -70,4 +70,5 @@ public class ListRepositoryAdapter implements IListRepository {
     public Long countListsContainingBook(Long bookId) {
         return iJpaListRepository.countListsContainingBook(bookId);
     }
+
 }

@@ -13,19 +13,14 @@ import org.springframework.stereotype.Component;
 public class ListPersistenceMapper {
 
     private final UserPersistenceMapper userMapper;
-    private final BookPersistenceMapper bookPersistenceMapper;
-    private final IBooksInListRepository booksInListRepository;
 
     public List toDomain(ListEntity entity) {
         if (entity == null) return null;
-        java.util.List<Book> books = booksInListRepository
-                .findBooksInList(entity.getId());
         List list = new List();
         list.setId(entity.getId());
         list.setCreatedAt(entity.getCreatedAt());
         list.setName(entity.getListName());
         list.setUser(userMapper.toDomain(entity.getUser()));
-        list.setBooksList(books);
         return list;
     }
 

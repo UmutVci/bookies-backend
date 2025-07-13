@@ -1,5 +1,6 @@
 package com.bookapp.backend.application.service;
 
+import com.bookapp.backend.domain.model.book.Book;
 import com.bookapp.backend.domain.model.id.BooksInListId;
 import com.bookapp.backend.domain.model.list.BooksInList;
 import com.bookapp.backend.domain.ports.in.IBooksInListService;
@@ -37,5 +38,10 @@ public class BooksInListUseCases implements IBooksInListService {
     @Override
     public BooksInList update(BooksInListId booksInListId, BooksInList object) {
         return repository.update(object, booksInListId);
+    }
+
+    @Override
+    public List<Book> findBooksInList(Long listId) {
+        return repository.findBooksInList(listId);
     }
 }
