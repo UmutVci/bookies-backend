@@ -4,6 +4,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
+import com.bookapp.backend.domain.ports.in.IBooksInListService;
 import com.bookapp.backend.domain.ports.out.IBooksInListRepository;
 import com.bookapp.backend.domain.ports.out.IUserRepository;
 import jakarta.persistence.EntityNotFoundException;
@@ -21,7 +22,7 @@ public class ListUseCases implements IListService {
 
     private final IListRepository listRepository;
     private final IUserRepository userRepository;
-    private final IBooksInListRepository booksInListRepository;
+    private final IBooksInListService booksInListRepository;
 
     @Override
     public List<com.bookapp.backend.domain.model.list.List> getAll() {

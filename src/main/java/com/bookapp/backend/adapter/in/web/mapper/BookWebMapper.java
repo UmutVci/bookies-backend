@@ -17,6 +17,7 @@ public class BookWebMapper {
         dto.setId(book.getId());
         dto.setTitle(book.getTitle());
         dto.setIsbn(book.getIsbn());
+        dto.setCoverImageUrl(book.getCoverImageUrl());
         return dto;
     }
 
