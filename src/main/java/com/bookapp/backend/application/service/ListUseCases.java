@@ -1,8 +1,10 @@
 package com.bookapp.backend.application.service;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
+import com.bookapp.backend.domain.ports.out.IBooksInListRepository;
 import com.bookapp.backend.domain.ports.out.IUserRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
@@ -10,16 +12,24 @@ import org.springframework.stereotype.Service;
 import com.bookapp.backend.domain.ports.in.IListService;
 import com.bookapp.backend.domain.ports.out.IListRepository;
 
+import static java.util.stream.Collectors.toList;
+import static org.apache.logging.log4j.ThreadContext.peek;
+
 @Service
 @RequiredArgsConstructor
 public class ListUseCases implements IListService {
 
     private final IListRepository listRepository;
     private final IUserRepository userRepository;
+    private final IBooksInListRepository booksInListRepository;
 
     @Override
     public List<com.bookapp.backend.domain.model.list.List> getAll() {
-        return listRepository.findAll();
+        return listRepository.findAll()
+                .stream()
+                .peek(d ->
+            d.setBooksList(booksInListRepository.findBooksInList(d.getId())))
+                .toList();
     }
 
     @Override
@@ -65,12 +75,16 @@ public class ListUseCases implements IListService {
 
     @Override
     public List<com.bookapp.backend.domain.model.list.List> getAllListByUserId(Long id) {
-        return listRepository.getAllListByUserId(id);
+        return listRepository.getAllListByUserId(id).stream().peek(d ->
+                        d.setBooksList(booksInListRepository.findBooksInList(d.getId())))
+                .toList();
     }
 
     @Override
     public List<com.bookapp.backend.domain.model.list.List> exploreList() {
-        return listRepository.exploreList();
+        return listRepository.exploreList().stream().peek(d ->
+                        d.setBooksList(booksInListRepository.findBooksInList(d.getId())))
+                .toList();
     }
     @Override
     public Long countListsContainingBook(Long bookId) {

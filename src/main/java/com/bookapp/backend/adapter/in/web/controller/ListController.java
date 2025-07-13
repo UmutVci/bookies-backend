@@ -45,13 +45,6 @@ public class ListController {
         List<com.bookapp.backend.domain.model.list.List> lists = listService.getAll();
         List<ListResponseDTO> responseList = lists.stream()
                 .map(listWebMapper::toResponseDto)
-                .peek(d -> d.setBooks(
-                        booksInListService
-                                .findBooksInList(d.getId())
-                                .stream()
-                                .map(bookWebMapper::toShortDto)
-                                .toList()
-                ))
                 .peek(dto -> {
                     dto.add(linkTo(methodOn(ListController.class).getListById(dto.getId())).withSelfRel());
                     dto.add(linkTo(methodOn(ListController.class).updateList(dto.getId(), null)).withRel("update"));
@@ -149,13 +142,6 @@ public class ListController {
 
         List<ListResponseDTO> responseList = lists.stream()
                 .map(listWebMapper::toResponseDto)
-                .peek(d -> d.setBooks(
-                        booksInListService
-                                .findBooksInList(d.getId())
-                                .stream()
-                                .map(bookWebMapper::toShortDto)
-                                .toList()
-                ))
                 .peek(dto -> {
                     dto.add(linkTo(methodOn(ListController.class).getListById(dto.getId())).withSelfRel());
                     dto.add(linkTo(methodOn(ListController.class).updateList(dto.getId(), null)).withRel("update"));
@@ -175,13 +161,6 @@ public class ListController {
 
         List<ListResponseDTO> responseList = lists.stream()
                 .map(listWebMapper::toResponseDto)
-                .peek(d -> d.setBooks(
-                        booksInListService
-                                .findBooksInList(d.getId())
-                                .stream()
-                                .map(bookWebMapper::toShortDto)
-                                .toList()
-                ))
                 .peek(dto -> {
                     dto.add(linkTo(methodOn(ListController.class).getListById(dto.getId())).withSelfRel());
                     dto.add(linkTo(methodOn(ListController.class).updateList(dto.getId(), null)).withRel("update"));
