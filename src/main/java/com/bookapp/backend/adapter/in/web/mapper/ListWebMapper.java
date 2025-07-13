@@ -1,18 +1,23 @@
 package com.bookapp.backend.adapter.in.web.mapper;
 
 import com.bookapp.backend.adapter.in.web.dto.request.list.ListCreateRequestDTO;
+import com.bookapp.backend.adapter.in.web.dto.response.book.BookShortResponseDTO;
 import com.bookapp.backend.adapter.in.web.dto.response.list.ListResponseDTO;
 import com.bookapp.backend.adapter.in.web.dto.response.list.ListShortResponseDTO;
 import com.bookapp.backend.adapter.in.web.dto.response.user.UserShortResponseDTO;
 import com.bookapp.backend.domain.model.book.Book;
 import com.bookapp.backend.domain.model.follower.LikedBook;
 import com.bookapp.backend.domain.model.user.User;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import com.bookapp.backend.domain.model.list.List;
 
 
 @Component
+@RequiredArgsConstructor
 public class ListWebMapper {
+
+    private final BookWebMapper bookWebMapper;
 
     public List toDomain(ListCreateRequestDTO dto) {
         List list = new List();
@@ -39,6 +44,10 @@ public class ListWebMapper {
         owner.setId(entity.getUser().getId());
         owner.setUsername(entity.getUser().getUsername());
         dto.setOwner(owner);
+
+        java.util.List<BookShortResponseDTO> bookShortResponseDTOList =
+                entity.getBooksList().stream().map(bookWebMapper::toShortDto).toList();
+        dto.setBooks(bookShortResponseDTOList);
 
         return dto;
     }

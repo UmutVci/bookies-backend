@@ -38,7 +38,6 @@ public class ListController {
     @GetMapping
     public ResponseEntity<List<ListResponseDTO>> getAllLists() {
         List<com.bookapp.backend.domain.model.list.List> lists = listService.getAll();
-
         List<ListResponseDTO> responseList = lists.stream()
                 .map(listWebMapper::toResponseDto)
                 .peek(dto -> {

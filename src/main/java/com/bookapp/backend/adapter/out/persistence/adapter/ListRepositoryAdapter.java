@@ -2,6 +2,7 @@ package com.bookapp.backend.adapter.out.persistence.adapter;
 
 import com.bookapp.backend.adapter.out.persistence.entity.ListEntity;
 import com.bookapp.backend.adapter.out.persistence.mapper.ListPersistenceMapper;
+import com.bookapp.backend.adapter.out.persistence.repository.IJpaBooksInListRepository;
 import com.bookapp.backend.adapter.out.persistence.repository.IJpaListRepository;
 import com.bookapp.backend.domain.model.list.List;
 import com.bookapp.backend.domain.ports.out.IListRepository;
@@ -15,6 +16,9 @@ public class ListRepositoryAdapter implements IListRepository {
 
     @Autowired
     private IJpaListRepository iJpaListRepository;
+
+    @Autowired
+    IJpaBooksInListRepository iJpaBooksInListRepository;
 
     @Autowired
     private ListPersistenceMapper listMapper;
