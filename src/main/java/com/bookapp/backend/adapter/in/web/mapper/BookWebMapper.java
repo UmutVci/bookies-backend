@@ -32,6 +32,10 @@ public class BookWebMapper {
         book.setPageCount(dto.getPageCount());
         book.setPublisher(dto.getPublisher());
         book.setPublishedYear(dto.getPublishedYear());
+        book.setGenre(dto.getGenre());
+        book.setLanguage(dto.getLanguage());
+
+
         return book;
     }
 
@@ -45,6 +49,9 @@ public class BookWebMapper {
         book.setPublisher(dto.getPublisher());
         book.setPublishedYear(dto.getPublishedYear());
         book.setAuthor(dto.getAuthor());
+        book.setGenre(dto.getGenre());
+        book.setLanguage(dto.getLanguage());
+
         return book;
     }
 
@@ -60,6 +67,9 @@ public class BookWebMapper {
         dto.setPageCount(book.getPageCount());
         dto.setPublisher(book.getPublisher());
         dto.setPublishedYear(book.getPublishedYear());
+        dto.setGenre(book.getGenre());
+        dto.setLanguage(book.getLanguage());
+
 
         AuthorShortResponseDTO authorDto = new AuthorShortResponseDTO();
         authorDto.setName(book.getAuthor());

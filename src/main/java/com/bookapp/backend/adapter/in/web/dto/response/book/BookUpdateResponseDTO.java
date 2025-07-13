@@ -21,4 +21,6 @@ public class BookUpdateResponseDTO {
     private String publisher;
     private Integer publishedYear;
     private LocalDateTime updatedAt;
+    private String genre;
+    private String language;
 }

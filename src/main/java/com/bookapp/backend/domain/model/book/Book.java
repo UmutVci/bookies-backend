@@ -20,8 +20,10 @@ public class Book extends BaseModel {
     private Integer pageCount;
     private String publisher;
     private Integer publishedYear;
+    private String genre;
+    private String language;
 
-    public Book(String title, String isbn, String author, String description, String coverImageUrl, Integer pageCount, String publisher, Integer publishedYear) {
+    public Book(String title, String isbn, String author, String description, String coverImageUrl, Integer pageCount, String publisher, Integer publishedYear, String genre, String language) {
         super();
         if (title == null || title.isBlank()) {
             throw new IllegalArgumentException("Buchtitel darf nicht leer sein");
@@ -33,14 +35,15 @@ public class Book extends BaseModel {
         }
         this.isbn = isbn;
         this.author = author;
-
         this.description = description;
         this.coverImageUrl = coverImageUrl;
         this.pageCount = pageCount;
         this.publisher = publisher;
         this.publishedYear = publishedYear;
+        this.genre = genre;
+        this.language = language;
     }
-    public Book(Long id, String title, String isbn, String author, String description, String coverImageUrl, Integer pageCount, String publisher, Integer publishedYear) {
+    public Book(Long id, String title, String isbn, String author, String description, String coverImageUrl, Integer pageCount, String publisher, Integer publishedYear, String genre, String language) {
         super(id);
         if (title == null || title.isBlank()) {
             throw new IllegalArgumentException("Buchtitel darf nicht leer sein");
@@ -52,13 +55,15 @@ public class Book extends BaseModel {
         }
         this.isbn = isbn;
         this.author = author;
-
         this.description = description;
         this.coverImageUrl = coverImageUrl;
         this.pageCount = pageCount;
         this.publisher = publisher;
         this.publishedYear = publishedYear;
+        this.genre = genre;
+        this.language = language;
     }
+
 
     public Book(Long id) {
         super(id);

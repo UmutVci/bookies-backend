@@ -36,7 +36,7 @@ class BookWebMapperTest {
         BookCreateRequestDTO dto = new BookCreateRequestDTO();
         dto.setTitle("Book Title");
         dto.setIsbn("1111111111111");
-        dto.setAuthorId(2L);
+        dto.setAuthor("2L");
         dto.setDescription("Test description");
         dto.setCoverImageUrl("http://cover.jpg");
         dto.setPageCount(321);
@@ -47,7 +47,7 @@ class BookWebMapperTest {
 
         assertEquals("Book Title", book.getTitle());
         assertEquals("1111111111111", book.getIsbn());
-        assertEquals(2L, book.getAuthor().getId());
+        assertEquals(2L, book.getAuthor());
         assertEquals("Test description", book.getDescription());
         assertEquals("http://cover.jpg", book.getCoverImageUrl());
         assertEquals(321, book.getPageCount());
@@ -60,7 +60,7 @@ class BookWebMapperTest {
         BookUpdateRequestDTO dto = new BookUpdateRequestDTO();
         dto.setTitle("Updated Title");
         dto.setIsbn("2222222222222");
-        dto.setAuthorId(3L);
+        dto.setAuthor("3L");
         dto.setDescription("Updated description");
         dto.setCoverImageUrl("http://updated.jpg");
         dto.setPageCount(456);
@@ -71,7 +71,7 @@ class BookWebMapperTest {
 
         assertEquals("Updated Title", book.getTitle());
         assertEquals("2222222222222", book.getIsbn());
-        assertEquals(3L, book.getAuthor().getId());
+        assertEquals(3L, book.getAuthor());
         assertEquals("Updated description", book.getDescription());
         assertEquals("http://updated.jpg", book.getCoverImageUrl());
         assertEquals(456, book.getPageCount());
@@ -88,7 +88,7 @@ class BookWebMapperTest {
         book.setId(5L);
         book.setTitle("Book Title");
         book.setIsbn("3333333333333");
-        book.setAuthor(author);
+        book.setAuthor(author.getName());
         book.setDescription("Book description");
         book.setCoverImageUrl("http://image.jpg");
         book.setPageCount(200);

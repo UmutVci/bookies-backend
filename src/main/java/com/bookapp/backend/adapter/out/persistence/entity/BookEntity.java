@@ -15,7 +15,8 @@ import java.util.List;
 @Getter
 @Setter
 @NoArgsConstructor
-@SuperBuilder
+@SuperBuilder(toBuilder = true)
+
 
 public class BookEntity extends BaseEntity<Long> {
 
@@ -27,6 +28,13 @@ public class BookEntity extends BaseEntity<Long> {
 
     @Column(name = "publisher")
     private String publisher;
+
+    @Column
+    private String genre;
+
+    @Column
+    private String language;
+
 
     private String description;
 
