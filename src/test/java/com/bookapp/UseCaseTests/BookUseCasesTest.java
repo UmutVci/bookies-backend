@@ -3,129 +3,135 @@ package com.bookapp.UseCaseTests;
 import com.bookapp.backend.application.service.BookUseCases;
 import com.bookapp.backend.domain.model.book.Book;
 import com.bookapp.backend.domain.ports.out.IBookRepository;
-import jakarta.persistence.EntityNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.PageRequest;
+import org.springframework.test.annotation.DirtiesContext;
 
+import jakarta.persistence.EntityNotFoundException;
+
+import java.lang.reflect.Method;
 import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
 
+@SpringBootTest
+@DirtiesContext(classMode = DirtiesContext.ClassMode.BEFORE_EACH_TEST_METHOD)
 class BookUseCasesTest {
 
-    private IBookRepository bookRepository;
+    @Autowired
     private BookUseCases bookUseCases;
 
-    private Book book;
+    @Autowired
+    private IBookRepository bookRepository;
+
+    private Book sampleBook;
 
     @BeforeEach
     void setUp() {
-        bookRepository = Mockito.mock(IBookRepository.class);
-        bookUseCases = new BookUseCases(bookRepository);
+        // Datenbank aufräumen – keine Änderung am Produktionscode notwendig
+        bookRepository.findAll().forEach(book -> {
+            try {
+                Method getId = book.getClass().getMethod("getId");
+                Long id = (Long) getId.invoke(book);
+                bookRepository.deleteById(id);
+            } catch (Exception e) {
+                throw new RuntimeException("getId konnte nicht aufgerufen werden", e);
+            }
+        });
 
-        book = new Book();
-        book.setId(1L);
-        book.setTitle("Test Book");
+        sampleBook = new Book(
+                "Test Title",
+                "1234567890",
+                "Test Author",
+                "A book for testing",
+                "http://image.url",
+                123,
+                "Test Publisher",
+                2020,
+                "Test Genre",
+                "EN"
+        );
     }
 
     @Test
-    void testGetAll() {
-        when(bookRepository.findAll()).thenReturn(List.of(book));
-
-        List<Book> result = bookUseCases.getAll();
-
-        assertEquals(1, result.size());
-        verify(bookRepository).findAll();
+    void testCreateBook() {
+        Book saved = bookUseCases.create(sampleBook);
+        assertNotNull(saved);
+        assertEquals("Test Title", saved.getTitle());
     }
 
     @Test
-    void testGetByIdExists() {
-        when(bookRepository.findById(1L)).thenReturn(Optional.of(book));
+    void testGetAllBooks() {
+        bookUseCases.create(sampleBook);
+        List<Book> allBooks = bookUseCases.getAll();
+        assertEquals(1, allBooks.size());
+        assertEquals("Test Title", allBooks.get(0).getTitle());
+    }
 
-        Optional<Book> result = bookUseCases.getById(1L);
-
-        assertTrue(result.isPresent());
-        assertEquals("Test Book", result.get().getTitle());
+    @Test
+    void testGetByIdSuccess() {
+        Book saved = bookUseCases.create(sampleBook);
+        Optional<Book> found = bookUseCases.getById(saved.getId());
+        assertTrue(found.isPresent());
+        assertEquals("Test Author", found.get().getAuthor());
     }
 
     @Test
     void testGetByIdNotFound() {
-        when(bookRepository.findById(2L)).thenReturn(Optional.empty());
-
-        assertThrows(EntityNotFoundException.class, () -> bookUseCases.getById(2L));
+        assertThrows(EntityNotFoundException.class, () -> bookUseCases.getById(999L));
     }
 
     @Test
-    void testCreate() {
-        when(bookRepository.save(book)).thenReturn(book);
+    void testUpdateBookSuccess() {
+        Book saved = bookUseCases.create(sampleBook);
+        saved.setTitle("Updated Title");
 
-        Book result = bookUseCases.create(book);
-
-        assertNotNull(result);
-        assertEquals("Test Book", result.getTitle());
-        verify(bookRepository).save(book);
+        Book updated = bookUseCases.update(saved.getId(), saved);
+        assertEquals("Updated Title", updated.getTitle());
     }
 
     @Test
-    void testDeleteSuccess() {
-        when(bookRepository.findById(1L)).thenReturn(Optional.of(book));
-        doNothing().when(bookRepository).deleteById(1L);
-
-        bookUseCases.delete(1L);
-
-        verify(bookRepository).deleteById(1L);
+    void testUpdateBookNotFound() {
+        assertThrows(EntityNotFoundException.class, () -> bookUseCases.update(999L, sampleBook));
     }
 
     @Test
-    void testDeleteNotFound() {
-        when(bookRepository.findById(2L)).thenReturn(Optional.empty());
-
-        assertThrows(EntityNotFoundException.class, () -> bookUseCases.delete(2L));
+    void testDeleteBookSuccess() {
+        Book saved = bookUseCases.create(sampleBook);
+        assertDoesNotThrow(() -> bookUseCases.delete(saved.getId()));
     }
 
     @Test
-    void testUpdateSuccess() {
-        when(bookRepository.findById(1L)).thenReturn(Optional.of(book));
-        when(bookRepository.update(book, 1L)).thenReturn(book);
-
-        Book result = bookUseCases.update(1L, book);
-
-        assertNotNull(result);
-        verify(bookRepository).update(book, 1L);
-    }
-
-    @Test
-    void testUpdateNotFound() {
-        when(bookRepository.findById(2L)).thenReturn(Optional.empty());
-
-        assertThrows(EntityNotFoundException.class, () -> bookUseCases.update(2L, book));
+    void testDeleteBookNotFound() {
+        assertThrows(EntityNotFoundException.class, () -> bookUseCases.delete(999L));
     }
 
     @Test
     void testGetBooksPaging() {
-        Page<Book> page = new PageImpl<>(List.of(book));
-        when(bookRepository.findAll(PageRequest.of(0, 10))).thenReturn(page);
+        bookUseCases.create(sampleBook);
+        bookUseCases.create(new Book(
+                "Second Book", "2222222222", "Author 2", "Desc", "", 100,
+                "Pub", 2010, "Genre", "EN"));
 
-        Page<Book> result = bookUseCases.getBooksPaging(0, 10);
-
-        assertEquals(1, result.getContent().size());
-        verify(bookRepository).findAll(PageRequest.of(0, 10));
+        Page<Book> page = bookUseCases.getBooksPaging(0, 1);
+        assertEquals(1, page.getContent().size());
     }
 
     @Test
-    void testSearchBook() {
-        Page<Book> page = new PageImpl<>(List.of(book));
-        when(bookRepository.searchBook("Test", PageRequest.of(0, 10))).thenReturn(page);
+    void testSearchBooks() {
+        bookUseCases.create(sampleBook);
+        Page<Book> page = bookUseCases.searchBook("Test", 0, 10);
+        assertFalse(page.isEmpty());
+    }
 
-        Page<Book> result = bookUseCases.searchBook("Test", 0, 10);
-
-        assertEquals(1, result.getContent().size());
-        verify(bookRepository).searchBook("Test", PageRequest.of(0, 10));
+    @Test
+    void testGetPopularBooks() {
+        bookUseCases.create(sampleBook);
+        List<Book> popularBooks = bookUseCases.getPopularBooks();
+        assertFalse(popularBooks.isEmpty());
     }
 }

@@ -1,168 +1,166 @@
 package com.bookapp.UseCaseTests;
+
 import com.bookapp.backend.application.service.ListUseCases;
+import com.bookapp.backend.domain.model.book.Book;
 import com.bookapp.backend.domain.model.list.List;
 import com.bookapp.backend.domain.model.user.User;
+import com.bookapp.backend.domain.ports.in.IBooksInListService;
 import com.bookapp.backend.domain.ports.out.IListRepository;
 import com.bookapp.backend.domain.ports.out.IUserRepository;
 import jakarta.persistence.EntityNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.*;
+
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-class ListUseCasesTest {
+public class ListUseCasesTest {
 
+    @Mock
     private IListRepository listRepository;
+
+    @Mock
     private IUserRepository userRepository;
+
+    @Mock
+    private IBooksInListService booksInListService;
+
+    @InjectMocks
     private ListUseCases listUseCases;
 
     @BeforeEach
-    void setup() {
-        listRepository = mock(IListRepository.class);
-        userRepository = mock(IUserRepository.class);
-        listUseCases = new ListUseCases(listRepository, userRepository);
+    void setUp() {
+        MockitoAnnotations.openMocks(this);
     }
 
-    @Test
-    void testGetAll() {
-        List l1 = new List();
-        List l2 = new List();
-        List l3 = new List();
-        List l4 = new List();
-        List l5 = new List();
-
-        when(listRepository.findAll()).thenReturn(List.of(l1,l2,l3,l4,l5));
-
-        java.util.List<com.bookapp.backend.domain.model.list.List> result = listUseCases.getAll();
-
-        assertEquals(5, result.size());
-        verify(listRepository).findAll();
-    }
-
-    @Test
-    void testGetByIdFound() {
-        List list = new List();
-        when(listRepository.findById(1L)).thenReturn(Optional.of(list));
-
-        Optional<List> result = listUseCases.getById(1L);
-
-        assertTrue(result.isPresent());
-        assertSame(list, result.get());
-        verify(listRepository).findById(1L);
-    }
-
-    @Test
-    void testGetByIdNotFoundThrows() {
-        when(listRepository.findById(1L)).thenReturn(Optional.empty());
-
-        EntityNotFoundException ex = assertThrows(EntityNotFoundException.class, () -> {
-            listUseCases.getById(1L);
-        });
-
-        assertEquals("List with id 1 was not found", ex.getMessage());
-    }
-
-    @Test
-    void testCreateSuccess() {
+    // Hilfsmethode, um einen User zu erzeugen
+    private User createUser(Long id, String username) {
         User user = new User();
-        user.setId(1L);
+        user.setId(id);
+        user.setUsername(username);
+        return user;
+    }
 
-        List list = new List();
-        list.setUser(user);
+    private List createList(Long id, User user, String name) {
+        return new List(id == null ? 0L : id, user, name);
+    }
+
+    @Test
+    void create_validList_savesAndReturnsList() {
+        User user = createUser(1L, "testuser");
+        List list = createList(null, user, "Meine Liste");
 
         when(userRepository.findById(1L)).thenReturn(Optional.of(user));
-        when(listRepository.save(list)).thenReturn(list);
+        when(listRepository.save(list)).thenAnswer(i -> {
+            List l = i.getArgument(0);
+            l.setId(10L);
+            return l;
+        });
 
         List result = listUseCases.create(list);
 
-        assertSame(list, result);
+        assertNotNull(result.getId());
+        assertEquals("Meine Liste", result.getName());
         verify(userRepository).findById(1L);
         verify(listRepository).save(list);
     }
 
     @Test
-    void testCreateUserNotFoundThrows() {
-        User user = new User();
-        user.setId(1L);
+    void create_nonExistingUser_throwsEntityNotFoundException() {
+        User user = createUser(99L, "ghost");
+        List list = createList(null, user, "Liste");
 
-        List list = new List();
-        list.setUser(user);
+        when(userRepository.findById(99L)).thenReturn(Optional.empty());
 
-        when(userRepository.findById(1L)).thenReturn(Optional.empty());
-
-        EntityNotFoundException ex = assertThrows(EntityNotFoundException.class, () -> {
+        EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () -> {
             listUseCases.create(list);
         });
 
-        assertEquals("User with id 1 was not found", ex.getMessage());
+        assertTrue(exception.getMessage().contains("User with id 99 was not found"));
+        verify(userRepository).findById(99L);
+        verify(listRepository, never()).save(any());
     }
 
     @Test
-    void testDeleteSuccess() {
-        when(listRepository.findById(1L)).thenReturn(Optional.of(new List()));
+    void update_existingList_updatesSuccessfully() {
+        User user = createUser(1L, "user1");
+        List existingList = createList(5L, user, "Alte Liste");
+        List updatedList = createList(5L, user, "Neue Liste");
 
-        listUseCases.delete(1L);
+        when(listRepository.findById(5L)).thenReturn(Optional.of(existingList));
+        when(userRepository.findById(1L)).thenReturn(Optional.of(user));
+        when(listRepository.update(updatedList, 5L)).thenReturn(updatedList);
 
-        verify(listRepository).deleteById(1L);
+        List result = listUseCases.update(5L, updatedList);
+
+        assertEquals(5L, result.getId());
+        assertEquals("Neue Liste", result.getName());
+
+        verify(listRepository).findById(5L);
+        verify(userRepository).findById(1L);
+        verify(listRepository).update(updatedList, 5L);
     }
 
     @Test
-    void testDeleteListNotFoundThrows() {
-        when(listRepository.findById(1L)).thenReturn(Optional.empty());
+    void update_nonExistingList_throwsEntityNotFoundException() {
+        User user = createUser(1L, "user1");
+        List list = createList(99L, user, "Liste");
 
-        EntityNotFoundException ex = assertThrows(EntityNotFoundException.class, () -> {
-            listUseCases.delete(1L);
+        when(listRepository.findById(99L)).thenReturn(Optional.empty());
+
+        EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () -> {
+            listUseCases.update(99L, list);
         });
 
-        assertEquals("List with id 1 was not found", ex.getMessage());
+        assertTrue(exception.getMessage().contains("List with id 99 was not found"));
+        verify(listRepository).findById(99L);
+        verify(userRepository, never()).findById(any());
+        verify(listRepository, never()).update(any(), anyLong());
     }
 
     @Test
-    void testUpdateSuccess() {
-        User user = new User();
-        user.setId(2L);
+    void delete_existingList_deletesSuccessfully() {
+        List existingList = createList(3L, createUser(1L, "user"), "Liste");
 
-        List list = new List();
-        list.setUser(user);
+        when(listRepository.findById(3L)).thenReturn(Optional.of(existingList));
 
-        when(listRepository.findById(1L)).thenReturn(Optional.of(new List()));
-        when(userRepository.findById(2L)).thenReturn(Optional.of(user));
-        when(listRepository.update(list, 1L)).thenReturn(list);
+        listUseCases.delete(3L);
 
-        List result = listUseCases.update(1L, list);
-
-        assertSame(list, result);
-        verify(listRepository).update(list, 1L);
+        verify(listRepository).deleteById(3L);
     }
 
     @Test
-    void testUpdateListNotFoundThrows() {
-        when(listRepository.findById(1L)).thenReturn(Optional.empty());
+    void delete_nonExistingList_throwsEntityNotFoundException() {
+        when(listRepository.findById(42L)).thenReturn(Optional.empty());
 
-        EntityNotFoundException ex = assertThrows(EntityNotFoundException.class, () -> {
-            listUseCases.update(1L, new List());
+        EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () -> {
+            listUseCases.delete(42L);
         });
 
-        assertEquals("List with id 1 was not found", ex.getMessage());
+        assertTrue(exception.getMessage().contains("List with id 42 was not found"));
+        verify(listRepository).findById(42L);
+        verify(listRepository, never()).deleteById(anyLong());
     }
 
     @Test
-    void testUpdateUserNotFoundThrows() {
-        User user = new User();
-        user.setId(2L);
+    void getAll_returnsListsWithBooks() {
+        User user = createUser(1L, "user1");
+        List list = createList(70L, user, "Liste 1");
 
-        List list = new List();
-        list.setUser(user);
+        java.util.List<Book> books = java.util.List.of(new Book(1L), new Book(2L));
 
-        when(listRepository.findById(1L)).thenReturn(Optional.of(new List()));
-        when(userRepository.findById(2L)).thenReturn(Optional.empty());
+        when(listRepository.findAll()).thenReturn(java.util.List.of(list));
+        when(booksInListService.findBooksInList(70L)).thenReturn(books);
 
-        EntityNotFoundException ex = assertThrows(EntityNotFoundException.class, () -> {
-            listUseCases.update(1L, list);
-        });
+        java.util.List<List> result = listUseCases.getAll();
 
-        assertEquals("User with id 2 was not found", ex.getMessage());
+        assertEquals(1, result.size());
+        assertEquals(2, result.get(0).getBooksList().size());
+
+        verify(listRepository).findAll();
+        verify(booksInListService).findBooksInList(70L);
     }
 }

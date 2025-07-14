@@ -4,9 +4,11 @@ import com.bookapp.backend.adapter.in.web.controller.ListController;
 import com.bookapp.backend.adapter.in.web.dto.request.list.ListCreateRequestDTO;
 import com.bookapp.backend.adapter.in.web.dto.request.list.ListUpdateRequestDTO;
 import com.bookapp.backend.adapter.in.web.dto.response.list.ListResponseDTO;
+import com.bookapp.backend.adapter.in.web.mapper.BookWebMapper;
 import com.bookapp.backend.adapter.in.web.mapper.ListWebMapper;
 import com.bookapp.backend.domain.model.list.List;
 import com.bookapp.backend.domain.model.user.User;
+import com.bookapp.backend.domain.ports.in.IBooksInListService;
 import com.bookapp.backend.domain.ports.in.IListService;
 import jakarta.persistence.EntityNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
@@ -32,9 +34,14 @@ class ListControllerTest {
     @Mock
     private ListWebMapper listWebMapper;
 
+    @Mock
+    private IBooksInListService booksInListService;
+
+    @Mock
+    private BookWebMapper bookWebMapper;
+
     @InjectMocks
     private ListController listController;
-
     private List domainList;
     private ListResponseDTO responseDto;
 

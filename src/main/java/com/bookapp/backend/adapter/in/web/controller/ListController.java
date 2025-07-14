@@ -31,6 +31,7 @@ import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.*;
 @RequiredArgsConstructor
 public class ListController {
 
+
     private final IListService listService;
     private final ListWebMapper listWebMapper;
     private final IBooksInListService booksInListService;

@@ -1,9 +1,13 @@
 package com.bookapp.UseCaseTests;
 
+import com.bookapp.backend.application.service.LikedBookUseCases;
+import com.bookapp.backend.domain.model.book.Book;
 import com.bookapp.backend.domain.model.follower.LikedBook;
 import com.bookapp.backend.domain.model.id.LikedBookId;
+import com.bookapp.backend.domain.model.user.User;
+import com.bookapp.backend.domain.ports.out.IBookRepository;
 import com.bookapp.backend.domain.ports.out.ILikedBookRepository;
-import com.bookapp.backend.application.service.LikedBookUseCases;
+import jakarta.persistence.EntityNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -16,82 +20,99 @@ import static org.mockito.Mockito.*;
 class LikedBookUseCasesTest {
 
     private ILikedBookRepository likedBookRepository;
+    private IBookRepository bookRepository;
     private LikedBookUseCases likedBookUseCases;
+
+    private final LikedBookId likedBookId = new LikedBookId(1L, 1L);
+    private final User user = new User(1L);
+    private final Book book = new Book(1L);
+    private final LikedBook likedBook = new LikedBook(1L, user, book);
 
     @BeforeEach
     void setUp() {
         likedBookRepository = mock(ILikedBookRepository.class);
-        likedBookUseCases = new LikedBookUseCases(likedBookRepository);
+        bookRepository = mock(IBookRepository.class);
+        likedBookUseCases = new LikedBookUseCases(likedBookRepository, bookRepository);
     }
 
     @Test
     void testGetAll() {
-        LikedBook likedBook = new LikedBook();
         when(likedBookRepository.findAll()).thenReturn(List.of(likedBook));
-
         List<LikedBook> result = likedBookUseCases.getAll();
-
         assertNotNull(result);
         assertEquals(1, result.size());
-        verify(likedBookRepository, times(1)).findAll();
+        assertEquals(likedBook, result.get(0));
     }
 
     @Test
     void testGetByIdFound() {
-        LikedBookId id = new LikedBookId();
-        LikedBook likedBook = new LikedBook();
-        when(likedBookRepository.findById(id)).thenReturn(Optional.of(likedBook));
-
-        Optional<LikedBook> result = likedBookUseCases.getById(id);
-
+        when(likedBookRepository.findById(likedBookId)).thenReturn(Optional.of(likedBook));
+        Optional<LikedBook> result = likedBookUseCases.getById(likedBookId);
         assertTrue(result.isPresent());
         assertEquals(likedBook, result.get());
-        verify(likedBookRepository, times(1)).findById(id);
     }
 
     @Test
     void testGetByIdNotFound() {
-        LikedBookId id = new LikedBookId();
-        when(likedBookRepository.findById(id)).thenReturn(Optional.empty());
-
-        Optional<LikedBook> result = likedBookUseCases.getById(id);
-
-        assertFalse(result.isPresent());
-        verify(likedBookRepository, times(1)).findById(id);
+        when(likedBookRepository.findById(likedBookId)).thenReturn(Optional.empty());
+        Optional<LikedBook> result = likedBookUseCases.getById(likedBookId);
+        assertTrue(result.isEmpty());
     }
 
     @Test
     void testCreate() {
-        LikedBook likedBook = new LikedBook();
         when(likedBookRepository.save(likedBook)).thenReturn(likedBook);
-
         LikedBook result = likedBookUseCases.create(likedBook);
-
         assertNotNull(result);
         assertEquals(likedBook, result);
-        verify(likedBookRepository, times(1)).save(likedBook);
     }
 
     @Test
     void testDelete() {
-        LikedBookId id = new LikedBookId();
-
-        doNothing().when(likedBookRepository).deleteById(id);
-
-        likedBookUseCases.delete(id);
-
-        verify(likedBookRepository, times(1)).deleteById(id);
+        doNothing().when(likedBookRepository).deleteById(likedBookId);
+        likedBookUseCases.delete(likedBookId);
+        verify(likedBookRepository, times(1)).deleteById(likedBookId);
     }
 
     @Test
-    void testUpdateThrows() {
-        LikedBookId id = new LikedBookId();
-        LikedBook likedBook = new LikedBook();
-
-        UnsupportedOperationException exception = assertThrows(UnsupportedOperationException.class, () -> {
-            likedBookUseCases.update(id, likedBook);
-        });
-
+    void testUpdateThrowsException() {
+        Exception exception = assertThrows(UnsupportedOperationException.class,
+                () -> likedBookUseCases.update(likedBookId, likedBook));
         assertEquals("LikedBook kann nicht aktualisiert werden.", exception.getMessage());
     }
+
+    @Test
+    void testCountByBookId() {
+        when(likedBookRepository.countByBookId(book.getId())).thenReturn(5);
+        int count = likedBookUseCases.countByBookId(book.getId());
+        assertEquals(5, count);
+    }
+
+    @Test
+    void testGetLikedBooksByUserId() {
+        when(likedBookRepository.getLikedBooksByUserId(user.getId())).thenReturn(List.of(book));
+        List<Book> books = likedBookUseCases.getLikedBooksByUserId(user.getId());
+        assertNotNull(books);
+        assertEquals(1, books.size());
+        assertEquals(book, books.get(0));
+    }
+    @Test
+    void testEnsureBookExistThrowsException() throws Exception {
+        when(bookRepository.findById(book.getId())).thenReturn(Optional.empty());
+
+        var method = likedBookUseCases.getClass().getDeclaredMethod("ensureBookExist", Long.class);
+        method.setAccessible(true);
+
+        EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () -> {
+            try {
+                method.invoke(likedBookUseCases, book.getId());
+            } catch (Exception e) {
+                throw e.getCause();
+            }
+        });
+
+        assertTrue(exception.getMessage().contains("Book with id " + book.getId() + " was not found"));
+    }
+
+
 }

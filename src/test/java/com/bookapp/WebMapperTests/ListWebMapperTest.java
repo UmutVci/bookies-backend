@@ -1,61 +1,95 @@
 package com.bookapp.WebMapperTests;
+
 import com.bookapp.backend.adapter.in.web.dto.request.list.ListCreateRequestDTO;
+import com.bookapp.backend.adapter.in.web.dto.response.book.BookShortResponseDTO;
 import com.bookapp.backend.adapter.in.web.dto.response.list.ListResponseDTO;
 import com.bookapp.backend.adapter.in.web.dto.response.list.ListShortResponseDTO;
+import com.bookapp.backend.adapter.in.web.dto.response.user.UserShortResponseDTO;
+import com.bookapp.backend.adapter.in.web.mapper.BookWebMapper;
 import com.bookapp.backend.adapter.in.web.mapper.ListWebMapper;
+import com.bookapp.backend.domain.model.book.Book;
 import com.bookapp.backend.domain.model.list.List;
 import com.bookapp.backend.domain.model.user.User;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDateTime;
+import java.util.Collections;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class ListWebMapperTest {
 
-    private final ListWebMapper mapper = new ListWebMapper();
+    private ListWebMapper mapper;
 
-    @Test
-    void toDomain_shouldMapCorrectly() {
-        ListCreateRequestDTO dto = new ListCreateRequestDTO();
-        dto.setUserId(1L);
-        dto.setName("Meine Liste");
-
-        List list = mapper.toDomain(dto);
-
-        assertNotNull(list);
-        assertEquals(1L, list.getUser().getId());
-        assertEquals("Meine Liste", list.getName());
+    @BeforeEach
+    void setup() {
+        BookWebMapper bookWebMapper = new BookWebMapper();
+        mapper = new ListWebMapper(bookWebMapper);
     }
 
     @Test
-    void toShortDto_shouldMapCorrectly() {
+    void testToDomain() {
+        ListCreateRequestDTO dto = new ListCreateRequestDTO();
+        dto.setName("My List");
+        dto.setUserId(1L);
+
+        List result = mapper.toDomain(dto);
+
+        assertEquals("My List", result.getName());
+        assertNotNull(result.getUser());
+        assertEquals(1L, result.getUser().getId());
+    }
+
+    @Test
+    void testToShortDto() {
         List list = new List();
         list.setId(10L);
-        list.setName("Kurze Liste");
+        list.setName("Reading");
 
         ListShortResponseDTO dto = mapper.toShortDto(list);
 
-        assertNotNull(dto);
         assertEquals(10L, dto.getId());
-        assertEquals("Kurze Liste", dto.getTitle());
+        assertEquals("Reading", dto.getTitle());
     }
 
     @Test
-    void toResponseDto_shouldMapCorrectly() {
-        User user = new User(1L);
-        user.setUsername("testuser");
+    void testToResponseDto() {
+        User user = new User();
+        user.setId(2L);
+        user.setUsername("max");
 
-        List list = new List(2L, user, "Komplette Liste");
+        Book book = new Book();
+        book.setId(100L);
+        book.setTitle("Test Book");
+        book.setIsbn("1234567890");
+        book.setCoverImageUrl("img.jpg");
+
+        List list = new List();
+        list.setId(5L);
+        list.setName("Favorites");
         list.setCreatedAt(LocalDateTime.now());
         list.setUpdatedAt(LocalDateTime.now());
+        list.setUser(user);
+        list.setBooksList(Collections.singletonList(book));
 
         ListResponseDTO dto = mapper.toResponseDto(list);
 
-        assertNotNull(dto);
-        assertEquals(2L, dto.getId());
-        assertEquals("Komplette Liste", dto.getTitle());
-        assertEquals(1L, dto.getOwner().getId());
-        assertEquals("testuser", dto.getOwner().getUsername());
+        assertEquals(5L, dto.getId());
+        assertEquals("Favorites", dto.getTitle());
+        assertNotNull(dto.getCreatedAt());
+        assertNotNull(dto.getUpdatedAt());
+
+        UserShortResponseDTO owner = dto.getOwner();
+        assertEquals(2L, owner.getId());
+        assertEquals("max", owner.getUsername());
+
+        assertNotNull(dto.getBooks());
+        assertEquals(1, dto.getBooks().size());
+        BookShortResponseDTO bookDto = dto.getBooks().get(0);
+        assertEquals(100L, bookDto.getId());
+        assertEquals("Test Book", bookDto.getTitle());
+        assertEquals("1234567890", bookDto.getIsbn());
+        assertEquals("img.jpg", bookDto.getCoverImageUrl());
     }
 }

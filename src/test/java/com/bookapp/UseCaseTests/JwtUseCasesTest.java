@@ -1,9 +1,12 @@
 package com.bookapp.UseCaseTests;
+
 import com.bookapp.backend.application.service.JwtUseCases;
 import com.bookapp.backend.domain.model.user.User;
 import io.jsonwebtoken.Claims;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.time.LocalDate;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -19,17 +22,27 @@ class JwtUseCasesTest {
 
     @Test
     void testGenerateAndParseToken() {
+        // Arrange
         User user = new User();
         user.setId(42L);
         user.setUsername("testuser");
+        user.setEmail("email@test.com");
+        user.setPassword("password");
+        user.setBirthdayDate(LocalDate.of(1990, 1, 1));
 
+        // Act
         String token = jwtUseCases.generateToken(user);
-        assertNotNull(token);
+        assertNotNull(token, "Token should not be null");
 
         Claims claims = jwtUseCases.parseToken(token);
-        assertEquals("42", claims.getSubject());
-        assertEquals("testuser", claims.get("username"));
-        assertNotNull(claims.getIssuedAt());
-        assertNotNull(claims.getExpiration());
+        assertNotNull(claims, "Claims should not be null");
+
+        // Assert
+        // Im Code ist Subject = username, "userId" = id
+        assertEquals(user.getUsername(), claims.getSubject(), "Subject (username) mismatch");
+        assertEquals(user.getId().intValue(), claims.get("userId", Integer.class), "User ID mismatch");
+
+        assertNotNull(claims.getIssuedAt(), "IssuedAt should not be null");
+        assertNotNull(claims.getExpiration(), "Expiration should not be null");
     }
 }

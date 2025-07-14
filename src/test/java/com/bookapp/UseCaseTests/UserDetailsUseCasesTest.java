@@ -1,11 +1,12 @@
 package com.bookapp.UseCaseTests;
+
 import com.bookapp.backend.application.service.UserDetailsUseCases;
 import com.bookapp.backend.domain.model.user.User;
 import com.bookapp.backend.domain.ports.out.IUserRepository;
-import jakarta.persistence.EntityNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 
 import java.util.Optional;
 
@@ -39,9 +40,9 @@ class UserDetailsUseCasesTest {
     void testLoadUserByUsername_notFound() {
         when(userRepository.findByUsername("unknown")).thenReturn(Optional.empty());
 
-        EntityNotFoundException exception = assertThrows(EntityNotFoundException.class, () ->
+        UsernameNotFoundException exception = assertThrows(UsernameNotFoundException.class, () ->
                 userDetailsUseCases.loadUserByUsername("unknown"));
 
-        assertEquals("User with username unknown was not found", exception.getMessage());
+        assertEquals("User couldnt find: unknown", exception.getMessage());
     }
 }

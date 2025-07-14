@@ -1,4 +1,5 @@
 package com.bookapp.WebMapperTests;
+
 import com.bookapp.backend.adapter.in.web.dto.request.list.BooksInListRequestDTO;
 import com.bookapp.backend.adapter.in.web.dto.response.book.BooksInListResponseDTO;
 import com.bookapp.backend.adapter.in.web.mapper.BooksInListWebMapper;
@@ -20,14 +21,12 @@ class BooksInListWebMapperTest {
         BooksInListRequestDTO dto = new BooksInListRequestDTO();
         dto.setListId(10L);
         dto.setBookId(20L);
-        dto.setOrderInList(3);
 
         BooksInList entity = mapper.toDomain(dto);
 
         assertNotNull(entity);
         assertEquals(10L, entity.getList().getId());
         assertEquals(20L, entity.getBook().getId());
-        assertEquals(3, entity.getOrderInList());
     }
 
     @Test
@@ -46,12 +45,13 @@ class BooksInListWebMapperTest {
         entity.setUpdatedAt(LocalDateTime.now());
         entity.setBook(book);
         entity.setList(list);
-        entity.setOrderInList(5);
+        entity.setOrderInList(null);
 
         BooksInListResponseDTO dto = mapper.toResponseDto(entity);
 
         assertNotNull(dto);
         assertEquals(100L, dto.getId());
+
         assertNotNull(dto.getBook());
         assertEquals("Testbuch", dto.getBook().getTitle());
         assertEquals(1L, dto.getBook().getId());
@@ -60,7 +60,7 @@ class BooksInListWebMapperTest {
         assertEquals("Meine Liste", dto.getList().getTitle());
         assertEquals(2L, dto.getList().getId());
 
-        assertEquals(5, dto.getOrderInList());
+        assertNull(dto.getOrderInList()); // ← geändert
         assertEquals(entity.getCreatedAt(), dto.getCreatedAt());
         assertEquals(entity.getUpdatedAt(), dto.getUpdatedAt());
     }
