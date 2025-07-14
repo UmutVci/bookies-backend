@@ -1,6 +1,7 @@
 package com.bookapp.backend.adapter.in.web.mapper;
 
 import com.bookapp.backend.adapter.in.web.dto.request.list.ListCreateRequestDTO;
+import com.bookapp.backend.adapter.in.web.dto.response.book.BookResponseDTO;
 import com.bookapp.backend.adapter.in.web.dto.response.book.BookShortResponseDTO;
 import com.bookapp.backend.adapter.in.web.dto.response.list.ListResponseDTO;
 import com.bookapp.backend.adapter.in.web.dto.response.list.ListShortResponseDTO;
@@ -45,8 +46,8 @@ public class ListWebMapper {
         owner.setUsername(entity.getUser().getUsername());
         dto.setOwner(owner);
 
-        java.util.List<BookShortResponseDTO> bookShortResponseDTOList =
-                entity.getBooksList().stream().map(bookWebMapper::toShortDto).toList();
+        java.util.List<BookResponseDTO> bookShortResponseDTOList =
+                entity.getBooksList().stream().map(bookWebMapper::toResponseDto).toList();
         dto.setBooks(bookShortResponseDTOList);
 
         return dto;
