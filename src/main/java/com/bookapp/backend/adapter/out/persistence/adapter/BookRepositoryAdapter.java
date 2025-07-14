@@ -74,4 +74,9 @@ public class BookRepositoryAdapter implements IBookRepository {
         return convertToDomainPage(iJpaBookRepository.findByTitleContainingIgnoreCase(keyword, pageable));
     }
 
+    @Override
+    public Page<Book> findByGenreAndLanguage(String genre, String language, Pageable pageable) {
+        return convertToDomainPage(iJpaBookRepository.findByGenreAndLanguage(genre, language, pageable));
+    }
+
 }

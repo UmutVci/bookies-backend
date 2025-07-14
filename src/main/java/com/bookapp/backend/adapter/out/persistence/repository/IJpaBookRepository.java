@@ -14,5 +14,7 @@ public interface IJpaBookRepository extends IJpaBaseRepository<BookEntity, Long>
     Page<BookEntity> findAll(Pageable pageable);
     @Query("SELECT b FROM BookEntity b WHERE LOWER(b.title) LIKE LOWER(CONCAT('%', :keyword, '%'))")
     Page<BookEntity> findByTitleContainingIgnoreCase(@Param("keyword")String title,  Pageable pageable);
+    Page<BookEntity> findByGenreAndLanguage(String genre, String language, Pageable pageable);
+
 
 }

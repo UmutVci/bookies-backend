@@ -10,5 +10,6 @@ public interface IBookService extends IBaseService<Book, Long> {
     Page<Book> getBooksPaging(int page, int size);
     Page<Book> searchBook(String keyword, int page, int size);
     List<Book> getPopularBooks();
+    Page<Book> findByGenreAndLanguage(String genre, String language, int page, int size);
 
 }
