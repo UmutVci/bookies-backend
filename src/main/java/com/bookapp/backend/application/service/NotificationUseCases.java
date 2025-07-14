@@ -7,6 +7,7 @@ import com.bookapp.backend.domain.ports.out.INotificationRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -18,6 +19,7 @@ public class NotificationUseCases implements INotificationService {
 
     @Override
     public Notification create(Notification notification) {
+        setTimestampsForCreate(notification);
         return notificationRepository.save(notification);
     }
 
@@ -38,6 +40,8 @@ public class NotificationUseCases implements INotificationService {
 
     @Override
     public Notification update(Long id, Notification notification) {
+        notification.setId(id);
+        notification.setUpdatedAt(LocalDateTime.now());
         return notificationRepository.update(notification, id);
     }
 
@@ -49,18 +53,21 @@ public class NotificationUseCases implements INotificationService {
     @Override
     public void createFollowUserNotification(Long senderId, Long receiverId) {
         Notification n = new Notification(senderId, receiverId, NotificationType.FOLLOW_USER, senderId.toString(), false);
+        setTimestampsForCreate(n);
         notificationRepository.save(n);
     }
 
     @Override
     public void createFollowListNotification(Long senderId, Long receiverId, String listId) {
         Notification n = new Notification(senderId, receiverId, NotificationType.FOLLOW_LIST, listId, false);
+        setTimestampsForCreate(n);
         notificationRepository.save(n);
     }
 
     @Override
     public void createLikeCommentNotification(Long senderId, Long receiverId, String commentId) {
         Notification n = new Notification(senderId, receiverId, NotificationType.LIKE_COMMENT, commentId, false);
+        setTimestampsForCreate(n);
         notificationRepository.save(n);
     }
 
@@ -68,8 +75,14 @@ public class NotificationUseCases implements INotificationService {
     public void markAsRead(Long id) {
         notificationRepository.findById(id).ifPresent(n -> {
             n.setRead(true);
+            n.setUpdatedAt(LocalDateTime.now());
             notificationRepository.save(n);
         });
     }
 
+    private void setTimestampsForCreate(Notification n) {
+        LocalDateTime now = LocalDateTime.now();
+        n.setCreatedAt(now);
+        n.setUpdatedAt(now);
+    }
 }
