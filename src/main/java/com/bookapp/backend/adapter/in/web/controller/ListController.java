@@ -70,7 +70,7 @@ public class ListController {
                 booksInListService
                         .findBooksInList(dto.getId())
                         .stream()
-                        .map(bookWebMapper::toShortDto)
+                        .map(bookWebMapper::toResponseDto)
                         .toList()
         );
         dto.add(linkTo(methodOn(ListController.class).getListById(id)).withSelfRel());
