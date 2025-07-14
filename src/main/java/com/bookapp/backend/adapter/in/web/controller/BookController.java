@@ -214,4 +214,48 @@ public class BookController {
 
         return ResponseEntity.ok(responseBook);
     }
+    @Operation(summary = "Filter all books by language and genre")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Books retrieved successfully")
+    })
+    @GetMapping("/filter")
+    public ResponseEntity<CollectionModel<BookResponseDTO>> getAllBooksWithFilter(
+            @RequestParam String genre,
+            @RequestParam String language,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "12") int size) {
+
+        Page<Book> bookPage = bookService.findByGenreAndLanguage(genre, language, page, size);
+        List<BookResponseDTO> responseList = bookPage.getContent().stream()
+                .map(bookWebMapper::toResponseDto)
+                .peek(dto -> {
+                    dto.add(linkTo(methodOn(BookController.class).getBookById(dto.getId())).withSelfRel());
+                    dto.add(linkTo(methodOn(BookController.class).updateBook(dto.getId(), null)).withRel("update"));
+                    dto.add(linkTo(methodOn(BookController.class).deleteBook(dto.getId())).withRel("delete"));
+                })
+                .collect(Collectors.toList());
+
+        CollectionModel<BookResponseDTO> collectionModel = CollectionModel.of(responseList);
+
+        collectionModel.add(linkTo(methodOn(BookController.class)
+                .getAllBooks(page, size)).withSelfRel());
+
+        if (bookPage.hasPrevious()) {
+            collectionModel.add(linkTo(methodOn(BookController.class)
+                    .getAllBooks(page - 1, size)).withRel("prev"));
+        }
+
+        if (bookPage.hasNext()) {
+            collectionModel.add(linkTo(methodOn(BookController.class)
+                    .getAllBooks(page + 1, size)).withRel("next"));
+        }
+
+        collectionModel.add(linkTo(methodOn(BookController.class)
+                .getAllBooks(0, size)).withRel("first"));
+
+        collectionModel.add(linkTo(methodOn(BookController.class)
+                .getAllBooks(bookPage.getTotalPages() - 1, size)).withRel("last"));
+
+        return ResponseEntity.ok(collectionModel);
+    }
 }

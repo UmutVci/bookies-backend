@@ -75,5 +75,10 @@ public class BookUseCases implements IBookService {
         return sortedBooks;
     }
 
+    @Override
+    public Page<Book> findByGenreAndLanguage(String genre, String language, int page, int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        return bookRepository.findByGenreAndLanguage(genre, language, pageable);
+    }
 
 }
