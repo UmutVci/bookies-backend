@@ -51,4 +51,14 @@ public class StatusUseCases implements IStatusService {
             throw new EntityNotFoundException("Status with id " + id + " was not found");
         }
     }
+
+    @Override
+    public boolean existsByName(String name) {
+        return statusRepository.existsByName(name);
+    }
+
+    @Override
+    public Status findByName(String name) {
+        return statusRepository.findByName(name);
+    }
 }

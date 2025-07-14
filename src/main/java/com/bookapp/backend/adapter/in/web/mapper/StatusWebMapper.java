@@ -14,7 +14,6 @@ public class StatusWebMapper {
         Status status = new Status();
         status.setId(dto.getId());
         status.setStatus(dto.getStatusName());
-        status.setUser(new User(dto.getUserId()));
         return status;
     }
 

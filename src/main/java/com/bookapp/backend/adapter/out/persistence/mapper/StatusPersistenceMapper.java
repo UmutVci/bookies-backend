@@ -13,11 +13,10 @@ public class StatusPersistenceMapper {
 
     public Status toDomain(StatusEntity entity) {
         if (entity == null) return null;
-        return new Status(
-                entity.getId(),
-                entity.getName(),
-                userMapper.toDomain(entity.getUser())
-        );
+        Status status = new Status();
+        status.setId(entity.getId());
+        status.setStatus(entity.getName());
+        return status;
     }
 
     public StatusEntity toEntity(Status domain) {
@@ -25,7 +24,6 @@ public class StatusPersistenceMapper {
         StatusEntity entity = new StatusEntity();
         entity.setId(domain.getId());
         entity.setName(domain.getStatus());
-        entity.setUser(userMapper.toEntity(domain.getUser()));
         return entity;
     }
 }

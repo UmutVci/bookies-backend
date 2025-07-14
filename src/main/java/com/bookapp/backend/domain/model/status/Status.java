@@ -15,7 +15,6 @@ import lombok.*;
 public class Status extends BaseModel {
 
     private String status;
-    private User user;
 
     public Status(Long id, String status, User user) {
         super(id != null ? id : 0L);
@@ -23,7 +22,6 @@ public class Status extends BaseModel {
             throw new IllegalArgumentException("Statusname darf nicht leer sein");
         }
         this.status = status;
-        this.user = user;
     }
 
     public Status(@NotNull(message = "StatusID muss zugewiesen worden sein") Long statusId) {

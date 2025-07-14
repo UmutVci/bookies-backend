@@ -49,4 +49,14 @@ public class StatusRepositoryAdapter implements IStatusRepository {
         StatusEntity updatedStatus = iJpaStatusRepository.save(statusEntity);
         return statusMapper.toDomain(updatedStatus);
     }
+
+    @Override
+    public boolean existsByName(String name) {
+        return iJpaStatusRepository.existsByName(name);
+    }
+
+    @Override
+    public Status findByName(String name) {
+        return statusMapper.toDomain(iJpaStatusRepository.findByName(name));
+    }
 }
