@@ -29,4 +29,9 @@ public class BookCreateRequestDTO {
     private String publisher;
 
     private Integer publishedYear;
+
+    private String genre;
+
+    private String language;
+
 }

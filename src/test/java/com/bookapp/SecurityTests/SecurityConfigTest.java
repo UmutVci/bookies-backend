@@ -1,4 +1,4 @@
-package com.bookapp.SecurityTest;
+package com.bookapp.SecurityTests;
 
 import static org.assertj.core.api.Assertions.assertThat;
 

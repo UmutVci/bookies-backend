@@ -22,6 +22,8 @@ public class BookUpdateRequestDTO {
     private Integer pageCount;
     private String publisher;
     private Integer publishedYear;
-
     private String author;
+    private String genre;
+    private String language;
+
 }

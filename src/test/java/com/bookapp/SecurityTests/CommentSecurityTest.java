@@ -1,4 +1,4 @@
-package com.bookapp.SecurityTest;
+package com.bookapp.SecurityTests;
 
 import com.bookapp.backend.application.config.CommentSecurity;
 import com.bookapp.backend.domain.model.book.Comment;

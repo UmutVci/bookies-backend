@@ -27,4 +27,7 @@ public class BookResponseDTO extends RepresentationModel<BookResponseDTO> {
     private LocalDateTime updatedAt;
     private AuthorShortResponseDTO author;
     private StatusShortResponseDTO status;
+    private String genre;
+    private String language;
+
 }

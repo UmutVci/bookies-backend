@@ -47,8 +47,8 @@ class BooksInListPersistenceMapperTest {
         entity.setBook(bookEntity);
         entity.setList(listEntity);
         java.util.List<Book> books = new ArrayList<>();
-        Author author = new Author("Author Name", "Author Description", Arrays.asList());
-        Book book = new Book("Title", "ISBN12345", author, "A great book", "url-to-cover-image", 300, "Publisher Name", 2022);
+        Author author = new Author("author", "Author Description", Arrays.asList());
+        Book book = new Book("Title", "ISBN12345", "author", "A great book", "url-to-cover-image", 300, "Publisher Name", 2022);
         List list = new List(2L, new User("username","john.doe@gmail.com","******", LocalDate.of(2003, 5, 26)), "List Name");
         when(bookMapper.toDomain(bookEntity)).thenReturn(book);
         when(listMapper.toDomain(listEntity)).thenReturn(list);
@@ -66,8 +66,8 @@ class BooksInListPersistenceMapperTest {
     @Test
     void testToEntity() {
         // Given
-        Author author = new Author("Author Name", "Author Description", Arrays.asList());
-        Book book = new Book( "Title", "ISBN12345", author, "A great book", "url-to-cover-image", 300, "Publisher Name", 2022);
+        Author author = new Author("author", "Author Description", Arrays.asList());
+        Book book = new Book( "Title", "ISBN12345", "author", "A great book", "url-to-cover-image", 300, "Publisher Name", 2022);
         List list = new List(2L, new User("username","john.doe@gmail.com","******", LocalDate.of(2003, 5, 26)), "List Name");
 
         BooksInList domain = new BooksInList(list, book, 2);

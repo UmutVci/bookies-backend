@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@SuperBuilder
+@SuperBuilder (toBuilder = true)
 public abstract class BaseEntity<ID> {
 
     @Id

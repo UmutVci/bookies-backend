@@ -21,6 +21,9 @@ public class BookPersistenceMapper {
         newBook.setPageCount(entity.getPageCount());
         newBook.setPublishedYear(entity.getPublishedYear());
         newBook.setPublisher(entity.getPublisher());
+        newBook.setGenre(entity.getGenre());
+        newBook.setLanguage(entity.getLanguage());
+
         return newBook;
     }
 
@@ -36,6 +39,9 @@ public class BookPersistenceMapper {
         entity.setPageCount(domain.getPageCount());
         entity.setPublishedYear(domain.getPublishedYear());
         entity.setPublisher(domain.getPublisher());
+        entity.setGenre(domain.getGenre());
+        entity.setLanguage(domain.getLanguage());
+
         return entity;
     }
 }
