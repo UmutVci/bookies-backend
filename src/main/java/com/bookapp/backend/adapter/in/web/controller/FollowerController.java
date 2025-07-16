@@ -146,6 +146,23 @@ public class FollowerController {
 
         return ResponseEntity.ok(collectionModel);
     }
+    @Operation(summary = "Get count of followers by user id")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Count of followers fetched successfully")
+    })
+    @GetMapping("/{userId}/count")
+    public long getFollowerCountByUserId(@PathVariable Long userId){
+        return followerService.getFollowerCountByUserId(userId);
+    }
+
+    @Operation(summary = "Get count of followed by user id")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Count of followed fetched successfully")
+    })
+    @GetMapping("/followed/{userId}/count")
+    public long getFollowedCountByUserId(@PathVariable Long userId){
+        return followerService.getFollowedCountByUserId(userId);
+    }
 
 
     @ExceptionHandler(EntityNotFoundException.class)

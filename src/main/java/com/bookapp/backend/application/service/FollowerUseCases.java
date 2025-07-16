@@ -84,4 +84,14 @@ public class FollowerUseCases implements IFollowerService {
     public List<User> getAllFollowedUsersByUserId(Long id) {
         return followerRepository.getAllFollowedUsersByUserId(id);
     }
+
+    @Override
+    public Long getFollowerCountByUserId(Long userId) {
+        return followerRepository.getFollowerCountByUserId(userId);
+    }
+
+    @Override
+    public Long getFollowedCountByUserId(Long userId) {
+        return followerRepository.getFollowedCountByUserId(userId);
+    }
 }

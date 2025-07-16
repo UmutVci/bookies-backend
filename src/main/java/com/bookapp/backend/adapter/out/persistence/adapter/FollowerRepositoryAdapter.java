@@ -48,7 +48,6 @@ public class FollowerRepositoryAdapter implements IFollowerRepository {
 
     @Override
     public Follower update(Follower follower, FollowerId id) {
-        // TODO: Update logic will be implemented later
         FollowerEntity followerEntity = followerMapper.toEntity(follower);
         FollowerEntity updatedFollower = jpaFollowerRepository.save(followerEntity);
         return followerMapper.toDomain(updatedFollower);
@@ -62,5 +61,15 @@ public class FollowerRepositoryAdapter implements IFollowerRepository {
     @Override
     public List<User> getAllFollowedUsersByUserId(Long id) {
         return jpaFollowerRepository.getAllFollowedUsersByUserId(id).stream().map(userMapper::toDomain).toList();
+    }
+
+    @Override
+    public Long getFollowerCountByUserId(Long userId) {
+        return jpaFollowerRepository.getFollowerCountByUserId(userId);
+    }
+
+    @Override
+    public Long getFollowedCountByUserId(Long userId) {
+        return jpaFollowerRepository.getFollowedCountByUserId(userId);
     }
 }
