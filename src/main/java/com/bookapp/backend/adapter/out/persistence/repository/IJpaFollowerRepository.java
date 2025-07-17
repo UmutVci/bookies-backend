@@ -10,10 +10,10 @@ import org.springframework.data.repository.query.Param;
 import java.util.List;
 
 public interface IJpaFollowerRepository extends JpaRepository<FollowerEntity, FollowerId> {
-    @Query("select u from FollowerEntity u where u.followedPerson.id = :id")
+    @Query("select u.follower from FollowerEntity u where u.followedPerson.id = :id")
     List<UserEntity> getAllFollowersByUserId(@Param("id") Long id);
 
-    @Query("select u from FollowerEntity u where u.follower.id = :id")
+    @Query("select u.followedPerson from FollowerEntity u where u.follower.id = :id")
     List<UserEntity> getAllFollowedUsersByUserId(@Param("id") Long id);
 
     @Query("select count(u) from FollowerEntity u where u.follower.id = :userId")

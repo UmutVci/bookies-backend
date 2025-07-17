@@ -1,5 +1,6 @@
 package com.bookapp.backend.application.service;
 
+import com.bookapp.backend.domain.model.base.NonNegativeInteger;
 import com.bookapp.backend.domain.model.id.FollowerId;
 import com.bookapp.backend.domain.model.follower.Follower;
 import com.bookapp.backend.domain.model.user.User;
@@ -37,16 +38,39 @@ public class FollowerUseCases implements IFollowerService {
     public Follower create(Follower follower) {
         Long followerUserId = follower.getFollower().getId();
         Long followedUserId = follower.getFollowed().getId();
+        User followerUser = userRepository.findById(followerUserId).orElseThrow(
+                () -> new EntityNotFoundException("follower user couldnt find with that id : "
+                + followedUserId )
+        );
 
-        ensureUserExists(followerUserId);
-        ensureUserExists(followedUserId);
-
+        User followedUser = userRepository.findById(followedUserId).orElseThrow(
+                () -> new EntityNotFoundException("followed user couldnt find with that id : "
+                        + followedUserId )
+        );
+        followerUser.setFollowersCount(new NonNegativeInteger(followerUser.getFollowersCount().getValue() + 1));
+        followedUser.setFollowingCount(new NonNegativeInteger(followedUser.getFollowingCount().getValue() + 1));
+                userRepository.save(followerUser);
+                userRepository.save(followedUser);
         return followerRepository.save(follower);
     }
 
     @Override
     public void delete(FollowerId followerId) {
-        ensureFollowerExists(followerId);
+        Long followerUserId = followerId.getFollowerId();
+        Long followedUserId = followerId.getFollowedPersonId();
+        User followerUser = userRepository.findById(followerUserId).orElseThrow(
+                () -> new EntityNotFoundException("follower user couldnt find with that id : "
+                        + followerUserId )
+        );
+
+        User followedUser = userRepository.findById(followedUserId).orElseThrow(
+                () -> new EntityNotFoundException("followed user couldnt find with that id : "
+                        + followedUserId )
+        );
+        followerUser.setFollowersCount(new NonNegativeInteger(followerUser.getFollowersCount().getValue() + 1));
+        followedUser.setFollowingCount(new NonNegativeInteger(followedUser.getFollowingCount().getValue() + 1));
+        userRepository.save(followedUser);
+        userRepository.save(followedUser);
         followerRepository.deleteById(followerId);
     }
 
