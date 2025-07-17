@@ -1,6 +1,8 @@
 package com.bookapp.backend.adapter.out.persistence.adapter;
 
+import com.bookapp.backend.adapter.out.persistence.mapper.BookPersistenceMapper;
 import com.bookapp.backend.adapter.out.persistence.repository.IJpaBooksStatusRepository;
+import com.bookapp.backend.domain.model.book.Book;
 import com.bookapp.backend.domain.model.id.BooksStatusId;
 import com.bookapp.backend.domain.model.status.BooksStatus;
 import com.bookapp.backend.domain.ports.out.IBooksStatusRepository;
@@ -18,6 +20,7 @@ public class BooksStatusRepositoryAdapter implements IBooksStatusRepository {
 
     private final IJpaBooksStatusRepository iJpaBooksStatusRepository;
     private final BooksStatusPersistenceMapper booksStatusMapper;
+    private final BookPersistenceMapper bookPersistenceMapper;
 
     @Override
     public List<BooksStatus> findAll() {
@@ -52,5 +55,21 @@ public class BooksStatusRepositoryAdapter implements IBooksStatusRepository {
         BooksStatusEntity statusEntity = booksStatusMapper.toEntity(dto);
         BooksStatusEntity updatedEntity = iJpaBooksStatusRepository.save(statusEntity);
         return booksStatusMapper.toDomain(updatedEntity);
+    }
+
+    @Override
+    public List<Book> getReadBooksByUserId(Long userId) {
+        return iJpaBooksStatusRepository.getReadBooksByUserId(userId)
+                .stream()
+                .map(bookPersistenceMapper::toDomain)
+                .toList();
+    }
+
+    @Override
+    public List<Book> getReadListBooksByUserId(Long userId) {
+        return iJpaBooksStatusRepository.getReadListBooksByUserId(userId)
+                .stream()
+                .map(bookPersistenceMapper::toDomain)
+                .toList();
     }
 }
