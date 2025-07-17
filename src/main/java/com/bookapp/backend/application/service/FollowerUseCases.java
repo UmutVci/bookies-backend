@@ -38,6 +38,9 @@ public class FollowerUseCases implements IFollowerService {
     public Follower create(Follower follower) {
         Long followerUserId = follower.getFollower().getId();
         Long followedUserId = follower.getFollowed().getId();
+        if(ensureIsFollowingRelationshipExist(followerUserId, followedUserId)){
+            throw new RuntimeException(followedUserId + " already follows this user " + followedUserId);
+        }
         User followerUser = userRepository.findById(followerUserId).orElseThrow(
                 () -> new EntityNotFoundException("follower user couldnt find with that id : "
                 + followedUserId )
@@ -58,6 +61,11 @@ public class FollowerUseCases implements IFollowerService {
     public void delete(FollowerId followerId) {
         Long followerUserId = followerId.getFollowerId();
         Long followedUserId = followerId.getFollowedPersonId();
+
+       if(!ensureIsFollowingRelationshipExist(followerUserId, followedUserId)){
+           throw new RuntimeException(followedUserId + " doesnt follow this user " + followedUserId);
+       }
+
         User followerUser = userRepository.findById(followerUserId).orElseThrow(
                 () -> new EntityNotFoundException("follower user couldnt find with that id : "
                         + followerUserId )
@@ -117,5 +125,18 @@ public class FollowerUseCases implements IFollowerService {
     @Override
     public Long getFollowedCountByUserId(Long userId) {
         return followerRepository.getFollowedCountByUserId(userId);
+    }
+
+    @Override
+    public List<Follower> getFollowerByIds(Long followedId, Long followerId) {
+        return followerRepository.getFollowerByIds(followedId, followerId);
+    }
+    private boolean ensureIsFollowingRelationshipExist(Long followerId, Long followedId){
+        if(!followerRepository.getFollowerByIds(followerId, followedId).isEmpty()){
+            return true;
+        }
+        else{
+            return false;
+        }
     }
 }

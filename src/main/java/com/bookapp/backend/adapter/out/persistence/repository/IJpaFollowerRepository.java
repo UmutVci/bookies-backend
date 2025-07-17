@@ -21,4 +21,8 @@ public interface IJpaFollowerRepository extends JpaRepository<FollowerEntity, Fo
 
     @Query("select count(u) from FollowerEntity u where u.followedPerson.id = :userId")
     Long getFollowedCountByUserId(@Param("userId") Long userId);
+
+    @Query("select u from FollowerEntity u where u.followedPerson.id = :followedId and u.follower.id = :followerId")
+    List<FollowerEntity> getFollowerByIds(@Param("followedId") Long followedId,
+                                          @Param("followerId") Long followerId);
 }

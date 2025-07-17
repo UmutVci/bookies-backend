@@ -11,4 +11,7 @@ public interface IFollowerService extends IBaseService<Follower, FollowerId> {
     List<User> getAllFollowedUsersByUserId(Long id);
     Long getFollowerCountByUserId(Long userId);
     Long getFollowedCountByUserId(Long userId);
+    List<Follower> getFollowerByIds(Long followedId,
+                                    Long followerId);
+
 }

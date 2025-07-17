@@ -72,4 +72,12 @@ public class FollowerRepositoryAdapter implements IFollowerRepository {
     public Long getFollowedCountByUserId(Long userId) {
         return jpaFollowerRepository.getFollowedCountByUserId(userId);
     }
+
+    @Override
+    public List<Follower> getFollowerByIds(Long followedId, Long followerId) {
+        return jpaFollowerRepository.getFollowerByIds(followedId, followerId)
+                .stream()
+                .map(followerMapper::toDomain)
+                .toList();
+    }
 }
