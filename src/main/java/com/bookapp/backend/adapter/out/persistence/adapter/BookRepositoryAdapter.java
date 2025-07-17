@@ -92,4 +92,14 @@ public class BookRepositoryAdapter implements IBookRepository {
         iJpaBookRepository.saveAll(bookEntities);
     }
 
+    @Override
+    public List<String> findAllGenres() {
+        return iJpaBookRepository.findAllGenres();
+    }
+
+    @Override
+    public List<String> findAllLanguages() {
+        return iJpaBookRepository.findAllLanguages();
+    }
+
 }

@@ -83,22 +83,13 @@ public class BookUseCases implements IBookService {
 
     @Override
     public List<String> getGenresFromAllBooks() {
-        List<Book> books = bookRepository.findAll();
-        return books.stream()
-                .map(Book::getGenre)
-                .distinct()
-                .sorted()
-                .toList();
+        return bookRepository.findAllGenres();
     }
 
     @Override
     public List<String> getLanguagesFromAllBooks() {
         List<Book> books = bookRepository.findAll();
-        return books.stream()
-                .map(Book::getGenre)
-                .distinct()
-                .sorted()
-                .toList();
+        return bookRepository.findAllLanguages();
     }
 
 }

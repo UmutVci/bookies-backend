@@ -18,4 +18,8 @@ public interface IBookRepository extends IBaseRepository<Book, Long>{
 
     void saveAll(List<Book> books);
 
+    List<String> findAllGenres();
+
+    List<String> findAllLanguages();
+
 }

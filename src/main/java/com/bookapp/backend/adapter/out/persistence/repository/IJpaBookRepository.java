@@ -7,6 +7,8 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
+
 @Repository
 public interface IJpaBookRepository extends IJpaBaseRepository<BookEntity, Long>{
     Page<BookEntity> findAll(Pageable pageable);
@@ -18,6 +20,12 @@ public interface IJpaBookRepository extends IJpaBaseRepository<BookEntity, Long>
 
     @Query("SELECT count(b) FROM BookEntity b")
     long count();
+
+    @Query("SELECT distinct(b.genre) from BookEntity b")
+    List<String> findAllGenres();
+
+    @Query("SELECT distinct(b.language) from BookEntity b")
+    List<String> findAllLanguages();
 
 
 }
