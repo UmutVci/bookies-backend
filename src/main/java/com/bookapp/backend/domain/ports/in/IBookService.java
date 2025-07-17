@@ -2,7 +2,6 @@ package com.bookapp.backend.domain.ports.in;
 
 import com.bookapp.backend.domain.model.book.Book;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 

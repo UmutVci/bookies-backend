@@ -8,5 +8,6 @@ import java.util.List;
 
 public interface IBooksStatusRepository extends IBaseRepository<BooksStatus, BooksStatusId> {
     List<Book> getReadBooksByUserId(Long userId);
+
     List<Book> getReadListBooksByUserId(Long userId);
 }

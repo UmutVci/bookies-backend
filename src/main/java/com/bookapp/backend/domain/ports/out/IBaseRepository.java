@@ -5,8 +5,12 @@ import java.util.Optional;
 
 public interface IBaseRepository<T, ID> {
     List<T> findAll();
+
     Optional<T> findById(ID id);
+
     T save(T entity);
+
     void deleteById(ID id);
+
     T update(T dto, ID id);
 }

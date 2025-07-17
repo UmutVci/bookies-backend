@@ -52,7 +52,7 @@ public class FollowerController {
 
         FollowerResponseDTO dto = followerWebMapper.toResponseDto(follower);
         dto.add(linkTo(methodOn(FollowerController.class).getFollowerById(id)).withSelfRel());
-        dto.add(linkTo(methodOn(FollowerController.class).deleteFollowerById(id)).withRel("delete"));
+        dto.add(linkTo(methodOn(FollowerController.class).deleteFollowerById(id.getFollowerId(), id.getFollowedPersonId())).withRel("delete"));
 
         return ResponseEntity.ok(dto);
     }
@@ -79,7 +79,7 @@ public class FollowerController {
 
         FollowerResponseDTO dto = followerWebMapper.toResponseDto(saved);
         dto.add(linkTo(methodOn(FollowerController.class).getFollowerById(id)).withSelfRel());
-        dto.add(linkTo(methodOn(FollowerController.class).deleteFollowerById(id)).withRel("delete"));
+        dto.add(linkTo(methodOn(FollowerController.class).deleteFollowerById(id.getFollowerId(), id.getFollowedPersonId())).withRel("delete"));
 
         return ResponseEntity.status(HttpStatus.CREATED).body(dto);
     }
@@ -89,8 +89,10 @@ public class FollowerController {
             @ApiResponse(responseCode = "204", description = "Follower relation deleted successfully"),
             @ApiResponse(responseCode = "404", description = "Follower relation not found")
     })
-    @DeleteMapping
-    public ResponseEntity<Void> deleteFollowerById(@RequestBody FollowerId id) {
+    @DeleteMapping("/{userId}/{unfollowedId}")
+    public ResponseEntity<Void> deleteFollowerById(@PathVariable Long userId,
+                                                   @PathVariable Long unfollowedId) {
+        FollowerId id = new FollowerId(userId, unfollowedId);
         followerService.getById(id).ifPresentOrElse(
                 value -> followerService.delete(id),
                 () -> {

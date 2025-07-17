@@ -88,7 +88,6 @@ public class BookUseCases implements IBookService {
 
     @Override
     public List<String> getLanguagesFromAllBooks() {
-        List<Book> books = bookRepository.findAll();
         return bookRepository.findAllLanguages();
     }
 

@@ -8,9 +8,13 @@ import java.util.List;
 
 public interface IFollowerRepository extends IBaseRepository<Follower, FollowerId> {
     List<User> getAllFollowersByUserId(Long id);
+
     List<User> getAllFollowedUsersByUserId(Long id);
+
     Long getFollowerCountByUserId(Long userId);
+
     Long getFollowedCountByUserId(Long userId);
+
     List<Follower> getFollowerByIds(Long followedId,
                                           Long followerId);
 

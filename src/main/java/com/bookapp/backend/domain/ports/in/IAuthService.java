@@ -3,6 +3,7 @@ package com.bookapp.backend.domain.ports.in;
 import com.bookapp.backend.domain.model.user.User;
 
 public interface IAuthService {
-    public User register(User user);
-    public User login(User user);
+    User register(User user);
+
+    User login(User user);
 }
