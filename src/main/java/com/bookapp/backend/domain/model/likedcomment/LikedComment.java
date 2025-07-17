@@ -1,6 +1,8 @@
 package com.bookapp.backend.domain.model.likedcomment;
 
+import com.bookapp.backend.domain.model.book.Comment;
 import com.bookapp.backend.domain.model.id.LikedCommentId;
+import com.bookapp.backend.domain.model.user.User;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
 import lombok.*;
@@ -13,4 +15,8 @@ public class LikedComment {
 
     @EmbeddedId
     private LikedCommentId id;
+
+    private User user;
+
+    private Comment comment;
 }

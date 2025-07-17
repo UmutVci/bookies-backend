@@ -3,10 +3,15 @@ package com.bookapp.backend.adapter.out.persistence.mapper;
 import com.bookapp.backend.adapter.out.persistence.entity.LikedCommentEntity;
 import com.bookapp.backend.domain.model.id.LikedCommentId;
 import com.bookapp.backend.domain.model.likedcomment.LikedComment;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 @Component
+@RequiredArgsConstructor
 public class LikedCommentPersistenceMapper {
+
+    private final UserPersistenceMapper userMapper;
+    private final CommentPersistenceMapper commentMapper;
 
     public LikedComment toDomain(LikedCommentEntity entity) {
         if (entity == null) return null;
@@ -16,6 +21,8 @@ public class LikedCommentPersistenceMapper {
                 entity.getUser().getId(),
                 entity.getComment().getId()
         ));
+        domain.setComment(commentMapper.toDomain(entity.getComment()));
+        domain.setUser(userMapper.toDomain(entity.getUser()));
         return domain;
     }
 
@@ -24,6 +31,8 @@ public class LikedCommentPersistenceMapper {
 
         LikedCommentEntity entity = new LikedCommentEntity();
         entity.setId(domain.getId());
+        entity.setUser(userMapper.toEntity(domain.getUser()));
+        entity.setComment(commentMapper.toEntity(domain.getComment()));
         return entity;
     }
 }
