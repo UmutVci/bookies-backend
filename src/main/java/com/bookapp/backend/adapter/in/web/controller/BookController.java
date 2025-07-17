@@ -258,4 +258,13 @@ public class BookController {
 
         return ResponseEntity.ok(collectionModel);
     }
+
+    @GetMapping("/genres")
+    public List<String> getGenres(){
+        return bookService.getGenresFromAllBooks();
+    }
+    @GetMapping("/languages")
+    public List<String> getLanguages(){
+        return bookService.getLanguagesFromAllBooks();
+    }
 }

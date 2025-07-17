@@ -81,4 +81,24 @@ public class BookUseCases implements IBookService {
         return bookRepository.findByGenreAndLanguage(genre, language, pageable);
     }
 
+    @Override
+    public List<String> getGenresFromAllBooks() {
+        List<Book> books = bookRepository.findAll();
+        return books.stream()
+                .map(Book::getGenre)
+                .distinct()
+                .sorted()
+                .toList();
+    }
+
+    @Override
+    public List<String> getLanguagesFromAllBooks() {
+        List<Book> books = bookRepository.findAll();
+        return books.stream()
+                .map(Book::getGenre)
+                .distinct()
+                .sorted()
+                .toList();
+    }
+
 }
