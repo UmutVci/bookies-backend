@@ -11,9 +11,9 @@ import java.util.List;
 
 public interface IJpaBooksStatusRepository extends JpaRepository<BooksStatusEntity, BooksStatusId> {
 
-    @Query("select u.book from BooksStatusEntity u where u.user.id = :id and u.status.id = 1")
+    @Query("select u.book from BooksStatusEntity u where u.user.id = :userId and u.status.id = 1")
     List<BookEntity> getReadBooksByUserId(@Param("userId") Long id);
 
-    @Query("select u.book from BooksStatusEntity u where u.user.id = :id and u.status.id = 0")
+    @Query("select u.book from BooksStatusEntity u where u.user.id = :userId and u.status.id = 0")
     List<BookEntity> getReadListBooksByUserId(@Param("userId") Long id);
 }
