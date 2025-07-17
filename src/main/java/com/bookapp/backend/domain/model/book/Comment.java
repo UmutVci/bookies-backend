@@ -29,4 +29,7 @@ public class Comment extends BaseModel {
         this.score = score;
         this.comment = Objects.requireNonNull(comment, "Kommentar darf nicht null sein");
     }
+    public Comment(Long commentId) {
+        super(commentId);
+    }
 }

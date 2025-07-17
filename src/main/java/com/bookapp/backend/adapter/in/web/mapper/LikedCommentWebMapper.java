@@ -1,16 +1,22 @@
 package com.bookapp.backend.adapter.in.web.mapper;
 
+import com.bookapp.backend.domain.model.book.Comment;
 import com.bookapp.backend.domain.model.id.LikedCommentId;
 import com.bookapp.backend.domain.model.likedcomment.LikedComment;
 import com.bookapp.backend.adapter.in.web.dto.request.comment.LikedCommentCreateRequestDTO;
 import com.bookapp.backend.adapter.in.web.dto.response.comment.LikedCommentResponseDTO;
+import com.bookapp.backend.domain.model.user.User;
 import org.springframework.stereotype.Component;
 
 @Component
 public class LikedCommentWebMapper {
 
     public LikedComment toDomain(LikedCommentCreateRequestDTO dto) {
-        return new LikedComment(new LikedCommentId(dto.getUserId(), dto.getCommentId()));
+        LikedComment likedComment = new LikedComment();
+        likedComment.setId(new LikedCommentId(dto.getUserId(), dto.getCommentId()));
+        likedComment.setUser(new User(dto.getUserId()));
+        likedComment.setComment(new Comment(dto.getCommentId()));
+        return new LikedComment();
     }
 
     public LikedCommentResponseDTO toDto(LikedComment domain) {
