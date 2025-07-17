@@ -17,7 +17,7 @@ public class LikedCommentWebMapper {
         LikedComment likedComment = new LikedComment();
         likedComment.setUser(new User(dto.getUserId()));
         likedComment.setComment(new Comment(dto.getCommentId()));
-        return new LikedComment();
+        return likedComment;
     }
 
     public LikedCommentResponseDTO toDto(LikedComment domain) {
