@@ -67,10 +67,11 @@ public class BooksStatusController {
             @ApiResponse(responseCode = "400", description = "Invalid request data"),
             @ApiResponse(responseCode = "404", description = "Entry not found")
     })
-    @DeleteMapping("/read-list")
-    public ResponseEntity<Void> removeBookFromReadList(@Valid @RequestBody BooksStatusRequestDTO requestDTO) {
-        requestDTO.setStatusId(1L);
-        booksService.delete(new BooksStatusId(requestDTO.getUserId(), requestDTO.getBookId()));
+    @DeleteMapping("/read-list/user/{userId}/book/{bookId}")
+    public ResponseEntity<Void> removeBookFromReadList(@PathVariable Long userId,
+                                                       @PathVariable Long bookId) {
+
+        booksService.delete(new BooksStatusId(userId, bookId));
         return ResponseEntity.noContent().build();
     }
 
@@ -80,10 +81,10 @@ public class BooksStatusController {
             @ApiResponse(responseCode = "400", description = "Invalid request data"),
             @ApiResponse(responseCode = "404", description = "Entry not found")
     })
-    @DeleteMapping("/read")
-    public ResponseEntity<Void> removeBookFromReadBooks(@Valid @RequestBody BooksStatusRequestDTO requestDTO) {
-        requestDTO.setStatusId(2L);
-        booksService.delete(new BooksStatusId(requestDTO.getUserId(), requestDTO.getBookId()));
+    @DeleteMapping("/read/user/{userId}/book/{bookId}")
+    public ResponseEntity<Void> removeBookFromReadBooks(@PathVariable Long userId,
+                                                        @PathVariable Long bookId) {
+        booksService.delete(new BooksStatusId(userId, bookId));
         return ResponseEntity.noContent().build();
     }
     @Operation(summary = "Get books in list of will-read books")
