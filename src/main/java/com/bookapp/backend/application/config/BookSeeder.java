@@ -19,7 +19,7 @@ public class BookSeeder implements ApplicationRunner {
     private final BookApiService bookApiService;
 
     @Override
-    public void run(ApplicationArguments args) throws Exception {
+    public void run(ApplicationArguments args){
         if (bookRepository.count() == 0) {
             System.out.println("Books are fetching ...");
             List<Book> booksFromApi = bookApiService.fetchBooksFromGoogleApi(1000);
