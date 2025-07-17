@@ -1,5 +1,6 @@
 package com.bookapp.backend.adapter.in.web.dto.response.comment;
 
+import com.bookapp.backend.adapter.in.web.dto.response.user.UserShortResponseDTO;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -8,6 +9,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class LikedCommentResponseDTO {
-    private Long userId;
-    private Long commentId;
+    private UserShortResponseDTO userId;
+    private CommentShortResponseDTO commentId;
 }

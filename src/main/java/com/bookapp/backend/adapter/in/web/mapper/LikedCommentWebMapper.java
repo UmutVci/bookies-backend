@@ -1,5 +1,7 @@
 package com.bookapp.backend.adapter.in.web.mapper;
 
+import com.bookapp.backend.adapter.in.web.dto.response.comment.CommentShortResponseDTO;
+import com.bookapp.backend.adapter.in.web.dto.response.user.UserShortResponseDTO;
 import com.bookapp.backend.domain.model.book.Comment;
 import com.bookapp.backend.domain.model.id.LikedCommentId;
 import com.bookapp.backend.domain.model.likedcomment.LikedComment;
@@ -13,7 +15,6 @@ public class LikedCommentWebMapper {
 
     public LikedComment toDomain(LikedCommentCreateRequestDTO dto) {
         LikedComment likedComment = new LikedComment();
-        likedComment.setId(new LikedCommentId(dto.getUserId(), dto.getCommentId()));
         likedComment.setUser(new User(dto.getUserId()));
         likedComment.setComment(new Comment(dto.getCommentId()));
         return new LikedComment();
@@ -21,8 +22,16 @@ public class LikedCommentWebMapper {
 
     public LikedCommentResponseDTO toDto(LikedComment domain) {
         LikedCommentResponseDTO dto = new LikedCommentResponseDTO();
-        dto.setUserId(domain.getId().getUserId());
-        dto.setCommentId(domain.getId().getCommentId());
+
+        UserShortResponseDTO userDto = new UserShortResponseDTO();
+        userDto.setId(domain.getUser().getId());
+        userDto.setUsername(domain.getUser().getUsername());
+
+        CommentShortResponseDTO commentDto = new CommentShortResponseDTO();
+        commentDto.setId(domain.getId().getCommentId());
+        commentDto.setContent(domain.getComment().getComment());
+        dto.setUserId(userDto);
+        dto.setCommentId(commentDto);
         return dto;
     }
 }
