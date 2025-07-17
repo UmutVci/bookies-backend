@@ -23,8 +23,8 @@ public class LikedCommentUseCases implements ILikedCommentService {
 
     @Override
     public LikedComment create(LikedComment likedComment) {
-        Long senderId = likedComment.getId().getUserId();
-        Long commentId = likedComment.getId().getCommentId();
+        Long senderId = likedComment.getUser().getId();
+        Long commentId = likedComment.getComment().getId();
 
         Long receiverId = commentRepository.findById(commentId)
                 .orElseThrow(() -> new EntityNotFoundException("Comment with id " + commentId + " not found"))
@@ -42,7 +42,6 @@ public class LikedCommentUseCases implements ILikedCommentService {
 
     @Override
     public LikedComment update(LikedCommentId id, LikedComment object) {
-        object.setId(id);
         return repository.save(object);
     }
 

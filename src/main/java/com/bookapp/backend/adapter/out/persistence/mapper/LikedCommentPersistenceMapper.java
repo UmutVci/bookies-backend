@@ -17,10 +17,7 @@ public class LikedCommentPersistenceMapper {
         if (entity == null) return null;
 
         LikedComment domain = new LikedComment();
-        domain.setId(new LikedCommentId(
-                entity.getUser().getId(),
-                entity.getComment().getId()
-        ));
+        domain.setId(entity.getComment().getId());
         domain.setComment(commentMapper.toDomain(entity.getComment()));
         domain.setUser(userMapper.toDomain(entity.getUser()));
         return domain;
@@ -30,7 +27,7 @@ public class LikedCommentPersistenceMapper {
         if (domain == null) return null;
 
         LikedCommentEntity entity = new LikedCommentEntity();
-        entity.setId(domain.getId());
+        entity.setId(new LikedCommentId(domain.getUser().getId(), domain.getComment().getId()));
         entity.setUser(userMapper.toEntity(domain.getUser()));
         entity.setComment(commentMapper.toEntity(domain.getComment()));
         return entity;

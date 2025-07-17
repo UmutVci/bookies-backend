@@ -22,14 +22,15 @@ public class LikedCommentWebMapper {
 
     public LikedCommentResponseDTO toDto(LikedComment domain) {
         LikedCommentResponseDTO dto = new LikedCommentResponseDTO();
-
+        dto.setId(domain.getId());
         UserShortResponseDTO userDto = new UserShortResponseDTO();
         userDto.setId(domain.getUser().getId());
         userDto.setUsername(domain.getUser().getUsername());
 
         CommentShortResponseDTO commentDto = new CommentShortResponseDTO();
-        commentDto.setId(domain.getId().getCommentId());
+        commentDto.setId(domain.getComment().getId());
         commentDto.setContent(domain.getComment().getComment());
+
         dto.setUserId(userDto);
         dto.setCommentId(commentDto);
         return dto;

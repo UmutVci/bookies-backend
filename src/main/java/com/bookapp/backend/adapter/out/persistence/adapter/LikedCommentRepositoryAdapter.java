@@ -61,7 +61,6 @@ public class LikedCommentRepositoryAdapter implements ILikedCommentRepository {
 
     @Override
     public LikedComment update(LikedComment dto, LikedCommentId id) {
-        dto.setId(id);
         LikedCommentEntity updated = jpaRepository.save(mapper.toEntity(dto));
         return mapper.toDomain(updated);
     }
