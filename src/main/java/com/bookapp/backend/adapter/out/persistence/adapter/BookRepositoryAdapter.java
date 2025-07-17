@@ -79,4 +79,17 @@ public class BookRepositoryAdapter implements IBookRepository {
         return convertToDomainPage(iJpaBookRepository.findByGenreAndLanguage(genre, language, pageable));
     }
 
+    @Override
+    public long count() {
+        return iJpaBookRepository.count();
+    }
+
+    @Override
+    public void saveAll(List<Book> books) {
+        List<BookEntity> bookEntities = books.stream()
+                .map(bookMapper::toEntity)
+                .toList();
+        iJpaBookRepository.saveAll(bookEntities);
+    }
+
 }
