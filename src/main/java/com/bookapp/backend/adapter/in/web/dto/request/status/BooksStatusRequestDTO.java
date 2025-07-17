@@ -11,7 +11,6 @@ public class BooksStatusRequestDTO {
     @NotNull(message = "BookID muss zugewiesen worden sein")
     private Long bookId;
 
-    @NotNull(message = "StatusID muss zugewiesen worden sein")
     private Long statusId;
 
     @NotNull(message = "UserID muss zugewiesen worden sein")

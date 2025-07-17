@@ -35,26 +35,54 @@ public class BooksStatusController {
     private final BooksStatusWebMapper booksStatusWebMapper;
     private final BookWebMapper bookWebMapper;
 
-    @Operation(summary = "Add a status to a book for a user")
+    @Operation(summary = "Add a book to Read-list ")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "201", description = "Book status added successfully"),
             @ApiResponse(responseCode = "400", description = "Invalid request data")
     })
-    @PostMapping
-    public ResponseEntity<Void> addBookStatus(@Valid @RequestBody BooksStatusRequestDTO requestDTO) {
+    @PostMapping("/read-list/")
+    public ResponseEntity<Void> addBookToReadList(@Valid @RequestBody BooksStatusRequestDTO requestDTO) {
+        requestDTO.setStatusId(1L);
+        var entity = booksStatusWebMapper.toDomain(requestDTO);
+        booksService.create(entity);
+        return ResponseEntity.status(HttpStatus.CREATED).build();
+    }
+    @Operation(summary = "Add a book to Read-list ")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "201", description = "Book status added successfully"),
+            @ApiResponse(responseCode = "400", description = "Invalid request data")
+    })
+
+    @PostMapping("/read")
+    public ResponseEntity<Void> addBookToReadBooks(@Valid @RequestBody BooksStatusRequestDTO requestDTO) {
+        requestDTO.setStatusId(2L);
         var entity = booksStatusWebMapper.toDomain(requestDTO);
         booksService.create(entity);
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
-    @Operation(summary = "Remove a status from a book for a user")
+    @Operation(summary = "Remove a book from read list")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "204", description = "Book status removed successfully"),
             @ApiResponse(responseCode = "400", description = "Invalid request data"),
             @ApiResponse(responseCode = "404", description = "Entry not found")
     })
-    @DeleteMapping
-    public ResponseEntity<Void> removeBookStatus(@Valid @RequestBody BooksStatusRequestDTO requestDTO) {
+    @DeleteMapping("/read-list")
+    public ResponseEntity<Void> removeBookFromReadList(@Valid @RequestBody BooksStatusRequestDTO requestDTO) {
+        requestDTO.setStatusId(1L);
+        booksService.delete(new BooksStatusId(requestDTO.getUserId(), requestDTO.getBookId()));
+        return ResponseEntity.noContent().build();
+    }
+
+    @Operation(summary = "Remove a book from list of read books")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "204", description = "Book status removed successfully"),
+            @ApiResponse(responseCode = "400", description = "Invalid request data"),
+            @ApiResponse(responseCode = "404", description = "Entry not found")
+    })
+    @DeleteMapping("/read")
+    public ResponseEntity<Void> removeBookFromReadBooks(@Valid @RequestBody BooksStatusRequestDTO requestDTO) {
+        requestDTO.setStatusId(2L);
         booksService.delete(new BooksStatusId(requestDTO.getUserId(), requestDTO.getBookId()));
         return ResponseEntity.noContent().build();
     }
@@ -62,7 +90,7 @@ public class BooksStatusController {
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Books fetched successfully")
     })
-    @GetMapping("{userId}/read-list")
+    @GetMapping("/read-list/{userId}")
     public ResponseEntity<List<BookResponseDTO>> getReadListByUserId(@PathVariable Long userId){
         List<Book> books = booksService.getReadListBooksByUserId(userId);
         List<BookResponseDTO> responseList = books.stream()
@@ -80,7 +108,7 @@ public class BooksStatusController {
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Books fetched successfully")
     })
-    @GetMapping("{userId}/read")
+    @GetMapping("/read/{userId}")
     public ResponseEntity<List<BookResponseDTO>> getReadBooksByUserId(@PathVariable Long userId){
         List<Book> books = booksService.getReadBooksByUserId(userId);
         List<BookResponseDTO> responseList = books.stream()
