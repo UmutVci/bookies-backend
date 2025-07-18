@@ -1,11 +1,14 @@
 package com.bookapp.backend.application.service;
 
+import com.bookapp.backend.adapter.out.persistence.entity.NotificationEntity;
 import com.bookapp.backend.domain.model.notification.Notification;
 import com.bookapp.backend.domain.model.notification.NotificationType;
 import com.bookapp.backend.domain.ports.in.INotificationService;
 import com.bookapp.backend.domain.ports.out.INotificationRepository;
+import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.security.access.AccessDeniedException;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -84,5 +87,17 @@ public class NotificationUseCases implements INotificationService {
         LocalDateTime now = LocalDateTime.now();
         n.setCreatedAt(now);
         n.setUpdatedAt(now);
+    }
+
+    @Override
+    public void deleteNotification(Long id, Long userId) {
+        Notification notification = notificationRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Benachrichtigung nicht gefunden"));
+
+        if (!notification.getReceiverId().equals(userId)) {
+            throw new AccessDeniedException("Sie dürfen diese Benachrichtigung nicht löschen");
+        }
+
+        notificationRepository.deleteById(id);
     }
 }

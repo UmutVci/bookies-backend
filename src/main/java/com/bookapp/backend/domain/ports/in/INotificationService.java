@@ -15,4 +15,6 @@ public interface INotificationService extends IBaseService<Notification, Long> {
     List<Notification> findAllByReceiverId(Long receiverId);
 
     void markAsRead(Long id);
+
+    void deleteNotification(Long id, Long userId);
 }
