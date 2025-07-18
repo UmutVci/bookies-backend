@@ -5,15 +5,8 @@ import lombok.Data;
 
 @Entity
 @Data
-public class AvatarEntity{
+public class AvatarEntity extends BaseEntity<Long>{
 
-    @Id
-    private Long userId;
-
-    @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id")
-    @MapsId
-    private UserEntity user;
-    private Long avatar;
+    private String avatar;
 
 }

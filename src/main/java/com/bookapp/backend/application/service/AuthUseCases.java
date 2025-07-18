@@ -1,12 +1,17 @@
 package com.bookapp.backend.application.service;
 
 import com.bookapp.backend.adapter.out.persistence.adapter.UserRepositoryAdapter;
+import com.bookapp.backend.domain.model.id.UserAvatarId;
 import com.bookapp.backend.domain.model.user.Avatar;
 import com.bookapp.backend.domain.model.user.User;
+import com.bookapp.backend.domain.model.user.UserAvatar;
 import com.bookapp.backend.domain.ports.in.IAuthService;
 import com.bookapp.backend.domain.ports.out.IAvatarRepository;
+import com.bookapp.backend.domain.ports.out.IUserAvatarRepository;
 import com.bookapp.backend.domain.ports.out.IUserRepository;
+import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
+import org.hibernate.action.internal.EntityActionVetoException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -19,8 +24,8 @@ public class AuthUseCases implements IAuthService {
 
     private final IUserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final IUserAvatarRepository userAvatarRepository;
     private final IAvatarRepository avatarRepository;
-
     @Override
     public User register(User user) {
 
@@ -33,7 +38,7 @@ public class AuthUseCases implements IAuthService {
         });
 
         User savedUser = userRepository.save(user);
-        createAvatar(savedUser);
+        createDefaultAvatarForUser(savedUser.getId());
         return savedUser;
     }
 
@@ -48,8 +53,17 @@ public class AuthUseCases implements IAuthService {
         return existingUser;
     }
 
-    private void createAvatar(User savedUser){
-        Avatar avatar = new Avatar(savedUser.getId(), savedUser, 0L);
-        avatarRepository.save(avatar);
+    private void createDefaultAvatarForUser(Long userId) {
+        User user = userRepository.findById(userId).orElseThrow(
+                () -> new EntityNotFoundException("User with id "+ userId + " was not found")
+        );
+        Avatar avatar = avatarRepository.findById(1L).orElseThrow(
+                () -> new EntityNotFoundException("Avatar with id 1L was not found")
+        );
+        UserAvatar userAvatar = new UserAvatar(new UserAvatarId(userId, 1L),
+                user,
+                avatar
+                );
+        userAvatarRepository.save(userAvatar);
     }
 }

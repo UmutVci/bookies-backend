@@ -9,6 +9,6 @@ import lombok.Setter;
 @Setter
 @Data
 public class AvatarResponseDto extends BaseResponseDTO<AvatarResponseDto> {
-    private Long userId;
-    private Long avatar;
+    private Long id;
+    private String avatar;
 }

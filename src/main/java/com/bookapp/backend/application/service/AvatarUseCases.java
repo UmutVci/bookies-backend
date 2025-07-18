@@ -31,36 +31,18 @@ public class AvatarUseCases implements IAvatarService {
 
     @Override
     public Avatar create(Avatar avatar) {
-        Long userId = avatar.getUser().getId();
-        ensureUserExists(userId);
         return avatarRepository.save(avatar);
     }
 
     @Override
     public void delete(Long id) {
-        ensureAvatarExists(id);
         avatarRepository.deleteById(id);
     }
 
     @Override
     public Avatar update(Long id, Avatar avatar) {
-        ensureAvatarExists(id);
-        if(avatarRepository.findById(id).isEmpty()){
-            return avatarRepository.save(avatar);
-        }
-        ensureUserExists(avatar.getUser().getId());
         return avatarRepository.update(avatar, id);
     }
 
-    private void ensureAvatarExists(Long id) {
-        if (avatarRepository.findById(id).isEmpty()) {
-            throw new EntityNotFoundException("Avatar with id " + id + " was not found");
-        }
-    }
 
-    private void ensureUserExists(Long userId) {
-        if (userRepository.findById(userId).isEmpty()) {
-            throw new EntityNotFoundException("User with id " + userId + " was not found");
-        }
-    }
 }
