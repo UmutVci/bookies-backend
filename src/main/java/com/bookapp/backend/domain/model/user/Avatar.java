@@ -14,4 +14,11 @@ public class Avatar{
     private Long userId;
     private User user;
     private Long avatar;
+
+    public Avatar(Long id, User savedUser, long l) {
+        userId = id;
+        user = savedUser;
+        avatar = l;
+
+    }
 }

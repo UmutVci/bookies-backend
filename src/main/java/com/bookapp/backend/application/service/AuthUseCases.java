@@ -1,8 +1,10 @@
 package com.bookapp.backend.application.service;
 
 import com.bookapp.backend.adapter.out.persistence.adapter.UserRepositoryAdapter;
+import com.bookapp.backend.domain.model.user.Avatar;
 import com.bookapp.backend.domain.model.user.User;
 import com.bookapp.backend.domain.ports.in.IAuthService;
+import com.bookapp.backend.domain.ports.out.IAvatarRepository;
 import com.bookapp.backend.domain.ports.out.IUserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -17,6 +19,7 @@ public class AuthUseCases implements IAuthService {
 
     private final IUserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final IAvatarRepository avatarRepository;
 
     @Override
     public User register(User user) {
@@ -29,7 +32,9 @@ public class AuthUseCases implements IAuthService {
             throw new DataIntegrityViolationException("Email is already in use.");
         });
 
-        return userRepository.save(user);
+        User savedUser = userRepository.save(user);
+        createAvatar(savedUser);
+        return savedUser;
     }
 
     @Override
@@ -41,5 +46,10 @@ public class AuthUseCases implements IAuthService {
             throw new BadCredentialsException("Invalid password");
         }
         return existingUser;
+    }
+
+    private void createAvatar(User savedUser){
+        Avatar avatar = new Avatar(savedUser.getId(), savedUser, 0L);
+        avatarRepository.save(avatar);
     }
 }
