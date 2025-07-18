@@ -20,6 +20,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.hateoas.MediaTypes;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -62,6 +63,7 @@ public class LikedBookController {
             @ApiResponse(responseCode = "201", description = "Liked book created successfully"),
             @ApiResponse(responseCode = "400", description = "Invalid request data")
     })
+    @PreAuthorize("requestDTO.userId == authentication.principal.id")
     @PostMapping
     public ResponseEntity<LikedBookResponseDTO> createLikedBook(
             @Valid @RequestBody LikedBookRequestDTO requestDTO) {
@@ -86,6 +88,7 @@ public class LikedBookController {
             @ApiResponse(responseCode = "204", description = "Liked book deleted successfully"),
             @ApiResponse(responseCode = "404", description = "Liked book not found")
     })
+    @PreAuthorize("userId == authentication.principal.id")
     @DeleteMapping("/user/{userId}/book/{bookId}")
     public ResponseEntity<Void> deleteLikedBookById(@PathVariable Long userId,
                                                     @PathVariable Long bookId) {
