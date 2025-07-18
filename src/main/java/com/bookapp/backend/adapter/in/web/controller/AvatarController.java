@@ -13,6 +13,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
@@ -47,6 +48,7 @@ public class AvatarController {
             @ApiResponse(responseCode = "400", description = "Invalid input"),
             @ApiResponse(responseCode = "404", description = "Avatar not found")
     })
+    @PreAuthorize("#requestDTO.userId == authentication.principal.id")
     @PutMapping("/{id}")
     public ResponseEntity<AvatarResponseDto> updateBook(@PathVariable Long id,
                                                       @Valid @RequestBody AvatarUpdateDto requestDTO) {
