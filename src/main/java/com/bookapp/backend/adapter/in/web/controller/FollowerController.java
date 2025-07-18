@@ -23,6 +23,7 @@ import org.springframework.hateoas.CollectionModel;
 import org.springframework.hateoas.MediaTypes;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -62,6 +63,7 @@ public class FollowerController {
             @ApiResponse(responseCode = "201", description = "Follower relation created successfully"),
             @ApiResponse(responseCode = "400", description = "Invalid request data")
     })
+    @PreAuthorize("#requestDTO.followerId == authentication.principal.id")
     @PostMapping
     public ResponseEntity<FollowerResponseDTO> createFollower(@Valid @RequestBody FollowerRequestDTO requestDTO) {
         Follower newFollower = followerWebMapper.toDomain(requestDTO);
@@ -89,6 +91,7 @@ public class FollowerController {
             @ApiResponse(responseCode = "204", description = "Follower relation deleted successfully"),
             @ApiResponse(responseCode = "404", description = "Follower relation not found")
     })
+    @PreAuthorize("#userId == authentication.principal.id")
     @DeleteMapping("/{userId}/{unfollowedId}")
     public ResponseEntity<Void> deleteFollowerById(@PathVariable Long userId,
                                                    @PathVariable Long unfollowedId) {
