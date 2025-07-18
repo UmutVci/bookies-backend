@@ -46,7 +46,7 @@ public class AvatarUseCases implements IAvatarService {
     public Avatar update(Long id, Avatar avatar) {
         ensureAvatarExists(id);
         if(avatarRepository.findById(id).isEmpty()){
-            avatarRepository.save(avatar);
+            return avatarRepository.save(avatar);
         }
         ensureUserExists(avatar.getUser().getId());
         return avatarRepository.update(avatar, id);
