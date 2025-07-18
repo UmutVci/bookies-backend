@@ -39,7 +39,7 @@ public class AvatarController {
                 .orElseThrow(() -> new EntityNotFoundException("Avatar with id " + userId + " not found"));
         AvatarResponseDto dto = mapper.toResponseDto(avatar);
         dto.add(linkTo(methodOn(AvatarController.class).getAvatarById(userId)).withSelfRel());
-        dto.add(linkTo(methodOn(AvatarController.class).updateBook(avatar.getId(), null)).withRel("update"));
+        dto.add(linkTo(methodOn(AvatarController.class).updateBook(avatar.getUser().getId(), null)).withRel("update"));
         return ResponseEntity.ok(dto);
     }
     @Operation(summary = "Update an existing book by its ID")
@@ -53,7 +53,6 @@ public class AvatarController {
     public ResponseEntity<AvatarResponseDto> updateBook(@PathVariable Long id,
                                                       @Valid @RequestBody AvatarUpdateDto requestDTO) {
         Avatar updatedAvatar = mapper.toDomain(requestDTO);
-        updatedAvatar.setId(id);
         Avatar result = avatarService.update(id, updatedAvatar);
         AvatarResponseDto dto = mapper.toResponseDto(result);
 

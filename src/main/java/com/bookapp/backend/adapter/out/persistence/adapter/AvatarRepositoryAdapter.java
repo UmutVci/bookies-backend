@@ -42,7 +42,7 @@ public class AvatarRepositoryAdapter implements IAvatarRepository {
 
     @Override
     public Avatar update(Avatar dto, Long aLong) {
-        dto.setId(aLong);
+        dto.setUserId(aLong);
         AvatarEntity updatedEntity = repository.save(mapper.toEntity(dto));
         return mapper.toDomain(updatedEntity);
     }

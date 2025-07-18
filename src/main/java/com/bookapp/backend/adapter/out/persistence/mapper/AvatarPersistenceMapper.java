@@ -12,21 +12,17 @@ public class AvatarPersistenceMapper {
 
     public AvatarEntity toEntity(Avatar avatar){
         AvatarEntity entity = new AvatarEntity();
-        entity.setAvatar(avatar.getAvatar());
-        entity.setCreatedAt(avatar.getCreatedAt());
-        entity.setId(avatar.getId());
-        entity.setUpdatedAt(avatar.getUpdatedAt());
+        entity.setUserId(avatar.getUserId());
         entity.setUser(userPersistenceMapper.toEntity(avatar.getUser()));
+        entity.setAvatar(avatar.getAvatar());
         return entity;
     }
     public Avatar toDomain(AvatarEntity entity){
 
         Avatar avatar = new Avatar();
-        avatar.setAvatar(entity.getAvatar());
-        avatar.setCreatedAt(entity.getCreatedAt());
-        avatar.setId((Long) entity.getId());
-        avatar.setUpdatedAt(entity.getUpdatedAt());
         avatar.setUser(userPersistenceMapper.toDomain(entity.getUser()));
+        avatar.setUserId(entity.getUserId());
+        avatar.setAvatar(entity.getAvatar());
 
         return avatar;
     }

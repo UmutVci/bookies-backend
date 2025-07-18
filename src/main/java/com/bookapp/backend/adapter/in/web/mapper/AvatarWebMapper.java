@@ -10,32 +10,18 @@ import org.springframework.stereotype.Component;
 @Component
 public class AvatarWebMapper {
 
-    public Avatar toDomain(AvatarRequestDto dto) {
-        Avatar avatar = new Avatar();
-        User user = new User();
-        user.setId(dto.getUserId());
-        avatar.setUser(user);
-        return avatar;
-    }
-
     public Avatar toDomain(AvatarUpdateDto dto) {
         Avatar avatar = new Avatar();
-        avatar.setId(dto.getAvatarId());
-
-        User user = new User();
-        user.setId(dto.getUserId());
-        avatar.setUser(user);
-
         avatar.setAvatar(dto.getAvatar());
-
+        avatar.setUser(new User(dto.getUserId()));
+        avatar.setUserId(dto.getUserId());
         return avatar;
     }
 
     public AvatarResponseDto toResponseDto(Avatar avatar) {
         AvatarResponseDto dto = new AvatarResponseDto();
-        dto.setAvatarId(avatar.getId());
-        dto.setUserId(avatar.getUser().getId());
         dto.setAvatar(avatar.getAvatar());
+        dto.setUserId(avatar.getUserId());
         return dto;
     }
 }

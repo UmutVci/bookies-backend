@@ -9,5 +9,5 @@ import lombok.Setter;
 @Data
 public class AvatarUpdateDto {
     private Long userId;
-    private String avatar;
+    private Long avatar;
 }

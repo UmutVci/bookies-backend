@@ -10,7 +10,8 @@ import lombok.Setter;
 @Getter
 @Setter
 @RequiredArgsConstructor
-public class Avatar extends BaseModel {
+public class Avatar{
+    private Long userId;
     private User user;
-    private String avatar;
+    private Long avatar;
 }

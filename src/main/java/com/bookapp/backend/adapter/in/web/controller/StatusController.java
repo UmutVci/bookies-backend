@@ -15,6 +15,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.hateoas.MediaTypes;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -71,6 +72,7 @@ public class StatusController {
             @ApiResponse(responseCode = "201", description = "Status created successfully"),
             @ApiResponse(responseCode = "400", description = "Invalid request data")
     })
+    @PreAuthorize("#requestDTO.userId == authentication.principal.id")
     @PostMapping
     public ResponseEntity<StatusResponseDTO> createStatus(@Valid @RequestBody StatusRequestDTO requestDTO) {
         Status created = statusService.create(statusWebMapper.toDomain(requestDTO));
@@ -88,6 +90,7 @@ public class StatusController {
             @ApiResponse(responseCode = "404", description = "Status not found"),
             @ApiResponse(responseCode = "400", description = "Invalid update data")
     })
+    @PreAuthorize("#requestDTO.userId == authentication.principal.id")
     @PutMapping("/{id}")
     public ResponseEntity<StatusResponseDTO> updateStatus(@PathVariable Long id,
                                                           @Valid @RequestBody StatusRequestDTO requestDTO) {
@@ -106,6 +109,7 @@ public class StatusController {
             @ApiResponse(responseCode = "204", description = "Status deleted successfully"),
             @ApiResponse(responseCode = "404", description = "Status not found")
     })
+    // TODO : EKSTRA CONFIG
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteStatus(@PathVariable Long id) {
         statusService.getById(id).ifPresentOrElse(
