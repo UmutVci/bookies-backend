@@ -13,6 +13,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @Tag(name = "Liked Comments", description = "Operations related to comment likes")
@@ -30,6 +31,7 @@ public class LikedCommentController {
             @ApiResponse(responseCode = "400", description = "Invalid request data")
     })
     @PostMapping
+    @PreAuthorize("#dto.userId == authentication.principal.id")
     public ResponseEntity<Void> likeComment(@Valid @RequestBody LikedCommentCreateRequestDTO dto) {
         LikedComment liked = mapper.toDomain(dto);
         service.create(liked);
@@ -62,6 +64,7 @@ public class LikedCommentController {
             @ApiResponse(responseCode = "204", description = "Like removed successfully"),
             @ApiResponse(responseCode = "400", description = "Invalid user or comment ID")
     })
+    @PreAuthorize("@commentLikeSecurity.isCommentLikeOwner(commentId, authentication.principal.id)")
     @DeleteMapping("/user/{userId}/comment/{commentId}")
     public ResponseEntity<Void> unlike(@PathVariable Long userId, @PathVariable Long commentId) {
         service.delete(new LikedCommentId(userId, commentId));

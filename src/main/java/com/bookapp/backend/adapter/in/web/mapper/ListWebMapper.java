@@ -37,8 +37,6 @@ public class ListWebMapper {
     public ListResponseDTO toResponseDto(List entity) {
         ListResponseDTO dto = new ListResponseDTO();
         dto.setId(entity.getId());
-        dto.setCreatedAt(entity.getCreatedAt());
-        dto.setUpdatedAt(entity.getUpdatedAt());
         dto.setTitle(entity.getName());
 
         UserShortResponseDTO owner = new UserShortResponseDTO();
