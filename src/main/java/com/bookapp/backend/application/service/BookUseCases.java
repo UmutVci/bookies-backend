@@ -51,12 +51,6 @@ public class BookUseCases implements IBookService {
         return bookRepository.update(book, id);
     }
 
-    private void ensureBookExists(Long id) {
-        if (bookRepository.findById(id).isEmpty()) {
-            throw new EntityNotFoundException("Book with id " + id + " was not found");
-        }
-    }
-
     @Override
     public Page<Book> getBooksPaging(int page, int size) {
         Pageable pageable = PageRequest.of(page, size);
@@ -89,6 +83,12 @@ public class BookUseCases implements IBookService {
     @Override
     public List<String> getLanguagesFromAllBooks() {
         return bookRepository.findAllLanguages();
+    }
+
+    private void ensureBookExists(Long id) {
+        if (bookRepository.findById(id).isEmpty()) {
+            throw new EntityNotFoundException("Book with id " + id + " was not found");
+        }
     }
 
 }

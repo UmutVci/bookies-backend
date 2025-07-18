@@ -7,6 +7,7 @@ import com.bookapp.backend.domain.model.id.LikedBookId;
 import com.bookapp.backend.domain.ports.in.ILikedBookService;
 import com.bookapp.backend.domain.ports.out.IBookRepository;
 import com.bookapp.backend.domain.ports.out.ILikedBookRepository;
+import com.bookapp.backend.domain.ports.out.IUserRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -20,6 +21,7 @@ public class LikedBookUseCases implements ILikedBookService {
 
     private final ILikedBookRepository likedBookRepository;
     private final IBookRepository bookRepository;
+    private final IUserRepository userRepository;
 
     @Override
     public List<LikedBook> getAll() {
@@ -48,17 +50,25 @@ public class LikedBookUseCases implements ILikedBookService {
 
     @Override
     public int countByBookId(Long bookId) {
+        ensureBookExist(bookId);
         return likedBookRepository.countByBookId(bookId);
     }
 
     @Override
     public List<Book> getLikedBooksByUserId(Long userId) {
+        ensureUserExist(userId);
         return likedBookRepository.getLikedBooksByUserId(userId);
     }
 
     private void ensureBookExist(Long bookId){
         if (bookRepository.findById(bookId).isEmpty()) {
             throw new EntityNotFoundException("Book with id " + bookId + " was not found");
+        }
+    }
+
+    private void ensureUserExist(Long userId){
+        if(userRepository.findById(userId).isEmpty()){
+            throw new EntityNotFoundException("User with id " + userId + " was not found");
         }
     }
 }

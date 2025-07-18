@@ -108,7 +108,7 @@ class FollowerControllerTest {
         when(followerService.getById(followerId)).thenReturn(Optional.of(follower));
         doNothing().when(followerService).delete(followerId);
 
-        ResponseEntity<Void> response = followerController.deleteFollowerById(followerId);
+        ResponseEntity<Void> response = followerController.deleteFollowerById(followerId.getFollowerId(), followerId.getFollowedPersonId());
 
         assertEquals(HttpStatus.NO_CONTENT, response.getStatusCode());
         verify(followerService).delete(followerId);
@@ -119,7 +119,7 @@ class FollowerControllerTest {
         when(followerService.getById(followerId)).thenReturn(Optional.empty());
 
         EntityNotFoundException thrown = assertThrows(EntityNotFoundException.class, () -> {
-            followerController.deleteFollowerById(followerId);
+            followerController.deleteFollowerById(followerId.getFollowerId(), followerId.getFollowedPersonId());
         });
 
         assertTrue(thrown.getMessage().contains("not found"));

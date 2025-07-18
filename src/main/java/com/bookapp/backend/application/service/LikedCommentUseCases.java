@@ -4,6 +4,7 @@ import com.bookapp.backend.domain.model.id.LikedCommentId;
 import com.bookapp.backend.domain.model.likedcomment.LikedComment;
 import com.bookapp.backend.domain.ports.in.ILikedCommentService;
 import com.bookapp.backend.domain.ports.in.INotificationService;
+import com.bookapp.backend.domain.ports.out.IBookRepository;
 import com.bookapp.backend.domain.ports.out.ILikedCommentRepository;
 import com.bookapp.backend.domain.ports.out.ICommentRepository;
 import jakarta.persistence.EntityNotFoundException;
@@ -20,6 +21,7 @@ public class LikedCommentUseCases implements ILikedCommentService {
     private final ILikedCommentRepository repository;
     private final INotificationService notificationService;
     private final ICommentRepository commentRepository;
+    private final IBookRepository bookRepository;
 
     @Override
     public LikedComment create(LikedComment likedComment) {
@@ -62,12 +64,27 @@ public class LikedCommentUseCases implements ILikedCommentService {
 
     @Override
     public Long countByCommentId(Long commentId) {
+        ensureCommentExists(commentId);
         return repository.countByCommentId(commentId);
     }
 
     @Override
     public Long countLikedCommentsByBookId(Long bookId) {
+        ensureBookExist(bookId);
         return repository.countLikedCommentsByBookId(bookId);
     }
+
+    private void ensureCommentExists(Long commentId){
+        if(commentRepository.findById(commentId).isEmpty()){
+            throw new EntityNotFoundException("User with id " + commentId + " + was not found.");
+        }
+    }
+
+    private void ensureBookExist(Long bookId){
+        if (bookRepository.findById(bookId).isEmpty()) {
+            throw new EntityNotFoundException("Book with id " + bookId + " was not found");
+        }
+    }
+
 
 }

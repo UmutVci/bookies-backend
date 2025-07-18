@@ -41,7 +41,7 @@ public class ListUseCases implements IListService {
     @Override
     public com.bookapp.backend.domain.model.list.List create(com.bookapp.backend.domain.model.list.List list) {
         Long userId = list.getUser().getId();
-        ensureUserExists(userId);
+        ensureUserExist(userId);
         return listRepository.save(list);
     }
 
@@ -55,24 +55,14 @@ public class ListUseCases implements IListService {
     public com.bookapp.backend.domain.model.list.List update(Long id, com.bookapp.backend.domain.model.list.List list) {
         ensureListExists(id);
         Long userId = list.getUser().getId();
-        ensureUserExists(userId);
+        ensureUserExist(userId);
         return listRepository.update(list, id);
     }
 
-    private void ensureListExists(Long id) {
-        if (listRepository.findById(id).isEmpty()) {
-            throw new EntityNotFoundException("List with id " + id + " was not found");
-        }
-    }
-
-    private void ensureUserExists(Long id) {
-        if (userRepository.findById(id).isEmpty()) {
-            throw new EntityNotFoundException("User with id " + id + " was not found");
-        }
-    }
 
     @Override
     public List<com.bookapp.backend.domain.model.list.List> getAllListByUserId(Long id) {
+        ensureUserExist(id);
         return listRepository.getAllListByUserId(id).stream().peek(d ->
                         d.setBooksList(booksInListRepository.findBooksInList(d.getId())))
                 .toList();
@@ -87,5 +77,16 @@ public class ListUseCases implements IListService {
     @Override
     public Long countListsContainingBook(Long bookId) {
         return listRepository.countListsContainingBook(bookId);
+    }
+
+    private void ensureListExists(Long id) {
+        if (listRepository.findById(id).isEmpty()) {
+            throw new EntityNotFoundException("List with id " + id + " was not found");
+        }
+    }
+    private void ensureUserExist(Long userId){
+        if(userRepository.findById(userId).isEmpty()){
+            throw new EntityNotFoundException("User with id " + userId + " was not found");
+        }
     }
 }

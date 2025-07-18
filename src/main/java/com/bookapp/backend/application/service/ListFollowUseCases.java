@@ -23,7 +23,6 @@ public class ListFollowUseCases implements IListFollowService {
     private final IUserRepository userRepository;
     private final IListRepository listRepository;
     private final INotificationService notificationService;
-    private final IBookRepository bookRepository;
 
     @Override
     public List<ListFollow> getAll() {

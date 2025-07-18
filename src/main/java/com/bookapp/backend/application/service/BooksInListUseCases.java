@@ -5,6 +5,8 @@ import com.bookapp.backend.domain.model.id.BooksInListId;
 import com.bookapp.backend.domain.model.list.BooksInList;
 import com.bookapp.backend.domain.ports.in.IBooksInListService;
 import com.bookapp.backend.domain.ports.out.IBooksInListRepository;
+import com.bookapp.backend.domain.ports.out.IListRepository;
+import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -15,6 +17,7 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class BooksInListUseCases implements IBooksInListService {
     private final IBooksInListRepository repository;
+    private final IListRepository listRepository;
     @Override
     public List<BooksInList> getAll() {
         return repository.findAll();
@@ -42,6 +45,13 @@ public class BooksInListUseCases implements IBooksInListService {
 
     @Override
     public List<Book> findBooksInList(Long listId) {
+        ensureListExists(listId);
         return repository.findBooksInList(listId);
+    }
+
+    private void ensureListExists(Long listId){
+        if(listRepository.findById(listId).isEmpty()){
+            throw new EntityNotFoundException("Entity with id " + listId + " was not found");
+        }
     }
 }
