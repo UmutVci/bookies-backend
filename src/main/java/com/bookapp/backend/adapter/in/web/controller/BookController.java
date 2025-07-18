@@ -157,11 +157,13 @@ public class BookController {
             @ApiResponse(responseCode = "400", description = "Invalid search parameters")
     })
     @GetMapping("/search/{keyword}")
-    public ResponseEntity<CollectionModel<BookResponseDTO>> searchBook(@PathVariable String keyword,
+    public ResponseEntity<CollectionModel<BookResponseDTO>> searchBook(@RequestParam String keyword,
+                                                                       @RequestParam(required = false) List<String> genres,
+                                                                       @RequestParam(required = false) List<String> languages,
                                                                        @RequestParam(defaultValue = "0") int page,
                                                                        @RequestParam(defaultValue = "12") int size) {
 
-        Page<Book> bookPage = bookService.searchBook(keyword, page, size);
+        Page<Book> bookPage = bookService.searchBook(keyword, genres, languages, page, size);
 
         List<BookResponseDTO> responseList = bookPage.getContent().stream()
                 .map(bookWebMapper::toResponseDto)
@@ -175,23 +177,24 @@ public class BookController {
         CollectionModel<BookResponseDTO> collectionModel = CollectionModel.of(responseList);
 
         collectionModel.add(linkTo(methodOn(BookController.class)
-                .searchBook(keyword, page, size)).withSelfRel());
+                .searchBook(keyword, genres, languages, page, size)).withSelfRel());
 
         if (bookPage.hasPrevious()) {
             collectionModel.add(linkTo(methodOn(BookController.class)
-                    .searchBook(keyword, page - 1, size)).withRel("prev"));
+                    .searchBook(keyword, genres, languages, page - 1, size)).withRel("prev"));
         }
 
         if (bookPage.hasNext()) {
             collectionModel.add(linkTo(methodOn(BookController.class)
-                    .searchBook(keyword, page + 1, size)).withRel("next"));
+                    .searchBook(keyword, genres, languages, page + 1, size)).withRel("next"));
         }
 
         collectionModel.add(linkTo(methodOn(BookController.class)
-                .searchBook(keyword, 0, size)).withRel("first"));
+                .searchBook(keyword, genres, languages, 0, size)).withRel("first"));
 
         collectionModel.add(linkTo(methodOn(BookController.class)
-                .searchBook(keyword, bookPage.getTotalPages() - 1, size)).withRel("last"));
+                .searchBook(keyword, genres, languages, bookPage.getTotalPages() - 1, size)).withRel("last"));
+
 
         return ResponseEntity.ok(collectionModel);
     }

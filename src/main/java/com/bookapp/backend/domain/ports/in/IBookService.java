@@ -8,7 +8,7 @@ import java.util.List;
 public interface IBookService extends IBaseService<Book, Long> {
     Page<Book> getBooksPaging(int page, int size);
 
-    Page<Book> searchBook(String keyword, int page, int size);
+    Page<Book> searchBook(String keyword, List<String> genres, List<String> languages, int page, int size);
 
     List<Book> getPopularBooks();
 
