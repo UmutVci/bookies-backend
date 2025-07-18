@@ -18,6 +18,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.hateoas.MediaTypes;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -59,6 +60,7 @@ public class ListFollowController {
             @ApiResponse(responseCode = "201", description = "List follow created successfully"),
             @ApiResponse(responseCode = "400", description = "Invalid request data")
     })
+    @PreAuthorize("#requestDTO.userId == authentication.principal.id")
     @PostMapping
     public ResponseEntity<ListFollowResponseDTO> createListFollow(
             @Valid @RequestBody ListFollowCreateRequestDTO requestDTO) {
@@ -80,6 +82,7 @@ public class ListFollowController {
             @ApiResponse(responseCode = "204", description = "List follow deleted successfully"),
             @ApiResponse(responseCode = "404", description = "List follow not found")
     })
+    @PreAuthorize("#userId == authentication.principal.id")
     @DeleteMapping("/user/{userId}/list/{listId}")
     public ResponseEntity<Void> deleteListFollowById(@PathVariable Long userId,
                                                      @PathVariable Long listId) {
@@ -108,6 +111,7 @@ public class ListFollowController {
         return ResponseEntity.ok(count);
     }
 
+    @PreAuthorize("#userId == authentication.principal.id")
     @Operation(summary = "Unfollow a list (alternative delete)")
     @PostMapping("/unfollow")
     public ResponseEntity<Void> unfollowList(@Valid @RequestBody ListFollowCreateRequestDTO dto) {
