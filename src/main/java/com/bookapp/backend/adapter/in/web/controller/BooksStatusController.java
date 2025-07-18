@@ -41,6 +41,7 @@ public class BooksStatusController {
             @ApiResponse(responseCode = "201", description = "Book status added successfully"),
             @ApiResponse(responseCode = "400", description = "Invalid request data")
     })
+    @PreAuthorize("#requestDTO.userId == authentication.principal.id")
     @PostMapping("/read-list/")
     public ResponseEntity<Void> addBookToReadList(@Valid @RequestBody BooksStatusRequestDTO requestDTO) {
         requestDTO.setStatusId(1L);
@@ -53,7 +54,7 @@ public class BooksStatusController {
             @ApiResponse(responseCode = "201", description = "Book status added successfully"),
             @ApiResponse(responseCode = "400", description = "Invalid request data")
     })
-
+    @PreAuthorize("#requestDTO.userId == authentication.principal.id")
     @PostMapping("/read")
     public ResponseEntity<Void> addBookToReadBooks(@Valid @RequestBody BooksStatusRequestDTO requestDTO) {
         requestDTO.setStatusId(2L);
@@ -68,6 +69,7 @@ public class BooksStatusController {
             @ApiResponse(responseCode = "400", description = "Invalid request data"),
             @ApiResponse(responseCode = "404", description = "Entry not found")
     })
+    @PreAuthorize("#userId == authentication.principal.id")
     @DeleteMapping("/read-list/user/{userId}/book/{bookId}")
     public ResponseEntity<Void> removeBookFromReadList(@PathVariable Long userId,
                                                        @PathVariable Long bookId) {
@@ -82,6 +84,7 @@ public class BooksStatusController {
             @ApiResponse(responseCode = "400", description = "Invalid request data"),
             @ApiResponse(responseCode = "404", description = "Entry not found")
     })
+    @PreAuthorize("#userId == authentication.principal.id")
     @DeleteMapping("/read/user/{userId}/book/{bookId}")
     public ResponseEntity<Void> removeBookFromReadBooks(@PathVariable Long userId,
                                                         @PathVariable Long bookId) {
