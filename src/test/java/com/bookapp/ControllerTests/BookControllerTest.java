@@ -141,6 +141,7 @@ class BookControllerTest {
         verify(bookRepository, times(1)).findAll(pageable);
     }
 
+
     @Test
     void testSearchBook_ReturnsPage() {
         Pageable pageable = PageRequest.of(0, 5);
@@ -148,11 +149,13 @@ class BookControllerTest {
 
         when(bookRepository.searchBook("example", pageable)).thenReturn(bookPage);
 
-        Page<Book> result = bookUseCases.searchBook("example", 0, 5);
+        // Burada parametre olarak boş listeleri veriyoruz
+        Page<Book> result = bookUseCases.searchBook("example", Collections.emptyList(), Collections.emptyList(), 0, 5);
 
         assertEquals(1, result.getContent().size());
         assertEquals(exampleBook, result.getContent().get(0));
         verify(bookRepository, times(1)).searchBook("example", pageable);
     }
+
 
 }

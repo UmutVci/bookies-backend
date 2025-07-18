@@ -1,4 +1,5 @@
 package com.bookapp.WebMapperTests;
+
 import com.bookapp.backend.adapter.in.web.dto.request.status.StatusRequestDTO;
 import com.bookapp.backend.adapter.in.web.dto.response.status.StatusResponseDTO;
 import com.bookapp.backend.adapter.in.web.dto.response.status.StatusShortResponseDTO;
@@ -19,14 +20,12 @@ class StatusWebMapperTest {
         StatusRequestDTO dto = new StatusRequestDTO();
         dto.setId(1L);
         dto.setStatusName("Gelesen");
-        dto.setUserId(99L);
 
         Status status = mapper.toDomain(dto);
 
         assertNotNull(status);
         assertEquals(1L, status.getId());
         assertEquals("Gelesen", status.getStatus());
-        assertEquals(99L, status.getUser().getId());
     }
 
     @Test

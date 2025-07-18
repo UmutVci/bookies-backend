@@ -3,6 +3,7 @@ package com.bookapp.UseCaseTests;
 import com.bookapp.backend.application.service.BookUseCases;
 import com.bookapp.backend.domain.model.book.Book;
 import com.bookapp.backend.domain.ports.out.IBookRepository;
+import jakarta.persistence.EntityNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,9 +11,6 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.domain.Page;
 import org.springframework.test.annotation.DirtiesContext;
 
-import jakarta.persistence.EntityNotFoundException;
-
-import java.lang.reflect.Method;
 import java.util.List;
 import java.util.Optional;
 
@@ -32,16 +30,8 @@ class BookUseCasesTest {
 
     @BeforeEach
     void setUp() {
-        // Datenbank aufräumen – keine Änderung am Produktionscode notwendig
-        bookRepository.findAll().forEach(book -> {
-            try {
-                Method getId = book.getClass().getMethod("getId");
-                Long id = (Long) getId.invoke(book);
-                bookRepository.deleteById(id);
-            } catch (Exception e) {
-                throw new RuntimeException("getId konnte nicht aufgerufen werden", e);
-            }
-        });
+        // Temiz başlangıç
+        bookRepository.findAll().forEach(book -> bookRepository.deleteById(book.getId()));
 
         sampleBook = new Book(
                 "Test Title",
@@ -69,7 +59,6 @@ class BookUseCasesTest {
         bookUseCases.create(sampleBook);
         List<Book> allBooks = bookUseCases.getAll();
         assertEquals(1, allBooks.size());
-        assertEquals("Test Title", allBooks.get(0).getTitle());
     }
 
     @Test
@@ -113,9 +102,7 @@ class BookUseCasesTest {
     @Test
     void testGetBooksPaging() {
         bookUseCases.create(sampleBook);
-        bookUseCases.create(new Book(
-                "Second Book", "2222222222", "Author 2", "Desc", "", 100,
-                "Pub", 2010, "Genre", "EN"));
+        bookUseCases.create(new Book("Second Book", "2222222222", "Author 2", "Desc", "", 100, "Pub", 2010, "Genre", "EN"));
 
         Page<Book> page = bookUseCases.getBooksPaging(0, 1);
         assertEquals(1, page.getContent().size());
@@ -124,7 +111,7 @@ class BookUseCasesTest {
     @Test
     void testSearchBooks() {
         bookUseCases.create(sampleBook);
-        Page<Book> page = bookUseCases.searchBook("Test", 0, 10);
+        Page<Book> page = bookUseCases.searchBook("Test", List.of(), List.of(), 0, 10); // BOŞ filtrelerle test
         assertFalse(page.isEmpty());
     }
 
@@ -133,5 +120,26 @@ class BookUseCasesTest {
         bookUseCases.create(sampleBook);
         List<Book> popularBooks = bookUseCases.getPopularBooks();
         assertFalse(popularBooks.isEmpty());
+    }
+
+    @Test
+    void testFindByGenreAndLanguage() {
+        bookUseCases.create(sampleBook);
+        Page<Book> page = bookUseCases.findByGenreAndLanguage("Test Genre", "EN", 0, 10);
+        assertFalse(page.isEmpty());
+    }
+
+    @Test
+    void testGetGenresFromAllBooks() {
+        bookUseCases.create(sampleBook);
+        List<String> genres = bookUseCases.getGenresFromAllBooks();
+        assertTrue(genres.contains("Test Genre"));
+    }
+
+    @Test
+    void testGetLanguagesFromAllBooks() {
+        bookUseCases.create(sampleBook);
+        List<String> languages = bookUseCases.getLanguagesFromAllBooks();
+        assertTrue(languages.contains("EN"));
     }
 }

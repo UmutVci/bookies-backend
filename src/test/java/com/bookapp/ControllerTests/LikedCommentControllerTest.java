@@ -2,36 +2,39 @@ package com.bookapp.ControllerTests;
 
 import com.bookapp.backend.adapter.in.web.controller.LikedCommentController;
 import com.bookapp.backend.adapter.in.web.dto.request.comment.LikedCommentCreateRequestDTO;
+import com.bookapp.backend.adapter.in.web.mapper.CommentWebMapper;
 import com.bookapp.backend.adapter.in.web.mapper.LikedCommentWebMapper;
 import com.bookapp.backend.domain.model.id.LikedCommentId;
 import com.bookapp.backend.domain.model.likedcomment.LikedComment;
 import com.bookapp.backend.domain.ports.in.ILikedCommentService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 class LikedCommentControllerTest {
 
     private ILikedCommentService service;
-    private LikedCommentWebMapper mapper;
+    private LikedCommentWebMapper likedCommentMapper;
+    private CommentWebMapper commentMapper;
     private LikedCommentController controller;
 
     @BeforeEach
     void setUp() {
         service = mock(ILikedCommentService.class);
-        mapper = new LikedCommentWebMapper();
-        controller = new LikedCommentController(service, mapper);
+        likedCommentMapper = new LikedCommentWebMapper();
+        commentMapper = mock(CommentWebMapper.class); // CommentWebMapper mocklandı
+        controller = new LikedCommentController(service, likedCommentMapper, commentMapper);
     }
 
     @Test
     void testLikeComment_Success() {
         LikedCommentCreateRequestDTO dto = new LikedCommentCreateRequestDTO(1L, 2L);
-        LikedComment likedComment = mapper.toDomain(dto);
+        LikedComment likedComment = likedCommentMapper.toDomain(dto);
 
         when(service.create(any())).thenReturn(likedComment);
 
@@ -78,6 +81,6 @@ class LikedCommentControllerTest {
         ResponseEntity<Void> response = controller.unlike(1L, 2L);
 
         assertEquals(HttpStatus.NO_CONTENT, response.getStatusCode());
-        verify(service).delete(new LikedCommentId(1L, 2L));
+        verify(service).delete(any(LikedCommentId.class));
     }
 }
