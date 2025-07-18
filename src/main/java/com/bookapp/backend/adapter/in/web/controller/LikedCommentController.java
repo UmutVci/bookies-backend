@@ -1,5 +1,9 @@
 package com.bookapp.backend.adapter.in.web.controller;
 
+import com.bookapp.backend.adapter.in.web.dto.response.comment.CommentResponseDTO;
+import com.bookapp.backend.adapter.in.web.dto.response.user.UserResponseDTO;
+import com.bookapp.backend.adapter.in.web.mapper.CommentWebMapper;
+import com.bookapp.backend.domain.model.book.Comment;
 import com.bookapp.backend.domain.model.id.LikedCommentId;
 import com.bookapp.backend.domain.model.likedcomment.LikedComment;
 import com.bookapp.backend.adapter.in.web.dto.request.comment.LikedCommentCreateRequestDTO;
@@ -11,10 +15,16 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.hateoas.CollectionModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
+import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 
 @Tag(name = "Liked Comments", description = "Operations related to comment likes")
 @RestController
@@ -24,6 +34,7 @@ public class LikedCommentController {
 
     private final ILikedCommentService service;
     private final LikedCommentWebMapper mapper;
+    private final CommentWebMapper commentMapper;
 
     @Operation(summary = "Like a comment")
     @ApiResponses(value = {
@@ -69,6 +80,27 @@ public class LikedCommentController {
     public ResponseEntity<Void> unlike(@PathVariable Long userId, @PathVariable Long commentId) {
         service.delete(new LikedCommentId(userId, commentId));
         return ResponseEntity.noContent().build();
+    }
+
+    @Operation(summary = "Get all liked comments by user id")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Comments fetched successfully")
+    })
+    @GetMapping("/{userId}")
+    public ResponseEntity<CollectionModel<CommentResponseDTO>> getLikedCommentsByUserId(@PathVariable Long userId){
+        List<Comment> comments = service.getLikedCommentsByUserId(userId);
+        List<CommentResponseDTO> commentResponseDTOS = comments
+                .stream()
+                .map(commentMapper::toResponseDto)
+                .toList();
+
+        CollectionModel<CommentResponseDTO> collectionModel = CollectionModel.of(
+                commentResponseDTOS,
+                linkTo(methodOn(CommentController.class).getAllComments()).withSelfRel()
+        );
+
+        return ResponseEntity.ok(collectionModel);
+
     }
 }
 
