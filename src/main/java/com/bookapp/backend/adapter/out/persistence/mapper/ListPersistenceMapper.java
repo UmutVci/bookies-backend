@@ -14,8 +14,6 @@ import org.springframework.stereotype.Component;
 public class ListPersistenceMapper {
 
     private final UserPersistenceMapper userMapper;
-    private final BookPersistenceMapper bookMapper;
-    private final IBooksInListService booksInListService;
 
     public List toDomain(ListEntity entity) {
         if (entity == null) return null;
@@ -25,7 +23,6 @@ public class ListPersistenceMapper {
         list.setCreatedAt(entity.getCreatedAt());
         list.setName(entity.getListName());
         list.setUser(userMapper.toDomain(entity.getUser()));
-        list.setBooksList(booksInListService.findBooksInList(entity.getId()));
         return list;
     }
 
