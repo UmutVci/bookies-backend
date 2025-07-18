@@ -1,8 +1,10 @@
 package com.bookapp.backend.adapter.out.persistence.adapter;
 
 import com.bookapp.backend.adapter.out.persistence.entity.LikedCommentEntity;
+import com.bookapp.backend.adapter.out.persistence.mapper.CommentPersistenceMapper;
 import com.bookapp.backend.adapter.out.persistence.mapper.LikedCommentPersistenceMapper;
 import com.bookapp.backend.adapter.out.persistence.repository.IJpaLikedCommentRepository;
+import com.bookapp.backend.domain.model.book.Comment;
 import com.bookapp.backend.domain.model.id.LikedCommentId;
 import com.bookapp.backend.domain.model.likedcomment.LikedComment;
 import com.bookapp.backend.domain.ports.out.ILikedCommentRepository;
@@ -18,6 +20,7 @@ public class LikedCommentRepositoryAdapter implements ILikedCommentRepository {
 
     private final IJpaLikedCommentRepository jpaRepository;
     private final LikedCommentPersistenceMapper mapper;
+    private final CommentPersistenceMapper commentMapper;
 
     @Override
     public boolean existsByUserIdAndCommentId(Long userId, Long commentId) {
@@ -32,6 +35,14 @@ public class LikedCommentRepositoryAdapter implements ILikedCommentRepository {
     @Override
     public Long countLikedCommentsByBookId(Long bookId) {
         return jpaRepository.countLikedCommentsByBookId(bookId);
+    }
+
+    @Override
+    public List<Comment> getLikedCommentsByUserId(Long userId) {
+        return jpaRepository.findLikedCommentsByUserId(userId)
+                .stream()
+                .map(commentMapper::toDomain)
+                .toList();
     }
 
     @Override

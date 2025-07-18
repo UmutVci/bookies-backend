@@ -1,5 +1,6 @@
 package com.bookapp.backend.application.service;
 
+import com.bookapp.backend.domain.model.book.Comment;
 import com.bookapp.backend.domain.model.id.LikedCommentId;
 import com.bookapp.backend.domain.model.likedcomment.LikedComment;
 import com.bookapp.backend.domain.ports.in.ILikedCommentService;
@@ -7,6 +8,7 @@ import com.bookapp.backend.domain.ports.in.INotificationService;
 import com.bookapp.backend.domain.ports.out.IBookRepository;
 import com.bookapp.backend.domain.ports.out.ILikedCommentRepository;
 import com.bookapp.backend.domain.ports.out.ICommentRepository;
+import com.bookapp.backend.domain.ports.out.IUserRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -22,6 +24,7 @@ public class LikedCommentUseCases implements ILikedCommentService {
     private final INotificationService notificationService;
     private final ICommentRepository commentRepository;
     private final IBookRepository bookRepository;
+    private final IUserRepository userRepository;
 
     @Override
     public LikedComment create(LikedComment likedComment) {
@@ -70,8 +73,14 @@ public class LikedCommentUseCases implements ILikedCommentService {
 
     @Override
     public Long countLikedCommentsByBookId(Long bookId) {
-        ensureBookExist(bookId);
+        ensureBookExists(bookId);
         return repository.countLikedCommentsByBookId(bookId);
+    }
+
+    @Override
+    public List<Comment> getLikedCommentsByUserId(Long userId) {
+        ensureUserExists(userId);
+        return repository.getLikedCommentsByUserId(userId);
     }
 
     private void ensureCommentExists(Long commentId){
@@ -80,9 +89,15 @@ public class LikedCommentUseCases implements ILikedCommentService {
         }
     }
 
-    private void ensureBookExist(Long bookId){
+    private void ensureBookExists(Long bookId){
         if (bookRepository.findById(bookId).isEmpty()) {
             throw new EntityNotFoundException("Book with id " + bookId + " was not found");
+        }
+    }
+
+    private void ensureUserExists(Long userId){
+        if(userRepository.findById(userId).isEmpty()){
+            throw new EntityNotFoundException("User with id " + userId + "was not found" );
         }
     }
 
