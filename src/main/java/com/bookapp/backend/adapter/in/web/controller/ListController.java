@@ -18,6 +18,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.hateoas.MediaTypes;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -85,6 +86,7 @@ public class ListController {
             @ApiResponse(responseCode = "201", description = "List created successfully"),
             @ApiResponse(responseCode = "400", description = "Invalid request data")
     })
+    @PreAuthorize("#requestDTO.userId == authentication.principal.id")
     @PostMapping
     public ResponseEntity<ListResponseDTO> createList(@Valid @RequestBody ListCreateRequestDTO requestDTO) {
         com.bookapp.backend.domain.model.list.List newList = listWebMapper.toDomain(requestDTO);
@@ -103,6 +105,7 @@ public class ListController {
             @ApiResponse(responseCode = "404", description = "List not found"),
             @ApiResponse(responseCode = "400", description = "Invalid update data")
     })
+    @PreAuthorize("@listSecurity.isListOwner(id, authentication.principal.id)")
     @PutMapping("/{id}")
     public ResponseEntity<ListResponseDTO> updateList(@PathVariable Long id,
                                                       @Valid @RequestBody ListUpdateRequestDTO requestDTO) {
@@ -124,6 +127,7 @@ public class ListController {
             @ApiResponse(responseCode = "204", description = "List deleted successfully"),
             @ApiResponse(responseCode = "404", description = "List not found")
     })
+    @PreAuthorize("@listSecurity.isListOwner(id, authentication.principal.id)")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteList(@PathVariable Long id) {
         listService.getById(id)
