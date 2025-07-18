@@ -8,6 +8,6 @@ import lombok.Setter;
 @Setter
 @Data
 public class AvatarUpdateDto {
-    private Long userId;
-    private Long avatar;
+    private Long avatarId;
+    private String avatar;
 }

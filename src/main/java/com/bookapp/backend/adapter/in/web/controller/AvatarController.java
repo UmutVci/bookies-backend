@@ -13,7 +13,6 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
@@ -22,42 +21,24 @@ import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 @Tag(name = "Avatar", description = "Avatar-related operations")
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/api/avatar")
+@RequestMapping("/api/avatars")
 public class AvatarController {
 
     private final IAvatarService avatarService;
-    private final AvatarWebMapper mapper;
+    private final AvatarWebMapper avatarWebMapper;
 
-    @GetMapping("/{userId}")
-    @Operation(summary = "Get a avatar by user id")
+    @Operation(summary = "Get avatar by ID")
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Avatar found"),
-            @ApiResponse(responseCode = "404", description = "Avatar couldnt found")
-    })
-    public ResponseEntity<AvatarResponseDto> getAvatarById(@PathVariable Long userId) {
-        Avatar avatar = avatarService.getById(userId)
-                .orElseThrow(() -> new EntityNotFoundException("Avatar with id " + userId + " not found"));
-        AvatarResponseDto dto = mapper.toResponseDto(avatar);
-        dto.add(linkTo(methodOn(AvatarController.class).getAvatarById(userId)).withSelfRel());
-        dto.add(linkTo(methodOn(AvatarController.class).updateBook(avatar.getUser().getId(), null)).withRel("update"));
-        return ResponseEntity.ok(dto);
-    }
-    @Operation(summary = "Update an existing book by its ID")
-    @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "Avatar updated successfully"),
-            @ApiResponse(responseCode = "400", description = "Invalid input"),
+            @ApiResponse(responseCode = "200", description = "Avatar found successfully"),
             @ApiResponse(responseCode = "404", description = "Avatar not found")
     })
-    @PreAuthorize("#requestDTO.userId == authentication.principal.id")
-    @PutMapping("/{id}")
-    public ResponseEntity<AvatarResponseDto> updateBook(@PathVariable Long id,
-                                                      @Valid @RequestBody AvatarUpdateDto requestDTO) {
-        Avatar updatedAvatar = mapper.toDomain(requestDTO);
-        Avatar result = avatarService.update(id, updatedAvatar);
-        AvatarResponseDto dto = mapper.toResponseDto(result);
+    @GetMapping("/{id}")
+    public ResponseEntity<AvatarResponseDto> getAvatarById(@PathVariable Long id) {
+        Avatar avatar = avatarService.getById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Avatar with id " + id + " not found"));
 
+        AvatarResponseDto dto = avatarWebMapper.toResponseDto(avatar);
         dto.add(linkTo(methodOn(AvatarController.class).getAvatarById(id)).withSelfRel());
-        dto.add(linkTo(methodOn(AvatarController.class).updateBook(id, null)).withRel("update"));
 
         return ResponseEntity.ok(dto);
     }

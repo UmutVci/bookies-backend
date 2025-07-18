@@ -10,6 +10,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
+import org.springframework.data.domain.PageRequest;
+
 
 import java.util.List;
 import java.util.Optional;
@@ -70,14 +72,24 @@ public class BookRepositoryAdapter implements IBookRepository {
     }
 
     @Override
-    public Page<Book> searchBook(String keyword, Pageable pageable) {
-        return convertToDomainPage(iJpaBookRepository.findByTitleContainingIgnoreCase(keyword, pageable));
+    public Page<Book> searchBooks(String keyword, List<String> genres, List<String> languages, int page, int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        return convertToDomainPage(iJpaBookRepository.searchBooks(keyword, genres, languages, pageable));
     }
 
-    @Override
-    public Page<Book> findByGenreAndLanguage(String genre, String language, Pageable pageable) {
-        return convertToDomainPage(iJpaBookRepository.findByGenreAndLanguage(genre, language, pageable));
-    }
+
+//    //TODO biri burada
+//
+//    @Override
+//    public Page<Book> searchBook(String keyword, Pageable pageable) {
+//        return convertToDomainPage(iJpaBookRepository.findByTitleContainingIgnoreCase(keyword, pageable));
+//    }
+//
+//    //TODO biri burada
+//    @Override
+//    public Page<Book> findByGenreAndLanguage(String genre, String language, Pageable pageable) {
+//        return convertToDomainPage(iJpaBookRepository.findByGenreAndLanguage(genre, language, pageable));
+//    }
 
     @Override
     public long count() {
@@ -100,6 +112,14 @@ public class BookRepositoryAdapter implements IBookRepository {
     @Override
     public List<String> findAllLanguages() {
         return iJpaBookRepository.findAllLanguages();
+    }
+
+    @Override
+    public List<Book> getHighlyRatedBooks() {
+        return iJpaBookRepository.findHighlyRatedBooks()
+                .stream()
+                .map(bookMapper::toDomain)
+                .toList();
     }
 
 }

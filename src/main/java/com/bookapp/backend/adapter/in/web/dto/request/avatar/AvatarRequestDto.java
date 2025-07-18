@@ -8,5 +8,5 @@ import lombok.Setter;
 @Getter
 @Setter
 public class AvatarRequestDto {
-    private Long userId;
+    private Long avatarId;
 }

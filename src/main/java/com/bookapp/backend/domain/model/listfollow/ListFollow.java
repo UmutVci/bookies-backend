@@ -13,7 +13,6 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @Entity
 public class ListFollow {
-
     @EmbeddedId
     private ListFollowId id;
 }
