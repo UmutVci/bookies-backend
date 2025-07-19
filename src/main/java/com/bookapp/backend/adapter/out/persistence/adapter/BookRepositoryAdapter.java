@@ -116,4 +116,12 @@ public class BookRepositoryAdapter implements IBookRepository {
                 .toList();
     }
 
+    @Override
+    public List<Book> getPopularBooksAmongFollowed(Long userId) {
+        return iJpaBookRepository.findPopularBooksAmongFollowed(userId)
+                .stream()
+                .map(bookMapper::toDomain)
+                .toList();
+    }
+
 }

@@ -277,4 +277,24 @@ public class BookController {
 
         return ResponseEntity.ok(responseBook);
     }
+
+    @Operation(summary = "Get popular books amoung followed")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Books fetched successfully")
+    })
+    @GetMapping("/popular/{userId}")
+    public ResponseEntity<List<BookResponseDTO>> getPopularBooksAmongFollowed(@PathVariable("userId") Long userId) {
+        List<Book> books = bookService.getPopularBooksAmongFollowed(userId);
+
+        List<BookResponseDTO> responseBook = books.stream()
+                .map(bookWebMapper::toResponseDto)
+                .peek(dto -> {
+                    dto.add(linkTo(methodOn(BookController.class).getBookById(dto.getId())).withSelfRel());
+                    dto.add(linkTo(methodOn(BookController.class).updateBook(dto.getId(), null)).withRel("update"));
+                    dto.add(linkTo(methodOn(BookController.class).deleteBook(dto.getId())).withRel("delete"));
+                })
+                .collect(Collectors.toList());
+
+        return ResponseEntity.ok(responseBook);
+    }
 }

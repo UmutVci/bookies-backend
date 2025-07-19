@@ -49,5 +49,17 @@ public interface IJpaBookRepository extends IJpaBaseRepository<BookEntity, Long>
     @Query("SELECT b FROM BookEntity b ORDER BY function('RANDOM') LIMIT 12")
     List<BookEntity> findBooksRandomly();
 
+    @Query("""
+    SELECT b
+    FROM BookEntity b
+    JOIN BooksStatusEntity bs ON bs.book = b
+    JOIN FollowerEntity f ON f.followedPerson = bs.user
+    WHERE f.follower.id = :userId
+    GROUP BY b
+    ORDER BY COUNT(bs.id) DESC
+    LIMIT 12
+    """)
+    List<BookEntity> findPopularBooksAmongFollowed(@Param("userId") Long userId);
+
 
 }

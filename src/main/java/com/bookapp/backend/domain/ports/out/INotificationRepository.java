@@ -6,4 +6,5 @@ import java.util.List;
 
 public interface INotificationRepository extends IBaseRepository<Notification, Long> {
     List<Notification> findAllByReceiverId(Long receiverId);
+
 }

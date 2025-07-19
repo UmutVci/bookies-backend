@@ -21,5 +21,6 @@ public interface IBookService extends IBaseService<Book, Long> {
 
     List<Book> getBooksRandomly();
 
+    List<Book> getPopularBooksAmongFollowed(Long userId);
 
 }
