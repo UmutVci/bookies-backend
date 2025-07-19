@@ -1,7 +1,7 @@
 package com.bookapp.WebMapperTests;
 
 import com.bookapp.backend.adapter.in.web.dto.request.list.ListCreateRequestDTO;
-import com.bookapp.backend.adapter.in.web.dto.response.book.BookShortResponseDTO;
+import com.bookapp.backend.adapter.in.web.dto.response.book.BookResponseDTO;
 import com.bookapp.backend.adapter.in.web.dto.response.list.ListResponseDTO;
 import com.bookapp.backend.adapter.in.web.dto.response.list.ListShortResponseDTO;
 import com.bookapp.backend.adapter.in.web.dto.response.user.UserShortResponseDTO;
@@ -13,7 +13,6 @@ import com.bookapp.backend.domain.model.user.User;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.time.LocalDateTime;
 import java.util.Collections;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -68,8 +67,6 @@ class ListWebMapperTest {
         List list = new List();
         list.setId(5L);
         list.setName("Favorites");
-        list.setCreatedAt(LocalDateTime.now());
-        list.setUpdatedAt(LocalDateTime.now());
         list.setUser(user);
         list.setBooksList(Collections.singletonList(book));
 
@@ -77,16 +74,15 @@ class ListWebMapperTest {
 
         assertEquals(5L, dto.getId());
         assertEquals("Favorites", dto.getTitle());
-        assertNotNull(dto.getCreatedAt());
-        assertNotNull(dto.getUpdatedAt());
 
         UserShortResponseDTO owner = dto.getOwner();
+        assertNotNull(owner);
         assertEquals(2L, owner.getId());
         assertEquals("max", owner.getUsername());
 
         assertNotNull(dto.getBooks());
         assertEquals(1, dto.getBooks().size());
-        BookShortResponseDTO bookDto = dto.getBooks().get(0);
+        BookResponseDTO bookDto = dto.getBooks().get(0);
         assertEquals(100L, bookDto.getId());
         assertEquals("Test Book", bookDto.getTitle());
         assertEquals("1234567890", bookDto.getIsbn());

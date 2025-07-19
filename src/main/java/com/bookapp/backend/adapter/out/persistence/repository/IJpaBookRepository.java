@@ -36,5 +36,15 @@ public interface IJpaBookRepository extends IJpaBaseRepository<BookEntity, Long>
     @Query("SELECT distinct(b.language) from BookEntity b")
     List<String> findAllLanguages();
 
+    @Query("""
+    SELECT b
+    FROM BookEntity b
+    LEFT JOIN CommentEntity c ON c.book = b
+    GROUP BY b
+    ORDER BY AVG(c.score) DESC
+    LIMIT 12
+    """)
+    List<BookEntity> findHighlyRatedBooks();
+
 
 }
