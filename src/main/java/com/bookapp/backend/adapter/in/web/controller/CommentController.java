@@ -23,9 +23,6 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.web.bind.annotation.ResponseStatus;
-import org.springframework.http.HttpStatus;
-
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -149,6 +146,7 @@ public class CommentController {
 
         return ResponseEntity.ok(response);
     }
+
     @Operation(summary = "Delete a comment by ID")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "204", description = "Comment deleted successfully"),
@@ -167,6 +165,7 @@ public class CommentController {
         );
         return ResponseEntity.noContent().build();
     }
+
     @Operation(summary = "Get all comments")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Comments retrieved successfully")

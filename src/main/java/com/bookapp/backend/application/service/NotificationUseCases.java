@@ -28,7 +28,7 @@ public class NotificationUseCases implements INotificationService {
 
     @Override
     public List<Notification> getAll() {
-        return notificationRepository.findAll();
+        return notificationRepository.findAll().reversed();
     }
 
     @Override

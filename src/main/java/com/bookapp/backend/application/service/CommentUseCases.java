@@ -25,7 +25,7 @@ public class CommentUseCases implements ICommentService {
 
     @Override
     public List<Comment> getAll() {
-        return commentRepository.findAll();
+        return commentRepository.findAll().reversed();
     }
 
     @Override
@@ -65,18 +65,20 @@ public class CommentUseCases implements ICommentService {
         return commentRepository.update(comment, id);
     }
 
-    private void ensureCommentExist(Long id){
+    private void ensureCommentExist(Long id) {
         if (commentRepository.findById(id).isEmpty()) {
             throw new EntityNotFoundException("Comment with id " + id + " was not found");
         }
     }
-    private void ensureBookExist(Long bookId){
+
+    private void ensureBookExist(Long bookId) {
         if (bookRepository.findById(bookId).isEmpty()) {
             throw new EntityNotFoundException("Book with id " + bookId + " was not found");
         }
     }
-    private void ensureUserExist(Long userId){
-        if (userRepository.findById(userId).isEmpty()){
+
+    private void ensureUserExist(Long userId) {
+        if (userRepository.findById(userId).isEmpty()) {
             throw new EntityNotFoundException("User with id " + userId + " was not found");
         }
     }
@@ -84,6 +86,6 @@ public class CommentUseCases implements ICommentService {
     @Override
     public Page<Comment> getCommentsPaging(int page, int size, Long id) {
         Pageable pageable = PageRequest.of(page, size);
-        return commentRepository.findAllByBookId(id,pageable);
+        return commentRepository.findAllByBookId(id, pageable);
     }
 }
