@@ -100,4 +100,9 @@ public class NotificationUseCases implements INotificationService {
 
         notificationRepository.deleteById(id);
     }
+
+    @Override
+    public Long findCountOfDidntReadNotifications() {
+        return notificationRepository.findCountOfDidntReadNotifications();
+    }
 }

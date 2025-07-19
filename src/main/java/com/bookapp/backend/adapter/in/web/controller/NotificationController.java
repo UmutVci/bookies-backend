@@ -49,6 +49,10 @@ public class NotificationController {
         notificationService.markAsRead(id);
     }
 
+    @GetMapping("/count/unread")
+    public ResponseEntity<Long> getUnreadCount(@AuthenticationPrincipal(expression = "id") Long userId) {
+        return ResponseEntity.ok(notificationService.findCountOfDidntReadNotifications());
+    }
 
     @DeleteMapping("/{id}")
     @PreAuthorize("isAuthenticated()")

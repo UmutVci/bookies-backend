@@ -17,4 +17,6 @@ public interface INotificationService extends IBaseService<Notification, Long> {
     void markAsRead(Long id);
 
     void deleteNotification(Long id, Long userId);
+
+    Long findCountOfDidntReadNotifications();
 }

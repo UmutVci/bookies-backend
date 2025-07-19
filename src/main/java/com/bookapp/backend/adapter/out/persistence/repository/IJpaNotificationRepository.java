@@ -12,4 +12,7 @@ import java.util.List;
 public interface IJpaNotificationRepository extends JpaRepository<NotificationEntity, Long> {
     @Query("select u from NotificationEntity u where u.receiverId = :receiverId")
     List<NotificationEntity> findAllByReceiverId(@Param("receiverId") Long receiverId);
+
+    @Query("select count(n) FROM NotificationEntity n where n.isRead = false")
+    Long findCountOfDidntReadNotifications();
 }

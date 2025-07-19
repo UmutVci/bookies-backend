@@ -159,7 +159,7 @@ public class BookController {
     })
 
 
-    @GetMapping("/search/")
+    @GetMapping("/search")
     public ResponseEntity<CollectionModel<BookResponseDTO>> searchBook(@RequestParam String keyword,
                                                                        @RequestParam(required = false) List<String> genres,
                                                                        @RequestParam(required = false) List<String> languages,

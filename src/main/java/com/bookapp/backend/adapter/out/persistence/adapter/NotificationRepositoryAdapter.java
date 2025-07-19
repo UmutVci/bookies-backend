@@ -57,4 +57,9 @@ public class NotificationRepositoryAdapter implements INotificationRepository {
                 .map(mapper::toDomain)
                 .collect(Collectors.toList());
     }
+
+    @Override
+    public Long findCountOfDidntReadNotifications() {
+        return jpaRepository.findCountOfDidntReadNotifications();
+    }
 }
