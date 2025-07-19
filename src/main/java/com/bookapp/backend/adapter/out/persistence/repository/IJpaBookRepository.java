@@ -46,5 +46,8 @@ public interface IJpaBookRepository extends IJpaBaseRepository<BookEntity, Long>
     """)
     List<BookEntity> findHighlyRatedBooks();
 
+    @Query("SELECT b FROM BookEntity b ORDER BY function('RANDOM') LIMIT 12")
+    List<BookEntity> findBooksRandomly();
+
 
 }

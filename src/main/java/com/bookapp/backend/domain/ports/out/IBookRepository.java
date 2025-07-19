@@ -22,4 +22,6 @@ public interface IBookRepository extends IBaseRepository<Book, Long> {
 
     List<Book> getHighlyRatedBooks();
 
+    List<Book> getBooksRandomly();
+
 }

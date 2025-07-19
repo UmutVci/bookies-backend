@@ -77,20 +77,6 @@ public class BookRepositoryAdapter implements IBookRepository {
         return convertToDomainPage(iJpaBookRepository.searchBooks(keyword, genres, languages, pageable));
     }
 
-
-//    //TODO biri burada
-//
-//    @Override
-//    public Page<Book> searchBook(String keyword, Pageable pageable) {
-//        return convertToDomainPage(iJpaBookRepository.findByTitleContainingIgnoreCase(keyword, pageable));
-//    }
-//
-//    //TODO biri burada
-//    @Override
-//    public Page<Book> findByGenreAndLanguage(String genre, String language, Pageable pageable) {
-//        return convertToDomainPage(iJpaBookRepository.findByGenreAndLanguage(genre, language, pageable));
-//    }
-
     @Override
     public long count() {
         return iJpaBookRepository.count();
@@ -117,6 +103,14 @@ public class BookRepositoryAdapter implements IBookRepository {
     @Override
     public List<Book> getHighlyRatedBooks() {
         return iJpaBookRepository.findHighlyRatedBooks()
+                .stream()
+                .map(bookMapper::toDomain)
+                .toList();
+    }
+
+    @Override
+    public List<Book> getBooksRandomly() {
+        return iJpaBookRepository.findBooksRandomly()
                 .stream()
                 .map(bookMapper::toDomain)
                 .toList();

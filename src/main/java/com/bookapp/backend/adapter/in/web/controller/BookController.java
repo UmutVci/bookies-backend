@@ -238,13 +238,33 @@ public class BookController {
         return bookService.getLanguagesFromAllBooks();
     }
 
-    @Operation(summary = "Get popular books")
+    @Operation(summary = "Get highly rated books")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Books fetched successfully")
     })
-    @GetMapping("/highly-rated-books")
+    @GetMapping("/highly-rated")
     public ResponseEntity<List<BookResponseDTO>> getHighlyRatedBooks() {
         List<Book> books = bookService.getHighlyRatedBooks();
+
+        List<BookResponseDTO> responseBook = books.stream()
+                .map(bookWebMapper::toResponseDto)
+                .peek(dto -> {
+                    dto.add(linkTo(methodOn(BookController.class).getBookById(dto.getId())).withSelfRel());
+                    dto.add(linkTo(methodOn(BookController.class).updateBook(dto.getId(), null)).withRel("update"));
+                    dto.add(linkTo(methodOn(BookController.class).deleteBook(dto.getId())).withRel("delete"));
+                })
+                .collect(Collectors.toList());
+
+        return ResponseEntity.ok(responseBook);
+    }
+
+    @Operation(summary = "Get books randomly")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Books fetched successfully")
+    })
+    @GetMapping("/random")
+    public ResponseEntity<List<BookResponseDTO>> getBooksRandomly() {
+        List<Book> books = bookService.getBooksRandomly();
 
         List<BookResponseDTO> responseBook = books.stream()
                 .map(bookWebMapper::toResponseDto)

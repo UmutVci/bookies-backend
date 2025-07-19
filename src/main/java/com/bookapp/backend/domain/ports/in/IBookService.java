@@ -13,13 +13,13 @@ public interface IBookService extends IBaseService<Book, Long> {
 
     List<Book> getPopularBooks();
 
-//TODO burası da değişti
-//    Page<Book> findByGenreAndLanguage(String genre, String language, int page, int size);
-
     List<String> getGenresFromAllBooks();
 
     List<String> getLanguagesFromAllBooks();
 
     List<Book> getHighlyRatedBooks();
+
+    List<Book> getBooksRandomly();
+
 
 }
