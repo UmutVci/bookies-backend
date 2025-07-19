@@ -7,12 +7,10 @@ import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 
-public interface IBookRepository extends IBaseRepository<Book, Long>{
+public interface IBookRepository extends IBaseRepository<Book, Long> {
     Page<Book> findAll(Pageable pageable);
 
-    Page<Book> searchBook(String keyword, Pageable pageable);
-
-    Page<Book> findByGenreAndLanguage(String genre, String language, Pageable pageable);
+    Page<Book> searchBooks(String title, List<String> genres, List<String> languages, int page, int size);
 
     long count();
 

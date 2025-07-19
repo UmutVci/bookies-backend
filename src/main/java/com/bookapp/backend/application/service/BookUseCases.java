@@ -59,8 +59,7 @@ public class BookUseCases implements IBookService {
 
     @Override
     public Page<Book> searchBook(String keyword, List<String> genres, List<String> languages, int page, int size) {
-        Pageable pageable = PageRequest.of(page, size);
-        return bookRepository.searchBook(keyword, pageable);
+        return bookRepository.searchBooks(keyword, genres, languages, page, size);
     }
 
     @Override
@@ -68,12 +67,12 @@ public class BookUseCases implements IBookService {
         List<Book> sortedBooks = bookRepository.findAll().stream().sorted(mostPopularBooksComparator).toList();
         return sortedBooks;
     }
-
-    @Override
-    public Page<Book> findByGenreAndLanguage(String genre, String language, int page, int size) {
-        Pageable pageable = PageRequest.of(page, size);
-        return bookRepository.findByGenreAndLanguage(genre, language, pageable);
-    }
+// TODO burası da değişti
+//    @Override
+//    public Page<Book> findByGenreAndLanguage(String genre, String language, int page, int size) {
+//        Pageable pageable = PageRequest.of(page, size);
+//        return bookRepository.findByGenreAndLanguage(genre, language, pageable);
+//    }
 
     @Override
     public List<String> getGenresFromAllBooks() {

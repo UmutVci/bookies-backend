@@ -4,8 +4,6 @@ import com.bookapp.backend.adapter.in.web.dto.request.book.*;
 import com.bookapp.backend.adapter.in.web.dto.response.author.AuthorShortResponseDTO;
 import com.bookapp.backend.adapter.in.web.dto.response.book.BookResponseDTO;
 import com.bookapp.backend.adapter.in.web.dto.response.book.BookShortResponseDTO;
-import com.bookapp.backend.adapter.in.web.dto.response.status.StatusShortResponseDTO;
-import com.bookapp.backend.domain.model.book.Author;
 import com.bookapp.backend.domain.model.book.Book;
 import org.springframework.stereotype.Component;
 

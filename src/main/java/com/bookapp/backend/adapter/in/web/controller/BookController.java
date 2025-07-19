@@ -151,12 +151,15 @@ public class BookController {
         );
         return ResponseEntity.noContent().build();
     }
+
     @Operation(summary = "Search books by keyword with pagination")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Books retrieved based on search"),
             @ApiResponse(responseCode = "400", description = "Invalid search parameters")
     })
-    @GetMapping("/search/{keyword}")
+
+
+    @GetMapping("/search/")
     public ResponseEntity<CollectionModel<BookResponseDTO>> searchBook(@RequestParam String keyword,
                                                                        @RequestParam(required = false) List<String> genres,
                                                                        @RequestParam(required = false) List<String> languages,
@@ -192,12 +195,14 @@ public class BookController {
         collectionModel.add(linkTo(methodOn(BookController.class)
                 .searchBook(keyword, genres, languages, 0, size)).withRel("first"));
 
+        int lastPage = bookPage.getTotalPages() > 0 ? bookPage.getTotalPages() - 1 : 0;
         collectionModel.add(linkTo(methodOn(BookController.class)
-                .searchBook(keyword, genres, languages, bookPage.getTotalPages() - 1, size)).withRel("last"));
-
+                .searchBook(keyword, genres, languages, lastPage, size)).withRel("last"));
 
         return ResponseEntity.ok(collectionModel);
     }
+
+
     @Operation(summary = "Get popular books")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Books fetched successfully")
@@ -217,57 +222,19 @@ public class BookController {
 
         return ResponseEntity.ok(responseBook);
     }
+
     @Operation(summary = "Filter all books by language and genre")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Books retrieved successfully")
     })
-    @GetMapping("/filter")
-    public ResponseEntity<CollectionModel<BookResponseDTO>> getAllBooksWithFilter(
-            @RequestParam String genre,
-            @RequestParam String language,
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "12") int size) {
-
-        Page<Book> bookPage = bookService.findByGenreAndLanguage(genre, language, page, size);
-        List<BookResponseDTO> responseList = bookPage.getContent().stream()
-                .map(bookWebMapper::toResponseDto)
-                .peek(dto -> {
-                    dto.add(linkTo(methodOn(BookController.class).getBookById(dto.getId())).withSelfRel());
-                    dto.add(linkTo(methodOn(BookController.class).updateBook(dto.getId(), null)).withRel("update"));
-                    dto.add(linkTo(methodOn(BookController.class).deleteBook(dto.getId())).withRel("delete"));
-                })
-                .collect(Collectors.toList());
-
-        CollectionModel<BookResponseDTO> collectionModel = CollectionModel.of(responseList);
-
-        collectionModel.add(linkTo(methodOn(BookController.class)
-                .getAllBooks(page, size)).withSelfRel());
-
-        if (bookPage.hasPrevious()) {
-            collectionModel.add(linkTo(methodOn(BookController.class)
-                    .getAllBooks(page - 1, size)).withRel("prev"));
-        }
-
-        if (bookPage.hasNext()) {
-            collectionModel.add(linkTo(methodOn(BookController.class)
-                    .getAllBooks(page + 1, size)).withRel("next"));
-        }
-
-        collectionModel.add(linkTo(methodOn(BookController.class)
-                .getAllBooks(0, size)).withRel("first"));
-
-        collectionModel.add(linkTo(methodOn(BookController.class)
-                .getAllBooks(bookPage.getTotalPages() - 1, size)).withRel("last"));
-
-        return ResponseEntity.ok(collectionModel);
-    }
 
     @GetMapping("/genres")
-    public List<String> getGenres(){
+    public List<String> getGenres() {
         return bookService.getGenresFromAllBooks();
     }
+
     @GetMapping("/languages")
-    public List<String> getLanguages(){
+    public List<String> getLanguages() {
         return bookService.getLanguagesFromAllBooks();
     }
 }

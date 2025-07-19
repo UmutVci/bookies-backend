@@ -1,6 +1,7 @@
 package com.bookapp.backend.adapter.out.persistence.repository;
 
 import com.bookapp.backend.adapter.out.persistence.entity.BookEntity;
+import com.bookapp.backend.domain.model.book.Book;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.Query;
@@ -10,13 +11,21 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface IJpaBookRepository extends IJpaBaseRepository<BookEntity, Long>{
+public interface IJpaBookRepository extends IJpaBaseRepository<BookEntity, Long> {
     Page<BookEntity> findAll(Pageable pageable);
 
-    @Query("SELECT b FROM BookEntity b WHERE LOWER(b.title) LIKE LOWER(CONCAT('%', :keyword, '%'))")
-    Page<BookEntity> findByTitleContainingIgnoreCase(@Param("keyword")String title,  Pageable pageable);
-
-    Page<BookEntity> findByGenreAndLanguage(String genre, String language, Pageable pageable);
+    @Query("""
+                SELECT b FROM BookEntity b
+                WHERE (:title IS NULL OR LOWER(b.title) LIKE LOWER(CONCAT('%', :title, '%')))
+                  AND (:genres IS NULL OR b.genre IN :genres)
+                  AND (:languages IS NULL OR b.language IN :languages)
+            """)
+    Page<BookEntity> searchBooks(
+            @Param("title") String title,
+            @Param("genre") List<String> genres,
+            @Param("language") List<String> languages,
+            Pageable pageable
+    );
 
     @Query("SELECT count(b) FROM BookEntity b")
     long count();
