@@ -1,18 +1,19 @@
 package com.bookapp.backend.domain.model.listfollow;
 
-import com.bookapp.backend.domain.model.base.BaseModel;
 import com.bookapp.backend.domain.model.id.ListFollowId;
-import jakarta.persistence.EmbeddedId;
-import jakarta.persistence.Entity;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import com.bookapp.backend.domain.model.list.List;
+import com.bookapp.backend.domain.model.user.User;
+import lombok.*;
 
-@Data
+@Setter
+@Getter
+@ToString(callSuper = true)
 @NoArgsConstructor
 @AllArgsConstructor
-@Entity
+
 public class ListFollow {
-    @EmbeddedId
+
     private ListFollowId id;
+    private List list;
+    private User user;
 }

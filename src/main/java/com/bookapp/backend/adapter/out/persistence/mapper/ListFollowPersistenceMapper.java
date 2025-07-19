@@ -5,19 +5,23 @@ import com.bookapp.backend.adapter.out.persistence.entity.ListFollowEntity;
 import com.bookapp.backend.adapter.out.persistence.entity.UserEntity;
 import com.bookapp.backend.domain.model.id.ListFollowId;
 import com.bookapp.backend.domain.model.listfollow.ListFollow;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 @Component
+@RequiredArgsConstructor
 public class ListFollowPersistenceMapper {
+
+    private final ListPersistenceMapper listMapper;
+    private final UserPersistenceMapper userMapper;
 
     public ListFollow toDomain(ListFollowEntity entity) {
         if (entity == null) return null;
 
         ListFollow domain = new ListFollow();
-        domain.setId(new ListFollowId(
-                entity.getUser().getId(),
-                entity.getList().getId()
-        ));
+        domain.setId(entity.getId());
+        domain.setList(listMapper.toDomain(entity.getList()));
+        domain.setUser(userMapper.toDomain(entity.getUser()));
         return domain;
     }
 

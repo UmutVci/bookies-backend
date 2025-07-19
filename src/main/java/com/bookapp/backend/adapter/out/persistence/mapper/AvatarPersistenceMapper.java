@@ -8,7 +8,6 @@ import org.springframework.stereotype.Component;
 @Component
 @RequiredArgsConstructor
 public class AvatarPersistenceMapper {
-    private final UserPersistenceMapper userPersistenceMapper;
 
     public AvatarEntity toEntity(Avatar avatar){
         AvatarEntity entity = new AvatarEntity();
