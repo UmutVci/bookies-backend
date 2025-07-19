@@ -237,4 +237,24 @@ public class BookController {
     public List<String> getLanguages() {
         return bookService.getLanguagesFromAllBooks();
     }
+
+    @Operation(summary = "Get popular books")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Books fetched successfully")
+    })
+    @GetMapping("/highly-rated-books")
+    public ResponseEntity<List<BookResponseDTO>> getHighlyRatedBooks() {
+        List<Book> books = bookService.getHighlyRatedBooks();
+
+        List<BookResponseDTO> responseBook = books.stream()
+                .map(bookWebMapper::toResponseDto)
+                .peek(dto -> {
+                    dto.add(linkTo(methodOn(BookController.class).getBookById(dto.getId())).withSelfRel());
+                    dto.add(linkTo(methodOn(BookController.class).updateBook(dto.getId(), null)).withRel("update"));
+                    dto.add(linkTo(methodOn(BookController.class).deleteBook(dto.getId())).withRel("delete"));
+                })
+                .collect(Collectors.toList());
+
+        return ResponseEntity.ok(responseBook);
+    }
 }

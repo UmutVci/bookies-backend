@@ -114,4 +114,12 @@ public class BookRepositoryAdapter implements IBookRepository {
         return iJpaBookRepository.findAllLanguages();
     }
 
+    @Override
+    public List<Book> getHighlyRatedBooks() {
+        return iJpaBookRepository.findHighlyRatedBooks()
+                .stream()
+                .map(bookMapper::toDomain)
+                .toList();
+    }
+
 }

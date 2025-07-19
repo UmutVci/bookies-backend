@@ -84,6 +84,11 @@ public class BookUseCases implements IBookService {
         return bookRepository.findAllLanguages();
     }
 
+    @Override
+    public List<Book> getHighlyRatedBooks() {
+        return bookRepository.getHighlyRatedBooks();
+    }
+
     private void ensureBookExists(Long id) {
         if (bookRepository.findById(id).isEmpty()) {
             throw new EntityNotFoundException("Book with id " + id + " was not found");

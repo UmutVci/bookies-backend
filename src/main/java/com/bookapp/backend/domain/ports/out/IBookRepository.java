@@ -20,4 +20,6 @@ public interface IBookRepository extends IBaseRepository<Book, Long> {
 
     List<String> findAllLanguages();
 
+    List<Book> getHighlyRatedBooks();
+
 }

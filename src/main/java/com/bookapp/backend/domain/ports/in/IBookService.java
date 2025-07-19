@@ -20,4 +20,6 @@ public interface IBookService extends IBaseService<Book, Long> {
 
     List<String> getLanguagesFromAllBooks();
 
+    List<Book> getHighlyRatedBooks();
+
 }
