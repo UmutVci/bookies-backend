@@ -4,6 +4,7 @@ import com.bookapp.backend.adapter.in.web.controller.ListFollowController;
 import com.bookapp.backend.adapter.in.web.dto.request.follow.ListFollowCreateRequestDTO;
 import com.bookapp.backend.adapter.in.web.dto.response.follow.ListFollowResponseDTO;
 import com.bookapp.backend.adapter.in.web.mapper.ListFollowWebMapper;
+import com.bookapp.backend.adapter.in.web.mapper.ListWebMapper;
 import com.bookapp.backend.domain.model.id.ListFollowId;
 import com.bookapp.backend.domain.model.listfollow.ListFollow;
 import com.bookapp.backend.domain.ports.in.IListFollowService;
@@ -30,6 +31,9 @@ class ListFollowControllerTest {
     @Mock
     private ListFollowWebMapper listFollowWebMapper;
 
+    @Mock
+    private ListWebMapper listWebMapper;
+
     @BeforeEach
     void setup() {
         MockitoAnnotations.openMocks(this);
@@ -40,7 +44,10 @@ class ListFollowControllerTest {
         Long userId = 1L;
         Long listId = 2L;
         ListFollowId id = new ListFollowId(userId, listId);
-        ListFollow domain = new ListFollow(id);
+
+        ListFollow domain = new ListFollow();
+        domain.setId(id);
+
         ListFollowResponseDTO dto = ListFollowResponseDTO.builder()
                 .userId(userId)
                 .listId(listId)
@@ -55,7 +62,6 @@ class ListFollowControllerTest {
         assertThat(response.getBody()).isNotNull();
         assertThat(response.getBody().getUserId()).isEqualTo(userId);
         assertThat(response.getBody().getListId()).isEqualTo(listId);
-        // HATEOAS links vorhanden?
         assertThat(response.getBody().getLinks()).isNotEmpty();
 
         verify(listFollowService).getById(id);
@@ -81,8 +87,13 @@ class ListFollowControllerTest {
     @Test
     void createListFollow_validRequest_returnsCreatedDtoWithLinks() {
         ListFollowCreateRequestDTO requestDTO = new ListFollowCreateRequestDTO(1L, 2L);
-        ListFollow domainToSave = new ListFollow(new ListFollowId(1L, 2L));
-        ListFollow savedDomain = new ListFollow(new ListFollowId(1L, 2L));
+
+        ListFollow domainToSave = new ListFollow();
+        domainToSave.setId(new ListFollowId(1L, 2L));
+
+        ListFollow savedDomain = new ListFollow();
+        savedDomain.setId(new ListFollowId(1L, 2L));
+
         ListFollowResponseDTO responseDTO = ListFollowResponseDTO.builder()
                 .userId(1L)
                 .listId(2L)
@@ -110,7 +121,9 @@ class ListFollowControllerTest {
         Long userId = 1L;
         Long listId = 2L;
         ListFollowId id = new ListFollowId(userId, listId);
-        ListFollow existing = new ListFollow(id);
+
+        ListFollow existing = new ListFollow();
+        existing.setId(id);
 
         when(listFollowService.getById(id)).thenReturn(Optional.of(existing));
 
@@ -172,7 +185,9 @@ class ListFollowControllerTest {
     void unfollowList_existingFollow_returnsNoContent() {
         ListFollowCreateRequestDTO dto = new ListFollowCreateRequestDTO(1L, 2L);
         ListFollowId id = new ListFollowId(1L, 2L);
-        ListFollow existing = new ListFollow(id);
+
+        ListFollow existing = new ListFollow();
+        existing.setId(id);
 
         when(listFollowService.getById(id)).thenReturn(Optional.of(existing));
 

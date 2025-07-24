@@ -21,28 +21,30 @@ class AvatarWebMapperTest {
     @Test
     void toDomain_shouldMapFieldsCorrectly() {
         AvatarUpdateDto dto = new AvatarUpdateDto();
-        dto.setUserId(42L);
-        dto.setAvatar(5L);
+        dto.setAvatarId(1L);
+        dto.setAvatar("testAvatar"); // String olarak setleniyor
 
         Avatar avatar = mapper.toDomain(dto);
 
         assertThat(avatar).isNotNull();
-        assertThat(avatar.getUserId()).isEqualTo(42L);
-        assertThat(avatar.getAvatar()).isEqualTo(5);
-        assertThat(avatar.getUser()).isNotNull();
-        assertThat(avatar.getUser().getId()).isEqualTo(42L);
+        assertThat(avatar.getId()).isEqualTo(1L);
+        assertThat(avatar.getAvatar()).isEqualTo("testAvatar");
+
+        // Avatar modelinde getUser() ve getUserId() yok, test etmiyoruz
     }
 
     @Test
     void toResponseDto_shouldMapFieldsCorrectly() {
         Avatar avatar = new Avatar();
-        avatar.setUserId(10L);
-        avatar.setAvatar(7L);
+        avatar.setId(2L);
+        avatar.setAvatar("responseAvatar");
 
         AvatarResponseDto dto = mapper.toResponseDto(avatar);
 
         assertThat(dto).isNotNull();
-        assertThat(dto.getUserId()).isEqualTo(10L);
-        assertThat(dto.getAvatar()).isEqualTo(7);
+        assertThat(dto.getId()).isEqualTo(2L);
+        assertThat(dto.getAvatar()).isEqualTo("responseAvatar");
+
+        // AvatarResponseDto'da userId yok, test etmiyoruz
     }
 }

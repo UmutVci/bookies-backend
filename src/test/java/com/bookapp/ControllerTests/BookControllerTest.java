@@ -1,13 +1,19 @@
 package com.bookapp.ControllerTests;
 
-import com.bookapp.backend.application.service.BookUseCases;
+import com.bookapp.backend.adapter.in.web.controller.BookController;
+import com.bookapp.backend.adapter.in.web.dto.request.book.BookCreateRequestDTO;
+import com.bookapp.backend.adapter.in.web.dto.request.book.BookUpdateRequestDTO;
+import com.bookapp.backend.adapter.in.web.dto.response.book.BookResponseDTO;
+import com.bookapp.backend.adapter.in.web.mapper.BookWebMapper;
 import com.bookapp.backend.domain.model.book.Book;
-import com.bookapp.backend.domain.ports.out.IBookRepository;
+import com.bookapp.backend.domain.ports.in.IBookService;
 import jakarta.persistence.EntityNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.*;
 import org.springframework.data.domain.*;
+import org.springframework.hateoas.CollectionModel;
+import org.springframework.http.ResponseEntity;
 
 import java.util.*;
 
@@ -17,12 +23,16 @@ import static org.mockito.Mockito.*;
 class BookControllerTest {
 
     @Mock
-    private IBookRepository bookRepository;
+    private IBookService bookService;
+
+    @Mock
+    private BookWebMapper bookWebMapper;
 
     @InjectMocks
-    private BookUseCases bookUseCases;
+    private BookController bookController;
 
     private Book exampleBook;
+    private BookResponseDTO exampleDto;
 
     @BeforeEach
     void setUp() {
@@ -31,131 +41,146 @@ class BookControllerTest {
         exampleBook = new Book();
         exampleBook.setId(1L);
         exampleBook.setTitle("Example Book");
-        // Falls nötig, weitere Felder setzen
+
+        exampleDto = new BookResponseDTO();
+        exampleDto.setId(1L);
+        exampleDto.setTitle("Example Book");
     }
 
     @Test
-    void testGetAll_ReturnsAllBooks() {
-        List<Book> books = List.of(exampleBook, new Book());
-        when(bookRepository.findAll()).thenReturn(books);
-
-        List<Book> result = bookUseCases.getAll();
-
-        assertEquals(2, result.size());
-        verify(bookRepository, times(1)).findAll();
-    }
-
-    @Test
-    void testGetById_BookExists_ReturnsBook() {
-        when(bookRepository.findById(1L)).thenReturn(Optional.of(exampleBook));
-
-        Optional<Book> result = bookUseCases.getById(1L);
-
-        assertTrue(result.isPresent());
-        assertEquals(exampleBook, result.get());
-        verify(bookRepository, times(1)).findById(1L);
-    }
-
-    @Test
-    void testGetById_BookNotFound_ThrowsException() {
-        when(bookRepository.findById(1L)).thenReturn(Optional.empty());
-
-        EntityNotFoundException thrown = assertThrows(EntityNotFoundException.class, () -> {
-            bookUseCases.getById(1L);
-        });
-
-        assertEquals("Book with id 1 was not found", thrown.getMessage());
-        verify(bookRepository, times(1)).findById(1L);
-    }
-
-    @Test
-    void testCreate_SavesAndReturnsBook() {
-        when(bookRepository.save(exampleBook)).thenReturn(exampleBook);
-
-        Book result = bookUseCases.create(exampleBook);
-
-        assertEquals(exampleBook, result);
-        verify(bookRepository, times(1)).save(exampleBook);
-    }
-
-    @Test
-    void testDelete_BookExists_DeletesBook() {
-        when(bookRepository.findById(1L)).thenReturn(Optional.of(exampleBook));
-        doNothing().when(bookRepository).deleteById(1L);
-
-        bookUseCases.delete(1L);
-
-        verify(bookRepository, times(1)).findById(1L);
-        verify(bookRepository, times(1)).deleteById(1L);
-    }
-
-    @Test
-    void testDelete_BookNotFound_ThrowsException() {
-        when(bookRepository.findById(1L)).thenReturn(Optional.empty());
-
-        EntityNotFoundException thrown = assertThrows(EntityNotFoundException.class, () -> {
-            bookUseCases.delete(1L);
-        });
-
-        assertEquals("Book with id 1 was not found", thrown.getMessage());
-        verify(bookRepository, times(1)).findById(1L);
-        verify(bookRepository, never()).deleteById(anyLong());
-    }
-
-    @Test
-    void testUpdate_BookExists_UpdatesBook() {
-        when(bookRepository.findById(1L)).thenReturn(Optional.of(exampleBook));
-        when(bookRepository.update(exampleBook, 1L)).thenReturn(exampleBook);
-
-        Book result = bookUseCases.update(1L, exampleBook);
-
-        assertEquals(exampleBook, result);
-        verify(bookRepository, times(1)).findById(1L);
-        verify(bookRepository, times(1)).update(exampleBook, 1L);
-    }
-
-    @Test
-    void testUpdate_BookNotFound_ThrowsException() {
-        when(bookRepository.findById(1L)).thenReturn(Optional.empty());
-
-        EntityNotFoundException thrown = assertThrows(EntityNotFoundException.class, () -> {
-            bookUseCases.update(1L, exampleBook);
-        });
-
-        assertEquals("Book with id 1 was not found", thrown.getMessage());
-        verify(bookRepository, times(1)).findById(1L);
-        verify(bookRepository, never()).update(any(Book.class), anyLong());
-    }
-
-    @Test
-    void testGetBooksPaging_ReturnsPage() {
-        Pageable pageable = PageRequest.of(0, 10);
+    void testGetAllBooks_ReturnsPagedBooksWithLinks() {
+        Pageable pageable = PageRequest.of(0, 12);
         Page<Book> bookPage = new PageImpl<>(List.of(exampleBook));
 
-        when(bookRepository.findAll(pageable)).thenReturn(bookPage);
+        when(bookService.getBooksPaging(0, 12)).thenReturn(bookPage);
+        when(bookWebMapper.toResponseDto(exampleBook)).thenReturn(exampleDto);
 
-        Page<Book> result = bookUseCases.getBooksPaging(0, 10);
+        ResponseEntity<CollectionModel<BookResponseDTO>> response = bookController.getAllBooks(0, 12);
 
-        assertEquals(1, result.getContent().size());
-        assertEquals(exampleBook, result.getContent().get(0));
-        verify(bookRepository, times(1)).findAll(pageable);
+        assertEquals(200, response.getStatusCodeValue());
+        CollectionModel<BookResponseDTO> body = response.getBody();
+        assertNotNull(body);
+        assertEquals(1, body.getContent().size());
+        assertTrue(body.getContent().contains(exampleDto));
+
+        verify(bookService, times(1)).getBooksPaging(0, 12);
+        verify(bookWebMapper, times(1)).toResponseDto(exampleBook);
     }
-
 
     @Test
-    void testSearchBook_ReturnsPage() {
-        Pageable pageable = PageRequest.of(0, 5);
-        Page<Book> bookPage = new PageImpl<>(List.of(exampleBook));
+    void testGetBookById_Found_ReturnsBookResponse() {
+        when(bookService.getById(1L)).thenReturn(Optional.of(exampleBook));
+        when(bookWebMapper.toResponseDto(exampleBook)).thenReturn(exampleDto);
 
-        when(bookRepository.searchBook("example", pageable)).thenReturn(bookPage);
+        ResponseEntity<BookResponseDTO> response = bookController.getBookById(1L);
 
-        // Burada parametre olarak boş listeleri veriyoruz
-        Page<Book> result = bookUseCases.searchBook("example", Collections.emptyList(), Collections.emptyList(), 0, 5);
+        assertEquals(200, response.getStatusCodeValue());
+        assertEquals(exampleDto, response.getBody());
 
-        assertEquals(1, result.getContent().size());
-        assertEquals(exampleBook, result.getContent().get(0));
-        verify(bookRepository, times(1)).searchBook("example", pageable);
+        verify(bookService).getById(1L);
+        verify(bookWebMapper).toResponseDto(exampleBook);
     }
 
+    @Test
+    void testGetBookById_NotFound_ThrowsException() {
+        when(bookService.getById(1L)).thenReturn(Optional.empty());
+
+        EntityNotFoundException thrown = assertThrows(EntityNotFoundException.class, () -> {
+            bookController.getBookById(1L);
+        });
+
+        assertTrue(thrown.getMessage().contains("Book with id 1 not found"));
+        verify(bookService).getById(1L);
+        verifyNoInteractions(bookWebMapper);
+    }
+
+    @Test
+    void testCreateBook_ReturnsCreatedBook() {
+        BookCreateRequestDTO createDto = new BookCreateRequestDTO();
+        // set DTO fields if needed
+
+        when(bookWebMapper.toDomain(createDto)).thenReturn(exampleBook);
+        when(bookService.create(exampleBook)).thenReturn(exampleBook);
+        when(bookWebMapper.toResponseDto(exampleBook)).thenReturn(exampleDto);
+
+        ResponseEntity<BookResponseDTO> response = bookController.createBook(createDto);
+
+        assertEquals(201, response.getStatusCodeValue());
+        assertEquals(exampleDto, response.getBody());
+
+        verify(bookWebMapper).toDomain(createDto);
+        verify(bookService).create(exampleBook);
+        verify(bookWebMapper).toResponseDto(exampleBook);
+    }
+
+    @Test
+    void testUpdateBook_BookExists_ReturnsUpdatedBook() {
+        BookUpdateRequestDTO updateDto = new BookUpdateRequestDTO();
+        // set DTO fields if needed
+
+        when(bookWebMapper.toDomain(updateDto)).thenReturn(exampleBook);
+        when(bookService.update(1L, exampleBook)).thenReturn(exampleBook);
+        when(bookWebMapper.toResponseDto(exampleBook)).thenReturn(exampleDto);
+
+        ResponseEntity<BookResponseDTO> response = bookController.updateBook(1L, updateDto);
+
+        assertEquals(200, response.getStatusCodeValue());
+        assertEquals(exampleDto, response.getBody());
+
+        verify(bookWebMapper).toDomain(updateDto);
+        verify(bookService).update(1L, exampleBook);
+        verify(bookWebMapper).toResponseDto(exampleBook);
+    }
+
+    @Test
+    void testDeleteBook_BookExists_DeletesAndReturnsNoContent() {
+        when(bookService.getById(1L)).thenReturn(Optional.of(exampleBook));
+        doNothing().when(bookService).delete(1L);
+
+        ResponseEntity<Void> response = bookController.deleteBook(1L);
+
+        assertEquals(204, response.getStatusCodeValue());
+
+        verify(bookService).getById(1L);
+        verify(bookService).delete(1L);
+    }
+
+    @Test
+    void testDeleteBook_BookNotFound_ThrowsException() {
+        when(bookService.getById(1L)).thenReturn(Optional.empty());
+
+        EntityNotFoundException thrown = assertThrows(EntityNotFoundException.class, () -> {
+            bookController.deleteBook(1L);
+        });
+
+        assertTrue(thrown.getMessage().contains("Book with id 1 not found"));
+
+        verify(bookService).getById(1L);
+        verify(bookService, never()).delete(anyLong());
+    }
+
+    @Test
+    void testSearchBook_ReturnsPagedBooks() {
+        Pageable pageable = PageRequest.of(0, 12);
+        Page<Book> bookPage = new PageImpl<>(List.of(exampleBook));
+        List<String> genres = Collections.emptyList();
+        List<String> languages = Collections.emptyList();
+
+        when(bookService.searchBook("example", genres, languages, 0, 12)).thenReturn(bookPage);
+        when(bookWebMapper.toResponseDto(exampleBook)).thenReturn(exampleDto);
+
+        ResponseEntity<CollectionModel<BookResponseDTO>> response = bookController.searchBook("example", genres, languages, 0, 12);
+
+        assertEquals(200, response.getStatusCodeValue());
+        CollectionModel<BookResponseDTO> body = response.getBody();
+        assertNotNull(body);
+        assertEquals(1, body.getContent().size());
+        assertTrue(body.getContent().contains(exampleDto));
+
+        verify(bookService).searchBook("example", genres, languages, 0, 12);
+        verify(bookWebMapper).toResponseDto(exampleBook);
+    }
+
+    // Diğer endpointler (getPopularBooks, getGenres, getLanguages, getHighlyRatedBooks, getBooksRandomly) benzer şekilde mock ve test edilebilir.
 
 }

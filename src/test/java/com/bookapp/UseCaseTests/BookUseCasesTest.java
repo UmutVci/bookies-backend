@@ -15,7 +15,6 @@ import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
-
 @SpringBootTest
 @DirtiesContext(classMode = DirtiesContext.ClassMode.BEFORE_EACH_TEST_METHOD)
 class BookUseCasesTest {
@@ -30,8 +29,7 @@ class BookUseCasesTest {
 
     @BeforeEach
     void setUp() {
-        // Temiz başlangıç
-        bookRepository.findAll().forEach(book -> bookRepository.deleteById(book.getId()));
+        bookRepository.deleteAll();
 
         sampleBook = new Book(
                 "Test Title",
@@ -64,9 +62,9 @@ class BookUseCasesTest {
     @Test
     void testGetByIdSuccess() {
         Book saved = bookUseCases.create(sampleBook);
-        Optional<Book> found = bookUseCases.getById(saved.getId());
-        assertTrue(found.isPresent());
-        assertEquals("Test Author", found.get().getAuthor());
+        Optional<Book> foundOpt = bookUseCases.getById(saved.getId());
+        assertTrue(foundOpt.isPresent());
+        assertEquals("Test Author", foundOpt.get().getAuthor());
     }
 
     @Test
@@ -104,42 +102,45 @@ class BookUseCasesTest {
         bookUseCases.create(sampleBook);
         bookUseCases.create(new Book("Second Book", "2222222222", "Author 2", "Desc", "", 100, "Pub", 2010, "Genre", "EN"));
 
-        Page<Book> page = bookUseCases.getBooksPaging(0, 1);
+        var page = bookUseCases.getBooksPaging(0, 1);
         assertEquals(1, page.getContent().size());
     }
 
     @Test
     void testSearchBooks() {
         bookUseCases.create(sampleBook);
-        Page<Book> page = bookUseCases.searchBook("Test", List.of(), List.of(), 0, 10); // BOŞ filtrelerle test
+        var page = bookUseCases.searchBook("Test", List.of(), List.of(), 0, 10);
         assertFalse(page.isEmpty());
     }
 
     @Test
     void testGetPopularBooks() {
         bookUseCases.create(sampleBook);
-        List<Book> popularBooks = bookUseCases.getPopularBooks();
+        var popularBooks = bookUseCases.getPopularBooks();
         assertFalse(popularBooks.isEmpty());
     }
 
+    /*
+    // findByGenreAndLanguage metodunuz commentte olduğu için bu testi de yorum satırına alıyorum:
     @Test
     void testFindByGenreAndLanguage() {
         bookUseCases.create(sampleBook);
-        Page<Book> page = bookUseCases.findByGenreAndLanguage("Test Genre", "EN", 0, 10);
+        var page = bookUseCases.findByGenreAndLanguage("Test Genre", "EN", 0, 10);
         assertFalse(page.isEmpty());
     }
+    */
 
     @Test
     void testGetGenresFromAllBooks() {
         bookUseCases.create(sampleBook);
-        List<String> genres = bookUseCases.getGenresFromAllBooks();
+        var genres = bookUseCases.getGenresFromAllBooks();
         assertTrue(genres.contains("Test Genre"));
     }
 
     @Test
     void testGetLanguagesFromAllBooks() {
         bookUseCases.create(sampleBook);
-        List<String> languages = bookUseCases.getLanguagesFromAllBooks();
+        var languages = bookUseCases.getLanguagesFromAllBooks();
         assertTrue(languages.contains("EN"));
     }
 }
