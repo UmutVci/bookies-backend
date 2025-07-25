@@ -14,20 +14,17 @@ class StatusPersistenceMapperTest {
 
     @BeforeEach
     void setUp() {
-        mapper = new StatusPersistenceMapper(null); // UserPersistenceMapper kullanılmıyor artık
+        mapper = new StatusPersistenceMapper(null);
     }
 
     @Test
     void toDomain_shouldMapEntityToDomain() {
-        // Arrange
         StatusEntity entity = new StatusEntity();
         entity.setId(5L);
         entity.setName("Abgebrochen");
 
-        // Act
         Status domain = mapper.toDomain(entity);
 
-        // Assert
         assertNotNull(domain);
         assertEquals(5L, domain.getId());
         assertEquals("Abgebrochen", domain.getStatus());
@@ -35,15 +32,12 @@ class StatusPersistenceMapperTest {
 
     @Test
     void toEntity_shouldMapDomainToEntity() {
-        // Arrange
         Status domain = new Status();
         domain.setId(10L);
         domain.setStatus("Wird gelesen");
 
-        // Act
         StatusEntity entity = mapper.toEntity(domain);
 
-        // Assert
         assertNotNull(entity);
         assertEquals(10L, entity.getId());
         assertEquals("Wird gelesen", entity.getName());

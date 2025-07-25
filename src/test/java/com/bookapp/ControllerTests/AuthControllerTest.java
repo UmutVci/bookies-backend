@@ -41,7 +41,7 @@ class AuthControllerTest {
         // Arrange
         var dto = new UserLoginRequestDTO();
         dto.setUsername("testuser");
-        dto.setPassword("password123");  // falls Passwort nötig ist
+        dto.setPassword("password123");
 
         var user = new User(1L);
         user.setUsername("testuser");
@@ -50,10 +50,9 @@ class AuthControllerTest {
         when(authService.login(user)).thenReturn(user);
         when(jwtService.generateToken(user)).thenReturn("fake-jwt-token");
 
-        // Act
+
         ResponseEntity<UserLoginResponseDTO> response = controller.login(dto);
 
-        // Assert
         assertEquals(200, response.getStatusCodeValue());
         assertNotNull(response.getBody());
 
@@ -62,7 +61,6 @@ class AuthControllerTest {
         assertEquals("testuser", body.getUsername());
         assertEquals("fake-jwt-token", body.getToken());
 
-        // Verify interactions
         verify(userWebLoginMapper).toDomain(dto);
         verify(authService).login(user);
         verify(jwtService).generateToken(user);
@@ -71,7 +69,6 @@ class AuthControllerTest {
     @Test
     @DisplayName("Register creates and returns new user")
     void register_shouldReturnCreatedUser() {
-        // Arrange
         var dto = new UserRegisterRequestDTO();
         dto.setUsername("testuser");
         dto.setPassword("password123");
@@ -87,10 +84,8 @@ class AuthControllerTest {
         when(authService.register(user)).thenReturn(user);
         when(userWebRegisterMapper.toRegisterResponseDto(user)).thenReturn(responseDto);
 
-        // Act
         ResponseEntity<UserRegisterResponseDTO> response = controller.register(dto);
 
-        // Assert
         assertEquals(201, response.getStatusCodeValue());
         assertNotNull(response.getBody());
 
@@ -98,7 +93,6 @@ class AuthControllerTest {
         assertEquals(1L, body.getId());
         assertEquals("testuser", body.getUsername());
 
-        // Verify interactions
         verify(userWebRegisterMapper).toDomain(dto);
         verify(authService).register(user);
         verify(userWebRegisterMapper).toRegisterResponseDto(user);
@@ -107,10 +101,8 @@ class AuthControllerTest {
     @Test
     @DisplayName("Logout returns no content status")
     void logout_shouldReturnNoContent() {
-        // Act
         ResponseEntity<?> response = controller.logout();
 
-        // Assert
         assertEquals(204, response.getStatusCodeValue());
     }
 }

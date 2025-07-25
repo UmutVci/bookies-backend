@@ -36,7 +36,6 @@ public class ListUseCasesTest {
         MockitoAnnotations.openMocks(this);
     }
 
-    // Hilfsmethode, um einen User zu erzeugen
     private User createUser(Long id, String username) {
         User user = new User();
         user.setId(id);

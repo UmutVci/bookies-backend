@@ -96,7 +96,6 @@ public class BookServiceIntegrationTest {
 
         bookService.delete(id);
 
-        // getById() Optional<Book> dönse bile, servis EntityNotFoundException fırlatıyor
         EntityNotFoundException thrown = assertThrows(EntityNotFoundException.class, () -> bookService.getById(id));
         assertTrue(thrown.getMessage().contains("was not found"));
     }

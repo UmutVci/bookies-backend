@@ -97,7 +97,6 @@ class BookControllerTest {
     @Test
     void testCreateBook_ReturnsCreatedBook() {
         BookCreateRequestDTO createDto = new BookCreateRequestDTO();
-        // set DTO fields if needed
 
         when(bookWebMapper.toDomain(createDto)).thenReturn(exampleBook);
         when(bookService.create(exampleBook)).thenReturn(exampleBook);
@@ -116,7 +115,6 @@ class BookControllerTest {
     @Test
     void testUpdateBook_BookExists_ReturnsUpdatedBook() {
         BookUpdateRequestDTO updateDto = new BookUpdateRequestDTO();
-        // set DTO fields if needed
 
         when(bookWebMapper.toDomain(updateDto)).thenReturn(exampleBook);
         when(bookService.update(1L, exampleBook)).thenReturn(exampleBook);
@@ -181,6 +179,5 @@ class BookControllerTest {
         verify(bookWebMapper).toResponseDto(exampleBook);
     }
 
-    // Diğer endpointler (getPopularBooks, getGenres, getLanguages, getHighlyRatedBooks, getBooksRandomly) benzer şekilde mock ve test edilebilir.
 
 }

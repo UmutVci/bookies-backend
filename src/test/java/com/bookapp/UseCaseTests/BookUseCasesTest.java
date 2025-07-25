@@ -8,7 +8,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.data.domain.Page;
 import org.springframework.test.annotation.DirtiesContext;
 
 import java.util.List;
@@ -120,15 +119,6 @@ class BookUseCasesTest {
         assertFalse(popularBooks.isEmpty());
     }
 
-    /*
-    // findByGenreAndLanguage metodunuz commentte olduğu için bu testi de yorum satırına alıyorum:
-    @Test
-    void testFindByGenreAndLanguage() {
-        bookUseCases.create(sampleBook);
-        var page = bookUseCases.findByGenreAndLanguage("Test Genre", "EN", 0, 10);
-        assertFalse(page.isEmpty());
-    }
-    */
 
     @Test
     void testGetGenresFromAllBooks() {

@@ -19,10 +19,8 @@ import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
-import java.time.LocalDate;
 import java.util.List;
 
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -42,7 +40,6 @@ class CommentControllerIntegrationTest {
 
     @BeforeEach
     void setup() throws Exception {
-        // Kullanıcı kaydı
         UserRegisterRequestDTO registerDTO = new UserRegisterRequestDTO();
         registerDTO.setUsername("testuser");
         registerDTO.setEmail("test@example.com");
@@ -53,7 +50,6 @@ class CommentControllerIntegrationTest {
                         .content(objectMapper.writeValueAsString(registerDTO)))
                 .andExpect(status().isCreated());
 
-        // Login yap ve token al
         UserLoginRequestDTO loginDTO = new UserLoginRequestDTO();
         loginDTO.setUsername("testuser");
         loginDTO.setPassword("password123");
@@ -67,11 +63,10 @@ class CommentControllerIntegrationTest {
         String loginResponse = loginResult.getResponse().getContentAsString();
         jwtToken = objectMapper.readTree(loginResponse).get("token").asText();
 
-        // Kitap oluştur
         BookCreateRequestDTO bookDTO = new BookCreateRequestDTO();
         bookDTO.setTitle("Test Book");
         bookDTO.setIsbn("1234567890123");
-        bookDTO.setAuthor("anan"); // Author zaten seed'de varsa
+        bookDTO.setAuthor("anan");
         bookDTO.setDescription("Test book description");
 
         MvcResult bookResult = mockMvc.perform(post("/api/books")
@@ -87,14 +82,12 @@ class CommentControllerIntegrationTest {
 
     @Test
     void shouldCreateAndFetchCommentForBook() throws Exception {
-        // Yorum oluştur
         CommentCreateRequestDTO commentDTO = new CommentCreateRequestDTO();
         commentDTO.setBookId(bookId);
         commentDTO.setComment("Harika kitap!");
         User mockUser = new User();
         mockUser.setId(1L);
         mockUser.setUsername("testuser");
-// diğer alanları da istersen set et
 
         Authentication auth = new UsernamePasswordAuthenticationToken(
                 mockUser, null, List.of(new SimpleGrantedAuthority("ROLE_USER"))

@@ -30,7 +30,6 @@ class CommentPersistenceMapperTest {
 
     @Test
     void toDomain_shouldMapEntityToDomain() {
-        // Arrange
         CommentEntity entity = new CommentEntity();
         entity.setId(1L);
 
@@ -48,10 +47,8 @@ class CommentPersistenceMapperTest {
         when(userMapper.toDomain(userEntity)).thenReturn(user);
         when(bookMapper.toDomain(bookEntity)).thenReturn(book);
 
-        // Act
         Comment domain = mapper.toDomain(entity);
 
-        // Assert
         assertNotNull(domain);
         assertEquals(1L, domain.getId());
         assertEquals(user, domain.getUser());
@@ -62,7 +59,6 @@ class CommentPersistenceMapperTest {
 
     @Test
     void toEntity_shouldMapDomainToEntity() {
-        // Arrange
         User user = new User(2L);
         Book book = new Book(3L);
         Comment domain = new Comment(1L, user, book, 9, "Sehr spannend!");
@@ -73,10 +69,8 @@ class CommentPersistenceMapperTest {
         when(userMapper.toEntity(user)).thenReturn(userEntity);
         when(bookMapper.toEntity(book)).thenReturn(bookEntity);
 
-        // Act
         CommentEntity entity = mapper.toEntity(domain);
 
-        // Assert
         assertNotNull(entity);
         assertEquals(1L, entity.getId());
         assertEquals(userEntity, entity.getUser());

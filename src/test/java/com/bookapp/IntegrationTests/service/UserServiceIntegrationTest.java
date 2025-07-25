@@ -1,6 +1,5 @@
 package com.bookapp.IntegrationTests.service;
 
-import com.bookapp.backend.adapter.out.persistence.mapper.UserPersistenceMapper;
 import com.bookapp.backend.adapter.out.persistence.repository.IJpaUserRepository;
 import com.bookapp.backend.domain.model.base.NonNegativeInteger;
 import com.bookapp.backend.domain.model.user.User;
@@ -24,8 +23,6 @@ public class UserServiceIntegrationTest {
     @Autowired
     private IUserService userService;
 
-    @Autowired
-    private UserPersistenceMapper persistenceMapper;
 
     @Autowired
     private IJpaUserRepository userRepository;
@@ -40,7 +37,7 @@ public class UserServiceIntegrationTest {
         User user = User.builder()
                 .username("john")
                 .email("john@example.com")
-                .password("pass123")  // password encoding service katmanında yapılmalı test için ham halini ver
+                .password("pass123")
                 .followersCount(new NonNegativeInteger(0))
                 .followingCount(new NonNegativeInteger(0))
                 .build();

@@ -5,9 +5,7 @@ import com.bookapp.backend.adapter.in.web.dto.request.avatar.AvatarUpdateDto;
 import com.bookapp.backend.adapter.in.web.dto.response.avatar.AvatarResponseDto;
 import com.bookapp.backend.adapter.in.web.mapper.AvatarWebMapper;
 import com.bookapp.backend.domain.model.user.Avatar;
-import com.bookapp.backend.domain.model.user.User;
 import com.bookapp.backend.domain.ports.in.IAvatarService;
-import jakarta.persistence.EntityNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.MediaType;
@@ -46,7 +44,6 @@ class AvatarControllerTest {
         Long avatarId = 1L;
         Avatar avatar = new Avatar();
         avatar.setId(avatarId);
-        // user ve userId yok modelde, test etmiyoruz
 
         AvatarResponseDto responseDto = new AvatarResponseDto();
         responseDto.setId(avatarId);

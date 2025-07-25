@@ -32,9 +32,9 @@ class UserWebRegisterMapperTest {
 
         assertEquals("newUser", user.getUsername());
         assertEquals("user@example.com", user.getEmail());
-        assertNotEquals("plainPassword", user.getPassword()); // Passwort muss verschlüsselt sein
+        assertNotEquals("plainPassword", user.getPassword());
         assertTrue(passwordEncoder.matches("plainPassword", user.getPassword()));
-        assertNull(user.getBirthdayDate()); // wie im Mapper gesetzt
+        assertNull(user.getBirthdayDate());
     }
 
     @Test

@@ -21,7 +21,6 @@ class UserPersistenceMapperTest {
 
     @Test
     void toDomain_shouldMapEntityToDomain() {
-        // Arrange
         UserEntity entity = new UserEntity();
         entity.setId(1L);
         entity.setUsername("testuser");
@@ -31,10 +30,8 @@ class UserPersistenceMapperTest {
         entity.setFollowersCount(5);
         entity.setFollowedPersonCount(3);
 
-        // Act
         User user = mapper.toDomain(entity);
 
-        // Assert
         assertNotNull(user);
         assertEquals(1L, user.getId());
         assertEquals("testuser", user.getUsername());
@@ -47,7 +44,6 @@ class UserPersistenceMapperTest {
 
     @Test
     void toEntity_shouldMapDomainToEntity() {
-        // Arrange
         User user = new User(
                 1L,
                 "testuser",
@@ -58,10 +54,8 @@ class UserPersistenceMapperTest {
                 new com.bookapp.backend.domain.model.base.NonNegativeInteger(3)
         );
 
-        // Act
         UserEntity entity = mapper.toEntity(user);
 
-        // Assert
         assertNotNull(entity);
         assertEquals(1L, entity.getId());
         assertEquals("testuser", entity.getUsername());

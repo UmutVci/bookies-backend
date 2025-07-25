@@ -54,7 +54,6 @@ class NotificationControllerTest {
         assertThat(result).isNotNull();
         assertThat(result.getContent()).hasSize(2).containsExactly(dto1, dto2);
 
-        // Prüfen, ob HATEOAS Links gesetzt sind (mindestens Self-Link pro DTO)
         dto1.getLinks().forEach(link -> assertThat(link.getRel().value()).isEqualTo("self"));
         dto2.getLinks().forEach(link -> assertThat(link.getRel().value()).isEqualTo("self"));
 

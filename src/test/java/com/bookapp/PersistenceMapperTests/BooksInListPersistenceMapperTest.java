@@ -34,7 +34,6 @@ class BooksInListPersistenceMapperTest {
 
     @Test
     void testToDomain() {
-        // Arrange
         BookEntity bookEntity = new BookEntity();
         bookEntity.setId(1L);
 
@@ -72,10 +71,8 @@ class BooksInListPersistenceMapperTest {
         when(bookMapper.toDomain(bookEntity)).thenReturn(book);
         when(listMapper.toDomain(listEntity)).thenReturn(list);
 
-        // Act
         BooksInList domain = mapper.toDomain(entity);
 
-        // Assert
         assertNotNull(domain);
 
         assertEquals(book, domain.getBook());
@@ -84,7 +81,6 @@ class BooksInListPersistenceMapperTest {
 
     @Test
     void testToEntity() {
-        // Arrange
         Book book = new Book(
                 "Title",
                 "ISBN12345",
@@ -119,10 +115,8 @@ class BooksInListPersistenceMapperTest {
         when(bookMapper.toEntity(book)).thenReturn(bookEntity);
         when(listMapper.toEntity(list)).thenReturn(listEntity);
 
-        // Act
         BooksInListEntity entity = mapper.toEntity(domain);
 
-        // Assert
         assertNotNull(entity);
         assertEquals(bookEntity, entity.getBook());
         assertEquals(listEntity, entity.getList());

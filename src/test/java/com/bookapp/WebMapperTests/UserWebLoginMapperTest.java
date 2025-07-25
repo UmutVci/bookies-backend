@@ -28,7 +28,7 @@ class UserWebLoginMapperTest {
 
         assertNotNull(user);
         assertEquals("testuser", user.getUsername());
-        assertEquals("secret", user.getPassword()); // hier ist es unverschlüsselt
+        assertEquals("secret", user.getPassword());
     }
 
     @Test

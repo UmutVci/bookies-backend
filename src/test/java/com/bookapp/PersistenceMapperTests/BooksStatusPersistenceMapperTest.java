@@ -36,7 +36,6 @@ class BooksStatusPersistenceMapperTest {
 
     @Test
     void toEntity_shouldMapDomainToEntity() {
-        // Arrange
         User user = new User(2L);
         Book book = new Book(3L);
         Status status = new Status(4L,"Status Name",new User(1L));
@@ -51,10 +50,8 @@ class BooksStatusPersistenceMapperTest {
         when(bookMapper.toEntity(book)).thenReturn(bookEntity);
         when(statusMapper.toEntity(status)).thenReturn(statusEntity);
 
-        // Act
         BooksStatusEntity entity = mapper.toEntity(domain);
 
-        // Assert
         assertNotNull(entity);
         assertEquals(userEntity, entity.getUser());
         assertEquals(bookEntity, entity.getBook());

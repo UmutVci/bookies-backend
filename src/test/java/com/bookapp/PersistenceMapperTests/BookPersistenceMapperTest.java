@@ -19,7 +19,6 @@ class BookPersistenceMapperTest {
 
     @Test
     void testToDomain() {
-        // Arrange
         BookEntity entity = new BookEntity();
         entity.setId(1L);
         entity.setTitle("Test Title");
@@ -33,10 +32,8 @@ class BookPersistenceMapperTest {
         entity.setGenre("Thriller");
         entity.setLanguage("en");
 
-        // Act
         Book book = mapper.toDomain(entity);
 
-        // Assert
         assertNotNull(book);
         assertEquals(1L, book.getId());
         assertEquals("Test Title", book.getTitle());
@@ -53,7 +50,6 @@ class BookPersistenceMapperTest {
 
     @Test
     void testToEntity() {
-        // Arrange
         Book book = new Book();
         book.setId(2L);
         book.setTitle("Domain Title");
@@ -67,10 +63,8 @@ class BookPersistenceMapperTest {
         book.setGenre("Science Fiction");
         book.setLanguage("de");
 
-        // Act
         BookEntity entity = mapper.toEntity(book);
 
-        // Assert
         assertNotNull(entity);
         assertEquals(2L, entity.getId());
         assertEquals("Domain Title", entity.getTitle());

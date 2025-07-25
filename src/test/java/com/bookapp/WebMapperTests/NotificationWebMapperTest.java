@@ -15,7 +15,6 @@ class NotificationWebMapperTest {
     void toResponseDTO_shouldMapAllFields() {
         Notification notification = new Notification(1L, 2L, NotificationType.FOLLOW_USER, "targetId", true);
         notification.setId(99L);
-        // ggf. createdAt/updatedAt setzen, wenn nötig
 
         NotificationResponseDTO dto = mapper.toResponseDTO(notification);
 

@@ -25,7 +25,6 @@ class ListPersistenceMapperTest {
 
     @Test
     void toDomain_shouldMapEntityToDomain() {
-        // Arrange
         ListEntity entity = new ListEntity();
         UserEntity userEntity = new UserEntity();
         userEntity.setId(1L);
@@ -36,10 +35,8 @@ class ListPersistenceMapperTest {
         User user = new User(1L);
         when(userMapper.toDomain(userEntity)).thenReturn(user);
 
-        // Act
         List domain = mapper.toDomain(entity);
 
-        // Assert
         assertNotNull(domain);
         assertEquals(10L, domain.getId());
         assertEquals(user, domain.getUser());
@@ -48,17 +45,14 @@ class ListPersistenceMapperTest {
 
     @Test
     void toEntity_shouldMapDomainToEntity() {
-        // Arrange
         User user = new User(1L);
         List domain = new List(10L, user, "Leseliste");
 
         UserEntity userEntity = new UserEntity();
         when(userMapper.toEntity(user)).thenReturn(userEntity);
 
-        // Act
         ListEntity entity = mapper.toEntity(domain);
 
-        // Assert
         assertNotNull(entity);
         assertEquals(10L, entity.getId());
         assertEquals(userEntity, entity.getUser());

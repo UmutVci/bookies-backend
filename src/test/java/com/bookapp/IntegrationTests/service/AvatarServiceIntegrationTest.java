@@ -20,10 +20,9 @@ public class AvatarServiceIntegrationTest {
 
     @Test
     public void testCreateAndGetById() {
-        // Yeni avatar oluştur
+
         Avatar avatar = new Avatar();
-        // ID otomatik atanmalı, manuel atama genelde gerekmez, eğer gerekiyorsa Long değer ver
-        // avatar.setId(1L); // genelde testlerde set edilmez, otomatik olur
+
 
         avatar.setAvatar("http://example.com/avatar.png");  // avatar URL
 
@@ -31,7 +30,6 @@ public class AvatarServiceIntegrationTest {
         assertThat(createdAvatar).isNotNull();
         assertThat(createdAvatar.getId()).isNotNull();  // ID otomatik atanmış mı kontrolü
 
-        // Kaydedilen avatar'ı getById ile bul
         Optional<Avatar> found = avatarService.getById(createdAvatar.getId());
         assertThat(found).isPresent();
         assertThat(found.get().getAvatar()).isEqualTo("http://example.com/avatar.png");

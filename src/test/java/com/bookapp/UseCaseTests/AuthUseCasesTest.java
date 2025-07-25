@@ -41,7 +41,6 @@ class AuthUseCasesTest {
         user.setPassword("encodedPassword");
     }
 
-    // ---- REGISTER TESTS ----
 
     @Test
     void testRegisterSuccess() {
@@ -72,7 +71,6 @@ class AuthUseCasesTest {
         verify(userRepository, never()).save(any());
     }
 
-    // ---- LOGIN TESTS ----
 
     @Test
     void testLoginSuccess() {

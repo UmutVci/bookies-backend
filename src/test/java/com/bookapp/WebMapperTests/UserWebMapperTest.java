@@ -35,7 +35,7 @@ class UserWebMapperTest {
         User user = mapper.toDomain(dto);
 
         assertEquals("testuser", user.getUsername());
-        assertNotEquals("mysecret", user.getPassword()); // Passwort muss verschlüsselt sein
+        assertNotEquals("mysecret", user.getPassword());
         assertTrue(passwordEncoder.matches("mysecret", user.getPassword()));
     }
 

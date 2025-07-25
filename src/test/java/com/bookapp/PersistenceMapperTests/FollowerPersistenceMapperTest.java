@@ -6,7 +6,6 @@ import com.bookapp.backend.adapter.out.persistence.mapper.FollowerPersistenceMap
 import com.bookapp.backend.adapter.out.persistence.mapper.UserPersistenceMapper;
 import com.bookapp.backend.domain.model.follower.Follower;
 import com.bookapp.backend.domain.model.user.User;
-import com.bookapp.backend.domain.model.id.FollowerId;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -26,7 +25,6 @@ class FollowerPersistenceMapperTest {
 
     @Test
     void toDomain_shouldMapEntityToDomain() {
-        // Arrange
         FollowerEntity entity = new FollowerEntity();
         UserEntity followerEntity = new UserEntity();
         UserEntity followedEntity = new UserEntity();
@@ -43,10 +41,8 @@ class FollowerPersistenceMapperTest {
         when(userMapper.toDomain(followerEntity)).thenReturn(follower);
         when(userMapper.toDomain(followedEntity)).thenReturn(followed);
 
-        // Act
         Follower domain = mapper.toDomain(entity);
 
-        // Assert
         assertNotNull(domain);
         assertEquals(1L, domain.getId()); // basiert auf followerId
         assertEquals(follower, domain.getFollower());
@@ -55,7 +51,6 @@ class FollowerPersistenceMapperTest {
 
     @Test
     void toEntity_shouldMapDomainToEntity() {
-        // Arrange
         User follower = new User(1L);
         User followed = new User(2L);
         Follower domain = new Follower(1L, follower, followed);
@@ -66,10 +61,8 @@ class FollowerPersistenceMapperTest {
         when(userMapper.toEntity(follower)).thenReturn(followerEntity);
         when(userMapper.toEntity(followed)).thenReturn(followedEntity);
 
-        // Act
         FollowerEntity entity = mapper.toEntity(domain);
 
-        // Assert
         assertNotNull(entity);
         assertEquals(followerEntity, entity.getFollower());
         assertEquals(followedEntity, entity.getFollowedPerson());

@@ -47,7 +47,6 @@ class LikedBookControllerTest {
 
         Book book = new Book(2L, "Title", "ISBN", "Author", null, null, null, null, null, null, null);
 
-        // Hier: LikedBook mit gültiger Long ID (z.B. 1L) erzeugen
         LikedBook likedBook = new LikedBook(1L, user, book);
 
         when(service.getById(id)).thenReturn(Optional.of(likedBook));
@@ -91,7 +90,6 @@ class LikedBookControllerTest {
     void testDeleteLikedBook_Success() {
         LikedBookId id = new LikedBookId(1L, 2L);
 
-        // LikedBook mit gültiger ID erstellen, nicht null
         LikedBook likedBook = new LikedBook(1L, new User(1L), new Book());
 
         when(service.getById(id)).thenReturn(Optional.of(likedBook));

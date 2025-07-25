@@ -17,13 +17,13 @@ import static org.mockito.Mockito.*;
 class AvatarUseCasesTest {
 
     private IAvatarRepository avatarRepository;
-    private IUserRepository userRepository; // var ama kullanılmıyor
+    private IUserRepository userRepository;
     private AvatarUseCases avatarUseCases;
 
     @BeforeEach
     void setUp() {
         avatarRepository = mock(IAvatarRepository.class);
-        userRepository = mock(IUserRepository.class); // kullanmadığın için mocklamak zorunda değilsin
+        userRepository = mock(IUserRepository.class);
         avatarUseCases = new AvatarUseCases(avatarRepository, userRepository);
     }
 
@@ -63,7 +63,6 @@ class AvatarUseCasesTest {
 
     @Test
     void delete_shouldCallDelete_whenAvatarExists() {
-        // Sınıfın delete metodu kontrol yapmıyor, direkt çağırıyor.
         doNothing().when(avatarRepository).deleteById(1L);
 
         avatarUseCases.delete(1L);

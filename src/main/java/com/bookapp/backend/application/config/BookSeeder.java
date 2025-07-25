@@ -7,12 +7,14 @@ import com.bookapp.backend.domain.ports.out.IBookRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
 
 @Component
 @RequiredArgsConstructor
+@Profile("!test")
 public class BookSeeder implements ApplicationRunner {
 
     private final IBookRepository bookRepository;

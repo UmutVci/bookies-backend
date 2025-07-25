@@ -22,7 +22,6 @@ class JwtUseCasesTest {
 
     @Test
     void testGenerateAndParseToken() {
-        // Arrange
         User user = new User();
         user.setId(42L);
         user.setUsername("testuser");
@@ -30,15 +29,13 @@ class JwtUseCasesTest {
         user.setPassword("password");
         user.setBirthdayDate(LocalDate.of(1990, 1, 1));
 
-        // Act
         String token = jwtUseCases.generateToken(user);
         assertNotNull(token, "Token should not be null");
 
         Claims claims = jwtUseCases.parseToken(token);
         assertNotNull(claims, "Claims should not be null");
 
-        // Assert
-        // Im Code ist Subject = username, "userId" = id
+
         assertEquals(user.getUsername(), claims.getSubject(), "Subject (username) mismatch");
         assertEquals(user.getId().intValue(), claims.get("userId", Integer.class), "User ID mismatch");
 

@@ -22,7 +22,7 @@ class AvatarWebMapperTest {
     void toDomain_shouldMapFieldsCorrectly() {
         AvatarUpdateDto dto = new AvatarUpdateDto();
         dto.setAvatarId(1L);
-        dto.setAvatar("testAvatar"); // String olarak setleniyor
+        dto.setAvatar("testAvatar");
 
         Avatar avatar = mapper.toDomain(dto);
 
@@ -30,7 +30,6 @@ class AvatarWebMapperTest {
         assertThat(avatar.getId()).isEqualTo(1L);
         assertThat(avatar.getAvatar()).isEqualTo("testAvatar");
 
-        // Avatar modelinde getUser() ve getUserId() yok, test etmiyoruz
     }
 
     @Test
@@ -45,6 +44,5 @@ class AvatarWebMapperTest {
         assertThat(dto.getId()).isEqualTo(2L);
         assertThat(dto.getAvatar()).isEqualTo("responseAvatar");
 
-        // AvatarResponseDto'da userId yok, test etmiyoruz
     }
 }

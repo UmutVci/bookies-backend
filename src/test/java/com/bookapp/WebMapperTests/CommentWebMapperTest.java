@@ -20,17 +20,14 @@ public class CommentWebMapperTest {
 
     @Test
     void toDomain_fromCreateRequest_shouldMapCorrectly() {
-        // given
         CommentCreateRequestDTO dto = new CommentCreateRequestDTO();
         dto.setUserId(1L);
         dto.setBookId(2L);
         dto.setScore(9);
         dto.setComment("Nice Buch");
 
-        // when
         Comment comment = mapper.toDomain(dto);
 
-        // then
         assertThat(comment.getUser().getId()).isEqualTo(1L);
         assertThat(comment.getBook().getId()).isEqualTo(2L);
         assertThat(comment.getScore()).isEqualTo(9);
@@ -39,22 +36,18 @@ public class CommentWebMapperTest {
 
     @Test
     void toDomain_fromUpdateRequest_shouldMapCorrectly() {
-        // given
         CommentUpdateRequestDTO dto = new CommentUpdateRequestDTO();
         dto.setScore(6);
         dto.setComment("Geändert");
 
-        // when
         Comment comment = mapper.toDomain(dto);
 
-        // then
         assertThat(comment.getScore()).isEqualTo(6);
         assertThat(comment.getComment()).isEqualTo("Geändert");
     }
 
     @Test
     void toResponseDto_shouldMapCorrectly() {
-        // given
         User user = new User(1L);
         user.setUsername("max");
 
@@ -69,10 +62,8 @@ public class CommentWebMapperTest {
         comment.setUser(user);
         comment.setBook(book);
 
-        // when
         CommentResponseDTO dto = mapper.toResponseDto(comment);
 
-        // then
         assertThat(dto.getId()).isEqualTo(10L);
         assertThat(dto.getContent()).isEqualTo("Cool");
         assertThat(dto.getCreatedAt()).isEqualTo(LocalDateTime.of(2024, 6, 1, 12, 0));

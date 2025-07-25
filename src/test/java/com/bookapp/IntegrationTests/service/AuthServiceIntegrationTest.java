@@ -16,7 +16,7 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
-@ActiveProfiles("test") // TEST PROFİLİ EKLENDİ
+@ActiveProfiles("test")
 @Transactional
 class AuthServiceIntegrationTest {
 
@@ -31,7 +31,7 @@ class AuthServiceIntegrationTest {
 
     @BeforeEach
     void setUp() {
-        userRepository.deleteAll(); // Temiz başlangıç
+        userRepository.deleteAll();
     }
 
     @Test
@@ -39,7 +39,7 @@ class AuthServiceIntegrationTest {
         User user = new User();
         user.setUsername("newuser");
         user.setEmail("newuser@example.com");
-        user.setPassword(passwordEncoder.encode("securepass"));  // encode edilmiş şifre
+        user.setPassword(passwordEncoder.encode("securepass"));
 
         User registered = authService.register(user);
 
@@ -54,7 +54,6 @@ class AuthServiceIntegrationTest {
 
     @Test
     void shouldLoginUserSuccessfully() {
-        // Önce kayıt (register metodu password encoder kullanıyor)
         User user = new User();
         user.setUsername("loginuser");
         user.setEmail("loginuser@example.com");
@@ -62,7 +61,6 @@ class AuthServiceIntegrationTest {
 
         authService.register(user);
 
-        // Giriş yaparken aynı plain passwordu kullan
         User loginAttempt = new User();
         loginAttempt.setUsername("loginuser");
         loginAttempt.setPassword("mypassword");  // plain password
