@@ -42,7 +42,7 @@ public class BooksStatusController {
             @ApiResponse(responseCode = "400", description = "Invalid request data")
     })
     @PreAuthorize("#requestDTO.userId == authentication.principal.id")
-    @PostMapping("/read-list/")
+    @PostMapping("/read-list")
     public ResponseEntity<Void> addBookToReadList(@Valid @RequestBody BooksStatusRequestDTO requestDTO) {
         requestDTO.setStatusId(2L);
         var entity = booksStatusWebMapper.toDomain(requestDTO);
