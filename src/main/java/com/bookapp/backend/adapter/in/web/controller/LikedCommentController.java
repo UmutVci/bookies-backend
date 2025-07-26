@@ -75,9 +75,9 @@ public class LikedCommentController {
             @ApiResponse(responseCode = "204", description = "Like removed successfully"),
             @ApiResponse(responseCode = "400", description = "Invalid user or comment ID")
     })
-    @PreAuthorize("@commentLikeSecurity.isCommentLikeOwner(commentId, authentication.principal.id)")
+    @PreAuthorize("@commentLikeSecurity.isCommentLikeOwner(#commentId, authentication.principal.id)")
     @DeleteMapping("/user/{userId}/comment/{commentId}")
-    public ResponseEntity<Void> unlike(@PathVariable Long userId, @PathVariable Long commentId) {
+    public ResponseEntity<Void> unlike(@PathVariable Long userId, @PathVariable("commentId") Long commentId) {
         service.delete(new LikedCommentId(userId, commentId));
         return ResponseEntity.noContent().build();
     }
