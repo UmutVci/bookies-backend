@@ -124,9 +124,4 @@ public class BookRepositoryAdapter implements IBookRepository {
                 .toList();
     }
 
-    @Override
-    public void deleteAll() {
-
-    }
-
 }
