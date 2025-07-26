@@ -1,4 +1,4 @@
-package com.bookapp.IntegrationTests;
+package com.bookapp.IntegrationTests.controller;
 
 import com.bookapp.backend.adapter.in.web.dto.request.user.UserLoginRequestDTO;
 import com.bookapp.backend.adapter.in.web.dto.request.book.BookCreateRequestDTO;
