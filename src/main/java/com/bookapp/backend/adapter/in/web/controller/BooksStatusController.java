@@ -44,7 +44,7 @@ public class BooksStatusController {
     @PreAuthorize("#requestDTO.userId == authentication.principal.id")
     @PostMapping("/read-list/")
     public ResponseEntity<Void> addBookToReadList(@Valid @RequestBody BooksStatusRequestDTO requestDTO) {
-        requestDTO.setStatusId(1L);
+        requestDTO.setStatusId(2L);
         var entity = booksStatusWebMapper.toDomain(requestDTO);
         booksService.create(entity);
         return ResponseEntity.status(HttpStatus.CREATED).build();
@@ -57,7 +57,7 @@ public class BooksStatusController {
     @PreAuthorize("#requestDTO.userId == authentication.principal.id")
     @PostMapping("/read")
     public ResponseEntity<Void> addBookToReadBooks(@Valid @RequestBody BooksStatusRequestDTO requestDTO) {
-        requestDTO.setStatusId(2L);
+        requestDTO.setStatusId(1L);
         var entity = booksStatusWebMapper.toDomain(requestDTO);
         booksService.create(entity);
         return ResponseEntity.status(HttpStatus.CREATED).build();

@@ -61,8 +61,8 @@ public class BookApiService {
                     book.setPublisher(volumeInfo.path("publisher").asText(null));
 
                     // Description
-                    String shortDesc = volumeInfo.path("description").toString().length() > 255 ?
-                            volumeInfo.path("description").toString().substring(0, 255)
+                    String shortDesc = volumeInfo.path("description").toString().length() > 10000 ?
+                            volumeInfo.path("description").toString().substring(0, 10000)
                             : volumeInfo.path("description").toString();
                     book.setDescription(shortDesc);
 
