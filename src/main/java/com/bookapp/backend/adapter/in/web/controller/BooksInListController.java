@@ -44,6 +44,7 @@ public class BooksInListController {
             @ApiResponse(responseCode = "201", description = "Book added to list successfully"),
             @ApiResponse(responseCode = "400", description = "Invalid request data")
     })
+    @PreAuthorize("@listSecurity.isListOwner(#requestDTO.listId, authentication.principal.id)")
     @PostMapping
     public ResponseEntity<Void> addBookToList(@Valid @RequestBody BooksInListRequestDTO requestDTO) {
         var entity = booksInListWebMapper.toDomain(requestDTO);
@@ -57,7 +58,7 @@ public class BooksInListController {
             @ApiResponse(responseCode = "400", description = "Invalid request data"),
             @ApiResponse(responseCode = "404", description = "Entry not found")
     })
-    @PreAuthorize("@listSecurity.isListOwner(@listUseCases.getById(#requestDTO.listId).get().user.id, authentication.principal.id)")
+    @PreAuthorize("@listSecurity.isListOwner(#requestDTO.listId, authentication.principal.id)")
     @DeleteMapping
     public ResponseEntity<Void> removeBookFromList(@Valid @RequestBody BooksInListRemoveRequestDTO requestDTO) {
         booksInListService.delete(new BooksInListId(requestDTO.getListId(), requestDTO.getBookId()));

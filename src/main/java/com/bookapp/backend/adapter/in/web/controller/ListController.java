@@ -127,7 +127,7 @@ public class ListController {
             @ApiResponse(responseCode = "204", description = "List deleted successfully"),
             @ApiResponse(responseCode = "404", description = "List not found")
     })
-    @PreAuthorize("@listSecurity.isListOwner(id, authentication.principal.id)")
+    @PreAuthorize("@listSecurity.isListOwner(#id, authentication.principal.id)")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteList(@PathVariable Long id) {
         listService.getById(id)
