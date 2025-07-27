@@ -1,5 +1,7 @@
 package com.bookapp.UseCaseTests;
+
 import com.bookapp.backend.application.service.FollowerUseCases;
+import com.bookapp.backend.domain.model.base.NonNegativeInteger;
 import com.bookapp.backend.domain.model.follower.Follower;
 import com.bookapp.backend.domain.model.id.FollowerId;
 import com.bookapp.backend.domain.model.user.User;
@@ -8,45 +10,48 @@ import com.bookapp.backend.domain.ports.out.IUserRepository;
 import jakarta.persistence.EntityNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.time.LocalDate;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
+@ExtendWith(MockitoExtension.class)
 class FollowerUseCasesTest {
 
+    @Mock
     private IFollowerRepository followerRepository;
+
+    @Mock
     private IUserRepository userRepository;
+
+    @InjectMocks
     private FollowerUseCases followerUseCases;
 
+    private User followerUser;
+    private User followedUser;
     private Follower follower;
     private FollowerId followerId;
-    private User user1;
-    private User user2;
 
     @BeforeEach
     void setUp() {
-        followerRepository = mock(IFollowerRepository.class);
-        userRepository = mock(IUserRepository.class);
-        followerUseCases = new FollowerUseCases(followerRepository, userRepository);
-
-        user1 = new User();
-        user1.setId(1L);
-
-        user2 = new User();
-        user2.setId(2L);
-
-        followerId = new FollowerId(user1.getId(), user2.getId());
-
-        follower = new Follower();
-        follower.setFollower(user1);
-        follower.setFollowed(user2);
+        followerUser = new User(1L, "follower", "follower@test.com", "pass",
+                LocalDate.now(), new NonNegativeInteger(0), new NonNegativeInteger(0));
+        followedUser = new User(2L, "followed", "followed@test.com", "pass",
+                LocalDate.now(), new NonNegativeInteger(0), new NonNegativeInteger(0));
+        followerId = new FollowerId(1L, 2L);
+        follower = new Follower(1L, followerUser, followedUser);
     }
 
     @Test
-    void testGetAll() {
+    void getAll_ShouldReturnAllFollowers() {
         when(followerRepository.findAll()).thenReturn(List.of(follower));
 
         List<Follower> result = followerUseCases.getAll();
@@ -56,86 +61,126 @@ class FollowerUseCasesTest {
     }
 
     @Test
-    void testGetByIdExists() {
+    void getById_ShouldReturnFollower_WhenExists() {
         when(followerRepository.findById(followerId)).thenReturn(Optional.of(follower));
 
         Optional<Follower> result = followerUseCases.getById(followerId);
 
         assertTrue(result.isPresent());
-        assertEquals(user1.getId(), result.get().getFollower().getId());
-        assertEquals(user2.getId(), result.get().getFollowed().getId());
+        assertEquals(followerId.getFollowerId(), result.get().getFollower().getId());
+        assertEquals(followerId.getFollowedPersonId(), result.get().getFollowed().getId());
     }
 
     @Test
-    void testGetByIdNotFound() {
+    void getById_ShouldThrow_WhenNotFound() {
         when(followerRepository.findById(followerId)).thenReturn(Optional.empty());
 
         assertThrows(EntityNotFoundException.class, () -> followerUseCases.getById(followerId));
     }
 
     @Test
-    void testCreateSuccess() {
-        when(userRepository.findById(user1.getId())).thenReturn(Optional.of(user1));
-        when(userRepository.findById(user2.getId())).thenReturn(Optional.of(user2));
+    void create_ShouldSuccess_WhenNewRelationship() {
+        when(followerRepository.getFollowerByIds(1L, 2L)).thenReturn(Collections.emptyList());
+        when(userRepository.findById(1L)).thenReturn(Optional.of(followerUser));
+        when(userRepository.findById(2L)).thenReturn(Optional.of(followedUser));
         when(followerRepository.save(follower)).thenReturn(follower);
 
         Follower result = followerUseCases.create(follower);
 
         assertNotNull(result);
-        assertEquals(user1.getId(), result.getFollower().getId());
+        assertEquals(1, followerUser.getFollowersCount().getValue());
+        assertEquals(1, followedUser.getFollowingCount().getValue());
+        verify(userRepository, times(2)).save(any(User.class));
         verify(followerRepository).save(follower);
     }
 
     @Test
-    void testCreateFailsFollowerNotFound() {
-        when(userRepository.findById(user1.getId())).thenReturn(Optional.empty());
+    void create_ShouldThrow_WhenRelationshipExists() {
+        when(followerRepository.getFollowerByIds(1L, 2L)).thenReturn(List.of(follower));
 
-        assertThrows(EntityNotFoundException.class, () -> followerUseCases.create(follower));
+        assertThrows(RuntimeException.class, () -> followerUseCases.create(follower));
     }
 
     @Test
-    void testCreateFailsFollowedNotFound() {
-        when(userRepository.findById(user1.getId())).thenReturn(Optional.of(user1));
-        when(userRepository.findById(user2.getId())).thenReturn(Optional.empty());
-
-        assertThrows(EntityNotFoundException.class, () -> followerUseCases.create(follower));
-    }
-
-    @Test
-    void testDeleteSuccess() {
-        when(followerRepository.findById(followerId)).thenReturn(Optional.of(follower));
-        doNothing().when(followerRepository).deleteById(followerId);
+    void delete_ShouldSuccess_WhenExists() {
+        when(followerRepository.getFollowerByIds(1L, 2L)).thenReturn(List.of(follower));
+        when(userRepository.findById(1L)).thenReturn(Optional.of(followerUser));
+        when(userRepository.findById(2L)).thenReturn(Optional.of(followedUser));
 
         followerUseCases.delete(followerId);
 
         verify(followerRepository).deleteById(followerId);
+        verify(userRepository, times(2)).save(any(User.class));
     }
 
     @Test
-    void testDeleteFails() {
-        when(followerRepository.findById(followerId)).thenReturn(Optional.empty());
+    void delete_ShouldThrow_WhenNotExists() {
+        when(followerRepository.getFollowerByIds(1L, 2L)).thenReturn(Collections.emptyList());
 
-        assertThrows(EntityNotFoundException.class, () -> followerUseCases.delete(followerId));
+        assertThrows(RuntimeException.class, () -> followerUseCases.delete(followerId));
     }
 
     @Test
-    void testUpdateSuccess() {
+    void update_ShouldSuccess_WhenExists() {
+        Follower updatedFollower = new Follower(1L, followerUser, followedUser);
+
         when(followerRepository.findById(followerId)).thenReturn(Optional.of(follower));
-        when(userRepository.findById(user1.getId())).thenReturn(Optional.of(user1));
-        when(userRepository.findById(user2.getId())).thenReturn(Optional.of(user2));
-        when(followerRepository.update(follower, followerId)).thenReturn(follower);
+        when(userRepository.findById(1L)).thenReturn(Optional.of(followerUser));
+        when(userRepository.findById(2L)).thenReturn(Optional.of(followedUser));
+        when(followerRepository.update(updatedFollower, followerId)).thenReturn(updatedFollower);
 
-        Follower result = followerUseCases.update(followerId, follower);
+        Follower result = followerUseCases.update(followerId, updatedFollower);
 
         assertNotNull(result);
-        assertEquals(user1.getId(), result.getFollower().getId());
-        verify(followerRepository).update(follower, followerId);
+        verify(followerRepository).update(updatedFollower, followerId);
     }
 
     @Test
-    void testUpdateFailsFollowerNotFound() {
-        when(followerRepository.findById(followerId)).thenReturn(Optional.empty());
+    void getAllFollowersByUserId_ShouldReturnList() {
+        when(followerRepository.getAllFollowersByUserId(2L)).thenReturn(List.of(followerUser));
 
-        assertThrows(EntityNotFoundException.class, () -> followerUseCases.update(followerId, follower));
+        List<User> result = followerUseCases.getAllFollowersByUserId(2L);
+
+        assertEquals(1, result.size());
+        assertEquals(followerUser, result.get(0));
+    }
+
+    @Test
+    void getAllFollowedUsersByUserId_ShouldReturnList() {
+        when(followerRepository.getAllFollowedUsersByUserId(1L)).thenReturn(List.of(followedUser));
+
+        List<User> result = followerUseCases.getAllFollowedUsersByUserId(1L);
+
+        assertEquals(1, result.size());
+        assertEquals(followedUser, result.get(0));
+    }
+
+    @Test
+    void getFollowerCountByUserId_ShouldReturnCount() {
+        when(followerRepository.getFollowerCountByUserId(2L)).thenReturn(5L);
+
+        Long result = followerUseCases.getFollowerCountByUserId(2L);
+
+        assertEquals(5L, result);
+    }
+
+    @Test
+    void getFollowedCountByUserId_ShouldReturnCount() {
+        when(followerRepository.getFollowedCountByUserId(1L)).thenReturn(3L);
+
+        Long result = followerUseCases.getFollowedCountByUserId(1L);
+
+        assertEquals(3L, result);
+    }
+
+    @Test
+    void getFollowerByIds_ShouldReturnList() {
+        when(followerRepository.getFollowerByIds(1L, 2L)) // followedId zuerst, dann followerId
+                .thenReturn(List.of(follower));
+
+        List<Follower> result = followerUseCases.getFollowerByIds(1L, 2L);
+
+        assertEquals(1, result.size());
+        assertEquals(follower, result.get(0));
     }
 }

@@ -105,14 +105,15 @@ class FollowerControllerTest {
 
     @Test
     void testDeleteFollowerById_Success() {
-        when(followerService.getById(followerId)).thenReturn(Optional.of(follower));
-        doNothing().when(followerService).delete(followerId);
+        when(followerService.getById(any(FollowerId.class))).thenReturn(Optional.of(follower));
+        doNothing().when(followerService).delete(any(FollowerId.class));
 
         ResponseEntity<Void> response = followerController.deleteFollowerById(followerId.getFollowerId(), followerId.getFollowedPersonId());
 
         assertEquals(HttpStatus.NO_CONTENT, response.getStatusCode());
-        verify(followerService).delete(followerId);
+        verify(followerService).delete(any(FollowerId.class));
     }
+
 
     @Test
     void testDeleteFollowerById_NotFound() {

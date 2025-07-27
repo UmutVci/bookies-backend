@@ -1,136 +1,186 @@
 package com.bookapp.UseCaseTests;
 
-import com.bookapp.backend.application.service.BookUseCases;
 import com.bookapp.backend.domain.model.book.Book;
 import com.bookapp.backend.domain.ports.out.IBookRepository;
+import com.bookapp.backend.application.service.*;
+import com.bookapp.backend.application.config.MostPopularBooksComparator;
 import jakarta.persistence.EntityNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
-@SpringBootTest
-@DirtiesContext(classMode = DirtiesContext.ClassMode.BEFORE_EACH_TEST_METHOD)
-class BookUseCasesTest {
+import static org.mockito.Mockito.*;
 
-    @Autowired
+public class BookUseCasesTest {
+
+    private IBookRepository mockRepository;
     private BookUseCases bookUseCases;
-
-    @Autowired
-    private IBookRepository bookRepository;
-
-    private Book sampleBook;
+    private MostPopularBooksComparator comparator;
 
     @BeforeEach
-    void setUp() {
-        bookRepository.deleteAll();
-
-        sampleBook = new Book(
-                "Test Title",
-                "1234567890",
-                "Test Author",
-                "A book for testing",
-                "http://image.url",
-                123,
-                "Test Publisher",
-                2020,
-                "Test Genre",
-                "EN"
-        );
+    public void setUp() {
+        mockRepository = mock(IBookRepository.class);
+        comparator = mock(MostPopularBooksComparator.class);
+        bookUseCases = new BookUseCases(mockRepository, comparator);
     }
 
     @Test
-    void testCreateBook() {
-        Book saved = bookUseCases.create(sampleBook);
-        assertNotNull(saved);
-        assertEquals("Test Title", saved.getTitle());
+    public void testGetAllBooks() {
+        Book book = new Book(1L, "Title", "ISBN", "Author", "Desc", "img", 100, "Pub", 2023, "Fiction", "EN");
+        when(mockRepository.findAll()).thenReturn(List.of(book));
+
+        List<Book> result = bookUseCases.getAll();
+
+        assertEquals(1, result.size());
+        assertEquals("Title", result.get(0).getTitle());
     }
 
     @Test
-    void testGetAllBooks() {
-        bookUseCases.create(sampleBook);
-        List<Book> allBooks = bookUseCases.getAll();
-        assertEquals(1, allBooks.size());
+    public void testGetByIdFound() {
+        Book book = new Book(1L, "Title", "ISBN", "Author", "Desc", "img", 100, "Pub", 2023, "Fiction", "EN");
+        when(mockRepository.findById(1L)).thenReturn(Optional.of(book));
+
+        Optional<Book> result = bookUseCases.getById(1L);
+
+        assertTrue(result.isPresent());
+        assertEquals("Title", result.get().getTitle());
     }
 
     @Test
-    void testGetByIdSuccess() {
-        Book saved = bookUseCases.create(sampleBook);
-        Optional<Book> foundOpt = bookUseCases.getById(saved.getId());
-        assertTrue(foundOpt.isPresent());
-        assertEquals("Test Author", foundOpt.get().getAuthor());
+    public void testGetByIdNotFound() {
+        when(mockRepository.findById(1L)).thenReturn(Optional.empty());
+
+        assertThrows(EntityNotFoundException.class, () -> bookUseCases.getById(1L));
     }
 
     @Test
-    void testGetByIdNotFound() {
-        assertThrows(EntityNotFoundException.class, () -> bookUseCases.getById(999L));
+    public void testCreateBook() {
+        Book book = new Book("Title", "ISBN", "Author", "Desc", "img", 100, "Pub", 2023, "Fiction", "EN");
+        when(mockRepository.save(book)).thenReturn(book);
+
+        Book result = bookUseCases.create(book);
+
+        assertNotNull(result);
+        assertEquals("Title", result.getTitle());
     }
 
     @Test
-    void testUpdateBookSuccess() {
-        Book saved = bookUseCases.create(sampleBook);
-        saved.setTitle("Updated Title");
+    public void testDeleteBook() {
+        when(mockRepository.findById(1L)).thenReturn(Optional.of(new Book(1L)));
 
-        Book updated = bookUseCases.update(saved.getId(), saved);
-        assertEquals("Updated Title", updated.getTitle());
+        bookUseCases.delete(1L);
+
+        verify(mockRepository, times(1)).deleteById(1L);
     }
 
     @Test
-    void testUpdateBookNotFound() {
-        assertThrows(EntityNotFoundException.class, () -> bookUseCases.update(999L, sampleBook));
+    public void testDeleteBookNotFound() {
+        when(mockRepository.findById(1L)).thenReturn(Optional.empty());
+
+        assertThrows(EntityNotFoundException.class, () -> bookUseCases.delete(1L));
     }
 
     @Test
-    void testDeleteBookSuccess() {
-        Book saved = bookUseCases.create(sampleBook);
-        assertDoesNotThrow(() -> bookUseCases.delete(saved.getId()));
+    public void testUpdateBook() {
+        Book existing = new Book(1L, "Old", "ISBN", "Author", "Desc", "img", 100, "Pub", 2023, "Fiction", "EN");
+        Book update = new Book("New", "ISBN", "Author", "Desc", "img", 100, "Pub", 2023, "Fiction", "EN");
+
+        when(mockRepository.findById(1L)).thenReturn(Optional.of(existing));
+        when(mockRepository.update(update, 1L)).thenReturn(update);
+
+        Book result = bookUseCases.update(1L, update);
+
+        assertEquals("New", result.getTitle());
     }
 
     @Test
-    void testDeleteBookNotFound() {
-        assertThrows(EntityNotFoundException.class, () -> bookUseCases.delete(999L));
+    public void testGetBooksPaging() {
+        Book book = new Book(1L, "Title", "ISBN", "Author", "Desc", "img", 100, "Pub", 2023, "Fiction", "EN");
+        when(mockRepository.findAll(any(Pageable.class)))
+                .thenReturn(new PageImpl<>(List.of(book)));
+
+        Page<Book> result = bookUseCases.getBooksPaging(0, 10);
+
+        assertEquals(1, result.getContent().size());
     }
 
     @Test
-    void testGetBooksPaging() {
-        bookUseCases.create(sampleBook);
-        bookUseCases.create(new Book("Second Book", "2222222222", "Author 2", "Desc", "", 100, "Pub", 2010, "Genre", "EN"));
+    public void testSearchBooks() {
+        Book book = new Book(1L, "Title", "ISBN", "Author", "Desc", "img", 100, "Pub", 2023, "Fiction", "EN");
+        when(mockRepository.searchBooks("Title", List.of("Fiction"), List.of("EN"), 0, 10))
+                .thenReturn(new PageImpl<>(List.of(book)));
 
-        var page = bookUseCases.getBooksPaging(0, 1);
-        assertEquals(1, page.getContent().size());
+        Page<Book> result = bookUseCases.searchBook("Title", List.of("Fiction"), List.of("EN"), 0, 10);
+
+        assertEquals(1, result.getContent().size());
     }
 
     @Test
-    void testSearchBooks() {
-        bookUseCases.create(sampleBook);
-        var page = bookUseCases.searchBook("Test", List.of(), List.of(), 0, 10);
-        assertFalse(page.isEmpty());
+    public void testGetPopularBooks() {
+        Book book1 = new Book(1L, "Book1", "ISBN1", "Author", "Desc", "img", 100, "Pub", 2023, "Fiction", "EN");
+        Book book2 = new Book(2L, "Book2", "ISBN2", "Author", "Desc", "img", 100, "Pub", 2023, "Fiction", "EN");
+
+        when(mockRepository.findAll()).thenReturn(List.of(book1, book2));
+        when(comparator.compare(any(), any())).thenReturn(1);
+
+        List<Book> result = bookUseCases.getPopularBooks();
+
+        assertEquals(2, result.size());
     }
 
     @Test
-    void testGetPopularBooks() {
-        bookUseCases.create(sampleBook);
-        var popularBooks = bookUseCases.getPopularBooks();
-        assertFalse(popularBooks.isEmpty());
-    }
+    public void testGetGenresFromAllBooks() {
+        when(mockRepository.findAllGenres()).thenReturn(List.of("Fiction", "Sci-Fi"));
 
+        List<String> result = bookUseCases.getGenresFromAllBooks();
 
-    @Test
-    void testGetGenresFromAllBooks() {
-        bookUseCases.create(sampleBook);
-        var genres = bookUseCases.getGenresFromAllBooks();
-        assertTrue(genres.contains("Test Genre"));
+        assertEquals(2, result.size());
     }
 
     @Test
-    void testGetLanguagesFromAllBooks() {
-        bookUseCases.create(sampleBook);
-        var languages = bookUseCases.getLanguagesFromAllBooks();
-        assertTrue(languages.contains("EN"));
+    public void testGetLanguagesFromAllBooks() {
+        when(mockRepository.findAllLanguages()).thenReturn(List.of("EN", "DE"));
+
+        List<String> result = bookUseCases.getLanguagesFromAllBooks();
+
+        assertEquals(2, result.size());
+    }
+
+    @Test
+    public void testGetHighlyRatedBooks() {
+        Book book = new Book(1L, "Title", "ISBN", "Author", "Desc", "img", 100, "Pub", 2023, "Fiction", "EN");
+        when(mockRepository.getHighlyRatedBooks()).thenReturn(List.of(book));
+
+        List<Book> result = bookUseCases.getHighlyRatedBooks();
+
+        assertEquals(1, result.size());
+    }
+
+    @Test
+    public void testGetBooksRandomly() {
+        Book book = new Book(1L, "Title", "ISBN", "Author", "Desc", "img", 100, "Pub", 2023, "Fiction", "EN");
+        when(mockRepository.getBooksRandomly()).thenReturn(List.of(book));
+
+        List<Book> result = bookUseCases.getBooksRandomly();
+
+        assertEquals(1, result.size());
+    }
+
+    @Test
+    public void testGetPopularBooksAmongFollowed() {
+        Book book = new Book(1L, "Title", "ISBN", "Author", "Desc", "img", 100, "Pub", 2023, "Fiction", "EN");
+        when(mockRepository.getPopularBooksAmongFollowed(1L)).thenReturn(List.of(book));
+
+        List<Book> result = bookUseCases.getPopularBooksAmongFollowed(1L);
+
+        assertEquals(1, result.size());
     }
 }

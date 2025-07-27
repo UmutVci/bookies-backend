@@ -22,7 +22,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
-@Transactional // WICHTIG: Für automatisches Rollback nach Tests
+@Transactional
 public class AuthControllerIntegrationTest {
 
     @Autowired

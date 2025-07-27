@@ -1,7 +1,10 @@
 package com.bookapp.UseCaseTests;
-import com.bookapp.backend.domain.model.user.User;
-import com.bookapp.backend.domain.ports.out.IUserRepository;
+
 import com.bookapp.backend.application.service.AuthUseCases;
+import com.bookapp.backend.domain.model.base.NonNegativeInteger;
+import com.bookapp.backend.domain.model.id.UserAvatarId;
+import com.bookapp.backend.domain.model.user.*;
+import com.bookapp.backend.domain.ports.out.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -13,6 +16,7 @@ import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import java.time.LocalDate;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -27,97 +31,166 @@ class AuthUseCasesTest {
     @Mock
     private PasswordEncoder passwordEncoder;
 
+    @Mock
+    private IUserAvatarRepository userAvatarRepository;
+
+    @Mock
+    private IAvatarRepository avatarRepository;
+
     @InjectMocks
     private AuthUseCases authUseCases;
 
-    private User user;
+    private User testUser;
+    private Avatar defaultAvatar;
 
     @BeforeEach
     void setUp() {
-        user = new User();
-        user.setId(1L);
-        user.setUsername("testuser");
-        user.setEmail("test@example.com");
-        user.setPassword("encodedPassword");
+        testUser = new User(
+                1L,
+                "testuser",
+                "test@example.com",
+                "encodedPassword",
+                LocalDate.now(),
+                new NonNegativeInteger(0),
+                new NonNegativeInteger(0)
+        );
+        defaultAvatar = new Avatar(1L);
     }
 
-
     @Test
-    void testRegisterSuccess() {
-        when(userRepository.findByUsername("testuser")).thenReturn(Optional.empty());
-        when(userRepository.findByEmail("test@example.com")).thenReturn(Optional.empty());
-        when(userRepository.save(user)).thenReturn(user);
+    void register_ShouldSuccess_WhenNewUser() {
+        // Arrange
+        User newUser = new User("newuser", "new@example.com", "rawPassword", LocalDate.now());
+        User savedUser = new User(
+                2L,
+                "newuser",
+                "new@example.com",
+                "rawPassword",
+                LocalDate.now(),
+                new NonNegativeInteger(0),
+                new NonNegativeInteger(0)
+        );
 
-        User result = authUseCases.register(user);
+        when(userRepository.findByUsername("newuser")).thenReturn(Optional.empty());
+        when(userRepository.findByEmail("new@example.com")).thenReturn(Optional.empty());
+        when(userRepository.save(any(User.class))).thenReturn(savedUser);
+        when(avatarRepository.findById(1L)).thenReturn(Optional.of(defaultAvatar));
+        when(userRepository.findById(2L)).thenReturn(Optional.of(savedUser));
 
+        // Act
+        User result = authUseCases.register(newUser);
+
+        // Assert
         assertNotNull(result);
-        verify(userRepository).save(user);
+        assertEquals(2L, result.getId());
+        assertEquals("rawPassword", result.getPassword());
+        verify(userRepository).save(any(User.class));
+        verify(userAvatarRepository).save(any(UserAvatar.class));
     }
 
     @Test
-    void testRegisterUsernameTaken() {
-        when(userRepository.findByUsername("testuser")).thenReturn(Optional.of(user));
+    void register_ShouldFail_WhenUsernameExists() {
+        when(userRepository.findByUsername("testuser")).thenReturn(Optional.of(testUser));
 
-        assertThrows(DataIntegrityViolationException.class, () -> authUseCases.register(user));
+        User newUser = new User("testuser", "new@example.com", "password", LocalDate.now());
+
+        assertThrows(DataIntegrityViolationException.class, () -> authUseCases.register(newUser));
         verify(userRepository, never()).save(any());
     }
 
     @Test
-    void testRegisterEmailTaken() {
-        when(userRepository.findByUsername("testuser")).thenReturn(Optional.empty());
-        when(userRepository.findByEmail("test@example.com")).thenReturn(Optional.of(user));
+    void register_ShouldFail_WhenEmailExists() {
+        when(userRepository.findByUsername("newuser")).thenReturn(Optional.empty());
+        when(userRepository.findByEmail("test@example.com")).thenReturn(Optional.of(testUser));
 
-        assertThrows(DataIntegrityViolationException.class, () -> authUseCases.register(user));
+        User newUser = new User("newuser", "test@example.com", "password", LocalDate.now());
+
+        assertThrows(DataIntegrityViolationException.class, () -> authUseCases.register(newUser));
         verify(userRepository, never()).save(any());
     }
 
-
     @Test
-    void testLoginSuccess() {
-        user.setPassword("rawPassword");
+    void login_ShouldSuccess_WithValidCredentials() {
+        User existingUser = new User(
+                1L,
+                "testuser",
+                "test@example.com",
+                "encodedPassword",
+                LocalDate.now(),
+                new NonNegativeInteger(0),
+                new NonNegativeInteger(0)
+        );
 
-        User existing = new User();
-        existing.setUsername("testuser");
-        existing.setPassword("encodedPassword");
-
-        when(userRepository.findByUsername("testuser")).thenReturn(Optional.of(existing));
+        when(userRepository.findByUsername("testuser")).thenReturn(Optional.of(existingUser));
         when(passwordEncoder.matches("rawPassword", "encodedPassword")).thenReturn(true);
 
-        User input = new User();
-        input.setUsername("testuser");
-        input.setPassword("rawPassword");
+        User loginUser = new User();
+        loginUser.setUsername("testuser");
+        loginUser.setPassword("rawPassword");
 
-        User result = authUseCases.login(input);
+        User result = authUseCases.login(loginUser);
 
         assertNotNull(result);
-        assertEquals(existing.getUsername(), result.getUsername());
-        verify(userRepository).findByUsername("testuser");
+        assertEquals("testuser", result.getUsername());
     }
 
     @Test
-    void testLoginUserNotFound() {
+    void login_ShouldFail_WhenUserNotFound() {
         when(userRepository.findByUsername("unknown")).thenReturn(Optional.empty());
 
-        User input = new User();
-        input.setUsername("unknown");
-        input.setPassword("any");
+        User loginUser = new User();
+        loginUser.setUsername("unknown");
+        loginUser.setPassword("password");
 
-        assertThrows(UsernameNotFoundException.class, () -> authUseCases.login(input));
+        assertThrows(UsernameNotFoundException.class, () -> authUseCases.login(loginUser));
     }
 
     @Test
-    void testLoginInvalidPassword() {
-        User existing = new User();
-        existing.setUsername("testuser");
-        existing.setPassword("encodedPassword");
+    void login_ShouldFail_WithInvalidPassword() {
+        User existingUser = new User(
+                1L,
+                "testuser",
+                "test@example.com",
+                "encodedPassword",
+                LocalDate.now(),
+                new NonNegativeInteger(0),
+                new NonNegativeInteger(0)
+        );
 
-        User input = new User();
-        input.setUsername("testuser");
-        input.setPassword("wrongPassword");
-
-        when(userRepository.findByUsername("testuser")).thenReturn(Optional.of(existing));
+        when(userRepository.findByUsername("testuser")).thenReturn(Optional.of(existingUser));
         when(passwordEncoder.matches("wrongPassword", "encodedPassword")).thenReturn(false);
 
-        assertThrows(BadCredentialsException.class, () -> authUseCases.login(input));
+        User loginUser = new User();
+        loginUser.setUsername("testuser");
+        loginUser.setPassword("wrongPassword");
+
+        assertThrows(BadCredentialsException.class, () -> authUseCases.login(loginUser));
+    }
+
+    @Test
+    void createDefaultAvatar_ShouldBeCalled_AfterSuccessfulRegistration() {
+        User newUser = new User("newuser", "new@example.com", "password", LocalDate.now());
+        User savedUser = new User(
+                2L,
+                "newuser",
+                "new@example.com",
+                "password",
+                LocalDate.now(),
+                new NonNegativeInteger(0),
+                new NonNegativeInteger(0)
+        );
+
+        when(userRepository.findByUsername("newuser")).thenReturn(Optional.empty());
+        when(userRepository.findByEmail("new@example.com")).thenReturn(Optional.empty());
+        when(userRepository.save(any(User.class))).thenReturn(savedUser);
+        when(avatarRepository.findById(1L)).thenReturn(Optional.of(defaultAvatar));
+        when(userRepository.findById(2L)).thenReturn(Optional.of(savedUser));
+
+        authUseCases.register(newUser);
+
+        verify(userAvatarRepository).save(argThat(userAvatar ->
+                userAvatar.getId().getUserId().equals(2L) &&
+                        userAvatar.getId().getAvatarId().equals(1L)
+        ));
     }
 }

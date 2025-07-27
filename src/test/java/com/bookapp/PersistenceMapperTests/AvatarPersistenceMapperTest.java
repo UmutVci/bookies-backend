@@ -44,12 +44,16 @@ class AvatarPersistenceMapperTest {
     }
 
     @Test
-    void toEntity_shouldReturnNull_whenInputIsNull() {
-        assertNull(avatarPersistenceMapper.toEntity(null));
+    void toEntity_shouldThrowNullPointer_whenInputIsNull() {
+        assertThrows(NullPointerException.class, () -> {
+            avatarPersistenceMapper.toEntity(null);
+        });
     }
 
     @Test
-    void toDomain_shouldReturnNull_whenInputIsNull() {
-        assertNull(avatarPersistenceMapper.toDomain(null));
+    void toDomain_shouldThrowNullPointer_whenInputIsNull() {
+        assertThrows(NullPointerException.class, () -> {
+            avatarPersistenceMapper.toDomain(null);
+        });
     }
 }
