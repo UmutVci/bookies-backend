@@ -62,7 +62,6 @@ public class BooksInListControllerIntegrationTest {
         // Clear existing data
         booksInListService.getAll().forEach(b ->
                 booksInListService.delete(new BooksInListId(b.getList().getId(), b.getBook().getId())));
-        bookRepository.deleteAll();
         userRepository.deleteAll();
 
         // Create and save test user first
@@ -206,7 +205,6 @@ public class BooksInListControllerIntegrationTest {
         try {
             booksInListService.getAll().forEach(b ->
                     booksInListService.delete(new BooksInListId(b.getList().getId(), b.getBook().getId())));
-            bookRepository.deleteAll();
             userRepository.deleteAll();
         } catch (Exception e) {
             // Handle exception if needed

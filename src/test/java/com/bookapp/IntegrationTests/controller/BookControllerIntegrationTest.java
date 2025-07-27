@@ -49,7 +49,6 @@ public class BookControllerIntegrationTest {
     @BeforeEach
     void setup() throws Exception {
         // Clear existing data
-        bookRepository.deleteAll();
         userRepository.deleteAll();
 
         // Create test user
@@ -202,7 +201,6 @@ public class BookControllerIntegrationTest {
     @AfterEach
     void tearDown() {
         try {
-            bookRepository.deleteAll();
             userRepository.deleteAll();
         } catch (Exception e) {
             // Handle exception if needed

@@ -26,5 +26,4 @@ public interface IBookRepository extends IBaseRepository<Book, Long> {
 
     List<Book> getPopularBooksAmongFollowed(Long userId);
 
-    void deleteAll();
 }

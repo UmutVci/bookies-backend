@@ -3,7 +3,6 @@ package com.bookapp.backend.adapter.in.web.controller;
 import com.bookapp.backend.adapter.in.web.dto.request.book.BookCreateRequestDTO;
 import com.bookapp.backend.adapter.in.web.dto.request.book.BookUpdateRequestDTO;
 import com.bookapp.backend.adapter.in.web.dto.response.book.BookResponseDTO;
-import com.bookapp.backend.adapter.in.web.dto.response.list.ListResponseDTO;
 import com.bookapp.backend.adapter.in.web.mapper.BookWebMapper;
 import com.bookapp.backend.domain.model.book.Book;
 import com.bookapp.backend.domain.ports.in.IBookService;
