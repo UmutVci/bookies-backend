@@ -111,7 +111,7 @@ public class ListFollowController {
         return ResponseEntity.ok(count);
     }
 
-    @PreAuthorize("#userId == authentication.principal.id")
+    @PreAuthorize("#dto.userId == authentication.principal.id")
     @Operation(summary = "Unfollow a list (alternative delete)")
     @PostMapping("/unfollow")
     public ResponseEntity<Void> unfollowList(@Valid @RequestBody ListFollowCreateRequestDTO dto) {
