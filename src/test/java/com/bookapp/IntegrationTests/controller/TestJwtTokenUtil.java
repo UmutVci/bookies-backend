@@ -16,7 +16,7 @@ public class TestJwtTokenUtil {
     @Value("${jwt.secret:test-secret-which-is-very-long-to-pass-validation-requirements}")
     private String secret;
 
-    @Value("${jwt.expiration:86400000}") // 24 hours
+    @Value("${jwt.expiration:86400000}")
     private long expiration;
 
     public String generateToken(String username, Long userId) {

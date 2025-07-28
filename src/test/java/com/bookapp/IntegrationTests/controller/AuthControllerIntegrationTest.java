@@ -70,19 +70,16 @@ public class AuthControllerIntegrationTest {
     @Order(2)
     @DisplayName("POST /api/auth/login - Erfolgreicher Login")
     void login_shouldReturn200WithToken() throws Exception {
-        // 1. Testuser mit korrekten Credentials anlegen
         User user = new User();
-        user.setUsername(TEST_USERNAME); // WICHTIG: Muss mit LoginRequest übereinstimmen
+        user.setUsername(TEST_USERNAME);
         user.setEmail(TEST_EMAIL);
         user.setPassword(passwordEncoder.encode(TEST_PASSWORD));
         userRepository.save(user);
 
-        // 2. Login Request vorbereiten
         UserLoginRequestDTO request = new UserLoginRequestDTO();
         request.setUsername(TEST_USERNAME); // Nicht die Email, sondern den Benutzernamen verwenden
         request.setPassword(TEST_PASSWORD);
 
-        // 3. Request ausführen und verifizieren
         mockMvc.perform(post("/api/auth/login")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
@@ -93,19 +90,16 @@ public class AuthControllerIntegrationTest {
     @Order(3)
     @DisplayName("POST /api/auth/login - Falsches Passwort")
     void loginWithWrongPassword_shouldReturn401() throws Exception {
-        // 1. Testuser mit korrekten Daten anlegen
         User user = new User();
-        user.setUsername(TEST_USERNAME);  // Wichtig: Muss mit Login-Request übereinstimmen
+        user.setUsername(TEST_USERNAME);
         user.setEmail(TEST_EMAIL);
         user.setPassword(passwordEncoder.encode(TEST_PASSWORD));
         userRepository.save(user);
 
-        // 2. Login-Request mit falschem Passwort vorbereiten
         UserLoginRequestDTO request = new UserLoginRequestDTO();
-        request.setUsername(TEST_USERNAME); // Benutzername statt Email verwenden
+        request.setUsername(TEST_USERNAME);
         request.setPassword("FalschesPasswort");
 
-        // 3. Request ausführen und verifizieren
         mockMvc.perform(post("/api/auth/login")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))

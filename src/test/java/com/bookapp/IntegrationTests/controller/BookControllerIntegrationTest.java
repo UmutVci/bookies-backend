@@ -48,17 +48,14 @@ public class BookControllerIntegrationTest {
 
     @BeforeEach
     void setup() throws Exception {
-        // Clear existing data
         userRepository.deleteAll();
 
-        // Create test user
         User user = new User();
         user.setUsername("testuser");
         user.setEmail("test@bookapp.com");
         user.setPassword(passwordEncoder.encode("Test1234!"));
         userRepository.save(user);
 
-        // Get auth token
         String loginRequest = """
         {
             "username": "testuser",
@@ -75,7 +72,6 @@ public class BookControllerIntegrationTest {
 
         authToken = objectMapper.readTree(response).get("token").asText();
 
-        // Create test book with known values
         Book book = new Book(
                 "Test Book",
                 "1234567890123",
@@ -150,7 +146,7 @@ public class BookControllerIntegrationTest {
     void updateBook_shouldReturnUpdatedBook() throws Exception {
         BookUpdateRequestDTO requestDTO = new BookUpdateRequestDTO();
         requestDTO.setTitle("Updated Book");
-        requestDTO.setIsbn("1234567890123"); // Include required fields
+        requestDTO.setIsbn("1234567890123");
         requestDTO.setDescription("Updated Description");
         requestDTO.setCoverImageUrl("http://test.com/updated.jpg");
 
@@ -173,7 +169,6 @@ public class BookControllerIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isNoContent());
 
-        // Verify deletion
         mockMvc.perform(get("/api/books/" + createdBookId)
                         .header("Authorization", "Bearer " + authToken)
                         .contentType(MediaType.APPLICATION_JSON))
@@ -203,7 +198,6 @@ public class BookControllerIntegrationTest {
         try {
             userRepository.deleteAll();
         } catch (Exception e) {
-            // Handle exception if needed
         }
     }
 }

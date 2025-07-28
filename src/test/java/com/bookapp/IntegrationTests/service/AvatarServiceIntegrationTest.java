@@ -24,11 +24,11 @@ public class AvatarServiceIntegrationTest {
         Avatar avatar = new Avatar();
 
 
-        avatar.setAvatar("http://example.com/avatar.png");  // avatar URL
+        avatar.setAvatar("http://example.com/avatar.png");
 
         Avatar createdAvatar = avatarService.create(avatar);
         assertThat(createdAvatar).isNotNull();
-        assertThat(createdAvatar.getId()).isNotNull();  // ID otomatik atanmış mı kontrolü
+        assertThat(createdAvatar.getId()).isNotNull();
 
         Optional<Avatar> found = avatarService.getById(createdAvatar.getId());
         assertThat(found).isPresent();

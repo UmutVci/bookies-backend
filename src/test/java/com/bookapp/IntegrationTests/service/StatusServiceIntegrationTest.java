@@ -94,11 +94,11 @@ public class StatusServiceIntegrationTest {
     @Test
     public void testStatusValidation() {
         assertThrows(IllegalArgumentException.class, () -> {
-            new Status(1L, "", testUser); // Leerer Statusname
+            new Status(1L, "", testUser);
         });
 
         assertThrows(IllegalArgumentException.class, () -> {
-            testStatus.rename(""); // Leerer Name bei rename
+            testStatus.rename("");
         });
     }
 }

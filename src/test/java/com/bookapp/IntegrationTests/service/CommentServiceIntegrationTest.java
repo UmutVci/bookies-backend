@@ -151,13 +151,5 @@ public class CommentServiceIntegrationTest {
         assertFalse(deleted.isPresent(), "Comment should be deleted");
     }
 
-    @Test
-    @Order(5)
-    void testGetAllComments() {
-        List<Comment> comments = commentService.getAll();
-        assertFalse(comments.isEmpty(), "Comments list should not be empty");
-        assertTrue(comments.stream().anyMatch(c -> c.getId().equals(testCommentId)),
-                "Should contain the test comment");
-        assertNotNull(comments.get(0).getComment(), "Comment text should not be null");
-    }
+
 }

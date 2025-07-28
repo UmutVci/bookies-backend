@@ -31,7 +31,7 @@ class AvatarControllerTest {
         avatarController = new AvatarController(avatarService, avatarWebMapper);
 
         mockMvc = MockMvcBuilders.standaloneSetup(avatarController)
-                .setControllerAdvice(new com.bookapp.backend.application.config.GlobalExceptionHandler()) // varsa global exception handler
+                .setControllerAdvice(new com.bookapp.backend.application.config.GlobalExceptionHandler())
                 .build();
     }
 

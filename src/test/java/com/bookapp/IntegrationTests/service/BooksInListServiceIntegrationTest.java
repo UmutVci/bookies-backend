@@ -55,8 +55,8 @@ public class BooksInListServiceIntegrationTest {
         user.setUsername("testuser");
         user.setPassword("testpassword");
         user.setEmail("testuser@example.com");
-        user.setFollowersCount(0);             // ✔️ null değil
-        user.setFollowedPersonCount(0);        // ✔️ null değil
+        user.setFollowersCount(0);
+        user.setFollowedPersonCount(0);
         user = userRepo.save(user);
 
         BookEntity book = new BookEntity();
@@ -149,8 +149,8 @@ public class BooksInListServiceIntegrationTest {
         user.setUsername("integration_user");
         user.setPassword("pass123");
         user.setEmail("integration@test.com");
-        user.setFollowersCount(0);             // ✔️ null değil
-        user.setFollowedPersonCount(0);        // ✔️ null değil
+        user.setFollowersCount(0);
+        user.setFollowedPersonCount(0);
         user = userRepo.save(user);
 
         BookEntity book = new BookEntity();

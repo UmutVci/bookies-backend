@@ -2,7 +2,6 @@ package com.bookapp.IntegrationTests.controller;
 
 import com.bookapp.backend.adapter.in.web.dto.request.list.BooksInListRequestDTO;
 import com.bookapp.backend.adapter.in.web.dto.request.list.BooksInListRemoveRequestDTO;
-import com.bookapp.backend.adapter.in.web.dto.response.list.ListResponseDTO;
 import com.bookapp.backend.domain.model.book.Book;
 import com.bookapp.backend.domain.model.id.BooksInListId;
 import com.bookapp.backend.domain.model.list.BooksInList;
@@ -59,19 +58,16 @@ public class BooksInListControllerIntegrationTest {
 
     @BeforeEach
     void setup() throws Exception {
-        // Clear existing data
         booksInListService.getAll().forEach(b ->
                 booksInListService.delete(new BooksInListId(b.getList().getId(), b.getBook().getId())));
         userRepository.deleteAll();
 
-        // Create and save test user first
         User user = new User();
         user.setUsername("testuser");
         user.setEmail("test@bookapp.com");
         user.setPassword(passwordEncoder.encode("Test1234!"));
         User savedUser = userRepository.save(user);  // Save user first
 
-        // Get auth token
         String loginRequest = """
         {
             "username": "testuser",
@@ -88,7 +84,6 @@ public class BooksInListControllerIntegrationTest {
 
         authToken = objectMapper.readTree(response).get("token").asText();
 
-        // Create test book
         Book book = new Book(
                 "Test Book",
                 "1234567890123",
@@ -104,9 +99,8 @@ public class BooksInListControllerIntegrationTest {
         Book savedBook = bookRepository.save(book);
         createdBookId = savedBook.getId();
 
-        // Create test list with the saved user
         List list = new List();
-        list.setUser(savedUser);  // Use the saved user with ID
+        list.setUser(savedUser);
         list.setName("Test List");
         List savedList = listRepository.save(list);
         createdListId = savedList.getId();
@@ -152,7 +146,6 @@ public class BooksInListControllerIntegrationTest {
     @Order(3)
     @DisplayName("GET /api/books-in-list/{bookId} - Should get lists containing book")
     void getListsByBookId_shouldReturnLists() throws Exception {
-        // First add the book to list
         BooksInList booksInList = new BooksInList();
         booksInList.setList(new List(createdListId));
         booksInList.setBook(new Book(createdBookId));
@@ -169,7 +162,6 @@ public class BooksInListControllerIntegrationTest {
     @Order(4)
     @DisplayName("POST /api/books-in-list - Should return 404 when list is not found")
     void addBookToList_invalidRequest_shouldReturn404() throws Exception {
-        // Create request with null values
         String requestWithNulls = """
     {
         "listId": null,
@@ -181,7 +173,7 @@ public class BooksInListControllerIntegrationTest {
                         .header("Authorization", "Bearer " + authToken)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(requestWithNulls))
-                .andExpect(status().isNotFound()) // Changed from isBadRequest() to isNotFound()
+                .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.error").value("Not Found"))
                 .andExpect(jsonPath("$.message").value("List with id 0 was not found"));
     }
@@ -207,7 +199,6 @@ public class BooksInListControllerIntegrationTest {
                     booksInListService.delete(new BooksInListId(b.getList().getId(), b.getBook().getId())));
             userRepository.deleteAll();
         } catch (Exception e) {
-            // Handle exception if needed
         }
     }
 }

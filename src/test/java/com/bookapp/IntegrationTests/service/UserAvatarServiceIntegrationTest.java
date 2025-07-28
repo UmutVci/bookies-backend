@@ -1,13 +1,14 @@
 package com.bookapp.IntegrationTests.service;
 
+import com.bookapp.backend.application.service.UserAvatarUseCases;
 import com.bookapp.backend.domain.model.id.UserAvatarId;
 import com.bookapp.backend.domain.model.user.Avatar;
 import com.bookapp.backend.domain.model.user.User;
 import com.bookapp.backend.domain.model.user.UserAvatar;
-import com.bookapp.backend.domain.ports.in.IUserAvatarService;
 import com.bookapp.backend.domain.ports.out.IAvatarRepository;
-import com.bookapp.backend.domain.ports.out.IUserRepository;
 import com.bookapp.backend.domain.ports.out.IUserAvatarRepository;
+import com.bookapp.backend.domain.ports.out.IUserRepository;
+import jakarta.persistence.EntityNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,7 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @SpringBootTest
 @ActiveProfiles("test")
@@ -26,7 +27,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class UserAvatarServiceIntegrationTest {
 
     @Autowired
-    private IUserAvatarService userAvatarService;
+    private UserAvatarUseCases userAvatarService;
 
     @Autowired
     private IUserRepository userRepository;
@@ -43,6 +44,7 @@ public class UserAvatarServiceIntegrationTest {
 
     @BeforeEach
     void setUp() {
+        // Testdaten vorbereiten
         testUser = new User("testuser", "test@example.com", "password", null);
         testUser = userRepository.save(testUser);
 
@@ -53,71 +55,64 @@ public class UserAvatarServiceIntegrationTest {
         testUserAvatar.setId(new UserAvatarId(testUser.getId(), testAvatar.getId()));
         testUserAvatar.setUser(testUser);
         testUserAvatar.setAvatar(testAvatar);
-        testUserAvatar = userAvatarRepository.save(testUserAvatar); // Direktes Speichern über Repository
+        testUserAvatar = userAvatarRepository.save(testUserAvatar);
     }
 
     @Test
-    public void testCreateAndGetUserAvatar() {
-        assertNotNull(testUserAvatar.getId());
-
-        UserAvatar found = userAvatarService.getById(testUserAvatar.getId()).orElseThrow();
-        assertThat(found.getAvatar().getAvatar()).isEqualTo("http://example.com/avatar.jpg");
+    void getAll_ShouldReturnAllUserAvatars() {
+        var result = userAvatarService.getAll();
+        assertThat(result).hasSize(1);
+        assertThat(result.get(0)).isEqualTo(testUserAvatar);
     }
 
     @Test
-    public void testFindByUserId() {
-        UserAvatar found = userAvatarService.findByUserId(testUser.getId());
-
-        assertNotNull(found, "UserAvatar sollte gefunden werden");
-        assertThat(found.getUser().getId()).isEqualTo(testUser.getId());
-        assertThat(found.getAvatar().getAvatar())
-                .isEqualTo("http://example.com/avatar.jpg");
+    void getById_WithValidId_ShouldReturnUserAvatar() {
+        Optional<UserAvatar> result = userAvatarService.getById(testUserAvatar.getId());
+        assertThat(result).isPresent();
+        assertThat(result.get().getUser()).isEqualTo(testUser);
     }
+
     @Test
-    @Transactional
-    public void testUpdateUserAvatar() {
-        Long newAvatarId = 6L;
-
-        UserAvatar updatedUserAvatar = new UserAvatar();
-        updatedUserAvatar.setId(new UserAvatarId(testUser.getId(), newAvatarId));
-        updatedUserAvatar.setUser(testUser);
-        updatedUserAvatar.setAvatar(new Avatar(newAvatarId));
-
-        UserAvatar result = userAvatarService.update(testUserAvatar.getId(), updatedUserAvatar);
-
-        assertThat(result.getId().getAvatarId()).isEqualTo(newAvatarId);
-        assertThat(result.getAvatar().getId()).isEqualTo(newAvatarId);
-
-        UserAvatar freshLookup = userAvatarService.getById(testUserAvatar.getId()).orElseThrow();
-        assertThat(freshLookup.getId().getAvatarId()).isEqualTo(newAvatarId);
-        assertThat(freshLookup.getAvatar().getId()).isEqualTo(newAvatarId);
+    void getById_WithInvalidUserId_ShouldThrowException() {
+        UserAvatarId invalidId = new UserAvatarId(999L, testAvatar.getId());
+        assertThrows(EntityNotFoundException.class, () -> userAvatarService.getById(invalidId));
     }
+
     @Test
-    public void testDeleteUserAvatar() {
+    void create_ShouldSaveNewUserAvatar() {
+        User newUser = userRepository.save(new User("newuser", "new@example.com", "password", null));
+        Avatar newAvatar = avatarRepository.save(new Avatar("http://new-avatar.jpg"));
+
+        UserAvatar newUserAvatar = new UserAvatar();
+        newUserAvatar.setId(new UserAvatarId(newUser.getId(), newAvatar.getId()));
+        newUserAvatar.setUser(newUser);
+        newUserAvatar.setAvatar(newAvatar);
+
+        UserAvatar saved = userAvatarService.create(newUserAvatar);
+        assertThat(saved.getId()).isNotNull();
+        assertThat(userAvatarRepository.findById(saved.getId())).isPresent();
+    }
+
+    @Test
+    void delete_ShouldRemoveUserAvatar() {
         userAvatarService.delete(testUserAvatar.getId());
-
-        Optional<UserAvatar> deleted = userAvatarRepository.findById(testUserAvatar.getId());
-        assertThat(deleted).isEmpty();
+        assertThat(userAvatarRepository.findById(testUserAvatar.getId())).isEmpty();
     }
 
     @Test
-    public void testEntityNotFound() {
-        Long nonExistentUserId = 999L;
+    void update_ShouldModifyExistingUserAvatar() {
+        Avatar updatedAvatar = avatarRepository.save(new Avatar("http://updated-avatar.jpg"));
+        testUserAvatar.setAvatar(updatedAvatar);
 
-        Exception exception = assertThrows(Exception.class, () -> {
-            userAvatarService.findByUserId(nonExistentUserId);
-        });
-
-        assertTrue(exception.getMessage().contains("not found") ||
-                exception.getMessage().contains("was not found"));
+        UserAvatar updated = userAvatarService.update(testUserAvatar.getId(), testUserAvatar);
+        assertThat(updated.getAvatar()).isEqualTo(updatedAvatar);
     }
 
     @Test
-    public void testUserAvatarValidation() {
-        assertThrows(Exception.class, () -> {
-            UserAvatar invalid = new UserAvatar();
-            invalid.setUser(null);
-            userAvatarService.create(invalid);
-        });
+    void findByUserId_ShouldReturnCorrectUserAvatar() {
+        UserAvatar found = userAvatarService.findByUserId(testUser.getId());
+        assertThat(found).isNotNull();
+        assertThat(found.getUser()).isEqualTo(testUser);
     }
+
 }

@@ -59,7 +59,6 @@ class AuthUseCasesTest {
 
     @Test
     void register_ShouldSuccess_WhenNewUser() {
-        // Arrange
         User newUser = new User("newuser", "new@example.com", "rawPassword", LocalDate.now());
         User savedUser = new User(
                 2L,
@@ -77,10 +76,8 @@ class AuthUseCasesTest {
         when(avatarRepository.findById(1L)).thenReturn(Optional.of(defaultAvatar));
         when(userRepository.findById(2L)).thenReturn(Optional.of(savedUser));
 
-        // Act
         User result = authUseCases.register(newUser);
 
-        // Assert
         assertNotNull(result);
         assertEquals(2L, result.getId());
         assertEquals("rawPassword", result.getPassword());

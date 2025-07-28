@@ -57,13 +57,13 @@ class AuthServiceIntegrationTest {
         User user = new User();
         user.setUsername("loginuser");
         user.setEmail("loginuser@example.com");
-        user.setPassword(passwordEncoder.encode("mypassword"));  // encode edilmiş şifre
+        user.setPassword(passwordEncoder.encode("mypassword"));
 
         authService.register(user);
 
         User loginAttempt = new User();
         loginAttempt.setUsername("loginuser");
-        loginAttempt.setPassword("mypassword");  // plain password
+        loginAttempt.setPassword("mypassword");
 
         User loggedIn = authService.login(loginAttempt);
 

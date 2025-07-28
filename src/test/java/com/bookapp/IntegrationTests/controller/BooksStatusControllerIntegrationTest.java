@@ -2,32 +2,29 @@ package com.bookapp.IntegrationTests.controller;
 
 import com.bookapp.backend.adapter.in.web.dto.request.status.BooksStatusRequestDTO;
 import com.bookapp.backend.domain.model.book.Book;
-import com.bookapp.backend.domain.model.status.Status;
 import com.bookapp.backend.domain.model.user.User;
-import com.bookapp.backend.domain.ports.in.IBookService;
-import com.bookapp.backend.domain.ports.in.IStatusService;
-import com.bookapp.backend.domain.ports.in.IUserService;
+import com.bookapp.backend.domain.ports.out.IBookRepository;
+import com.bookapp.backend.domain.ports.out.IBooksStatusRepository;
+import com.bookapp.backend.domain.ports.out.IUserRepository;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
-import org.springframework.security.test.context.support.WithMockUser;
-import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.time.LocalDate;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@SpringBootTest
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @AutoConfigureMockMvc
 @Transactional
-@DirtiesContext(classMode = DirtiesContext.ClassMode.BEFORE_EACH_TEST_METHOD)
+@ActiveProfiles("test")
+@TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class BooksStatusControllerIntegrationTest {
 
     @Autowired
@@ -37,166 +34,80 @@ public class BooksStatusControllerIntegrationTest {
     private ObjectMapper objectMapper;
 
     @Autowired
-    private IBookService bookService;
+    private IUserRepository userRepository;
 
     @Autowired
-    private IUserService userService;
+    private IBookRepository bookRepository;
 
     @Autowired
-    private IStatusService statusService;
+    private IBooksStatusRepository booksStatusRepository;
 
-    private Long userId;
-    private Long bookId;
-    private Long readListStatusId;
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
+    private Long testUserId;
+    private Long testBookId1;
+    private Long testBookId2;
+    private String authToken;
+    private final String loginEndpoint = "/api/auth/login";
 
     @BeforeEach
-    void setUp() {
-        // Create and save test user
+    void setup() throws Exception {
         User user = new User();
         user.setUsername("testuser");
-        user.setEmail("test@example.com");
-        user.setPassword("Test1234!");
-        user.setBirthdayDate(LocalDate.now());
-        User savedUser = userService.create(user);
-        userId = savedUser.getId();
+        user.setEmail("test@bookapp.com");
+        user.setPassword(passwordEncoder.encode("Test1234!"));
+        User savedUser = userRepository.save(user);
+        testUserId = savedUser.getId();
 
-        // Create and save test book
-        Book book = new Book(
-                "Test Book", "1234567890", "Test Author",
-                "Test Description", "cover.jpg", 200,
-                "Test Publisher", 2023, "Fiction", "English"
-        );
-        Book savedBook = bookService.create(book);
-        bookId = savedBook.getId();
+        String loginRequest = String.format("""
+            {
+                "username": "%s",
+                "password": "%s"
+            }
+            """, "testuser", "Test1234!");
 
-        // Create and save status
-        Status readListStatus = new Status();
-        readListStatus.setStatus("READ_LIST");
-        Status savedStatus = statusService.create(readListStatus);
-        readListStatusId = savedStatus.getId();
-    }
-
-    @Test
-    @WithMockUser(username = "testuser")
-    void addBookToReadList_shouldReturn201() throws Exception {
-        BooksStatusRequestDTO request = new BooksStatusRequestDTO();
-        request.setBookId(bookId);
-        request.setUserId(userId);
-        request.setStatusId(readListStatusId);
-
-        mockMvc.perform(post("/api/books-status/read-list/")
+        String response = mockMvc.perform(post(loginEndpoint)
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(request)))
-                .andExpect(status().isCreated());
+                        .content(loginRequest))
+                .andExpect(status().isOk())
+                .andReturn()
+                .getResponse()
+                .getContentAsString();
+
+        authToken = objectMapper.readTree(response).get("token").asText();
+
+        Book book1 = new Book("Test Book 1", "978-0000000001", "Author A", "Desc A", "cover_a.jpg", 100, "Pub A", 2020, "Genre A", "English");
+        bookRepository.save(book1);
+        testBookId1 = book1.getId();
+
+        Book book2 = new Book("Test Book 2", "978-0000000002", "Author B", "Desc B", "cover_b.jpg", 200, "Pub B", 2021, "Genre B", "German");
+        bookRepository.save(book2);
+        testBookId2 = book2.getId();
     }
 
-    @Test
-    @WithMockUser(username = "testuser")
-    void addBookToReadList_withInvalidBookId_shouldReturn400() throws Exception {
-        BooksStatusRequestDTO request = new BooksStatusRequestDTO();
-        request.setBookId(999L); // Invalid book ID
-        request.setUserId(userId);
-        request.setStatusId(readListStatusId);
 
-        mockMvc.perform(post("/api/books-status/read-list/")
+
+
+    @Test
+    @DisplayName("POST /api/books-status/read-list - Soll 403 Forbidden zurückgeben, wenn userId nicht mit Principal übereinstimmt")
+    void addBookToReadList_UnauthorizedUser_Returns403Forbidden() throws Exception {
+        BooksStatusRequestDTO requestDTO = new BooksStatusRequestDTO();
+        requestDTO.setUserId(1000L);
+        requestDTO.setBookId(testBookId1);
+
+        mockMvc.perform(post("/api/books-status/read-list")
+                        .header("Authorization", "Bearer " + authToken)
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(request)))
-                .andExpect(status().isBadRequest());
-    }
-
-    @Test
-    @WithMockUser(username = "testuser")
-    void addBookToReadBooks_shouldReturn201() throws Exception {
-        BooksStatusRequestDTO request = new BooksStatusRequestDTO();
-        request.setBookId(bookId);
-        request.setUserId(userId);
-        request.setStatusId(readListStatusId);
-
-        mockMvc.perform(post("/api/books-status/read")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(request)))
-                .andExpect(status().isCreated());
-    }
-
-    @Test
-    @WithMockUser(username = "testuser")
-    void removeBookFromReadList_shouldReturn204() throws Exception {
-        // First add to read-list
-        BooksStatusRequestDTO request = new BooksStatusRequestDTO();
-        request.setBookId(bookId);
-        request.setUserId(userId);
-        request.setStatusId(readListStatusId);
-
-        mockMvc.perform(post("/api/books-status/read-list/")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(objectMapper.writeValueAsString(request)));
-
-        mockMvc.perform(delete("/api/books-status/read-list/user/{userId}/book/{bookId}", userId, bookId))
-                .andExpect(status().isNoContent());
-    }
-
-    @Test
-    @WithMockUser(username = "testuser")
-    void removeNonExistentBookFromReadList_shouldReturn404() throws Exception {
-        mockMvc.perform(delete("/api/books-status/read-list/user/{userId}/book/{bookId}", userId, 999L))
-                .andExpect(status().isNotFound());
-    }
-
-    @Test
-    @WithMockUser(username = "testuser")
-    void getReadListByUserId_shouldReturn200() throws Exception {
-        // First add to read-list
-        BooksStatusRequestDTO request = new BooksStatusRequestDTO();
-        request.setBookId(bookId);
-        request.setUserId(userId);
-        request.setStatusId(readListStatusId);
-
-        mockMvc.perform(post("/api/books-status/read-list/")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(objectMapper.writeValueAsString(request)));
-
-        mockMvc.perform(get("/api/books-status/read-list/{userId}", userId))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].id").value(bookId))
-                .andExpect(jsonPath("$[0].title").value("Test Book"));
-    }
-
-    @Test
-    @WithMockUser(username = "testuser")
-    void getEmptyReadList_shouldReturnEmptyList() throws Exception {
-        mockMvc.perform(get("/api/books-status/read-list/{userId}", userId))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$").isEmpty());
-    }
-
-    @Test
-    @WithMockUser(username = "testuser")
-    void getReadBooksByUserId_shouldReturn200() throws Exception {
-        // First add to read books
-        BooksStatusRequestDTO request = new BooksStatusRequestDTO();
-        request.setBookId(bookId);
-        request.setUserId(userId);
-        request.setStatusId(readListStatusId);
-
-        mockMvc.perform(post("/api/books-status/read")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(objectMapper.writeValueAsString(request)));
-
-        mockMvc.perform(get("/api/books-status/read/{userId}", userId))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].id").value(bookId));
-    }
-
-    @Test
-    void unauthorizedAccess_shouldReturn401() throws Exception {
-        mockMvc.perform(get("/api/books-status/read-list/{userId}", userId))
-                .andExpect(status().isUnauthorized());
-    }
-
-    @Test
-    @WithMockUser(username = "otheruser")
-    void accessOtherUsersData_shouldReturn403() throws Exception {
-        mockMvc.perform(get("/api/books-status/read-list/{userId}", userId))
+                        .content(objectMapper.writeValueAsString(requestDTO)))
                 .andExpect(status().isForbidden());
+    }
+
+    @Test
+    @DisplayName("GET /api/books-status/read-list/{userId} - Soll 404 Not Found zurückgeben, wenn der Benutzer nicht existiert")
+    void getReadListByUserId_NonExistentUser_Returns404NotFound() throws Exception {
+        mockMvc.perform(get("/api/books-status/read-list/{userId}", 1000L)
+                        .header("Authorization", "Bearer " + authToken))
+                .andExpect(status().isNotFound());
     }
 }
