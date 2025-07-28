@@ -8,8 +8,9 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
-
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -19,16 +20,19 @@ import static org.junit.jupiter.api.Assertions.*;
 @SpringBootTest
 @ActiveProfiles("test")
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
+@Transactional
 public class BookServiceIntegrationTest {
 
     @Autowired
     private IBookService bookService;
 
+    @Autowired
+    private JdbcTemplate jdbcTemplate;
+
     @BeforeEach
     void setup() {
-
-        List<Book> allBooks = bookService.getAll();
-        allBooks.forEach(book -> bookService.delete(book.getId()));
+        jdbcTemplate.execute("DELETE FROM books_in_list");
+        jdbcTemplate.execute("DELETE FROM books");
     }
 
     @Test

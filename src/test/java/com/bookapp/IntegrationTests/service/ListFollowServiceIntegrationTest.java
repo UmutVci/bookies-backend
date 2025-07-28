@@ -12,11 +12,13 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.util.Optional;
+import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.*;
@@ -38,12 +40,25 @@ public class ListFollowServiceIntegrationTest {
     @Autowired
     private IListRepository listRepository;
 
+    @Autowired
+    private JdbcTemplate jdbcTemplate;
+
     private User testUser;
     private List testList;
 
     @BeforeEach
     void setUp() {
-        testUser = new User("testuser", "test@example.com", "password", LocalDate.now());
+        jdbcTemplate.execute("DELETE FROM list_follows");
+        jdbcTemplate.execute("DELETE FROM lists");
+        jdbcTemplate.execute("DELETE FROM users");
+
+        String uniqueUsername = "testuser-" + UUID.randomUUID().toString().substring(0, 8);
+        testUser = new User(
+                uniqueUsername,
+                uniqueUsername + "@example.com",
+                "password",
+                LocalDate.now()
+        );
         testUser = userRepository.save(testUser);
 
         testList = new List();
@@ -92,7 +107,12 @@ public class ListFollowServiceIntegrationTest {
                 .count();
         assertThat(manualCount1).isEqualTo(1);
 
-        User user2 = new User("user2", "user2@example.com", "password", LocalDate.now());
+        User user2 = new User(
+                "user2-" + UUID.randomUUID().toString().substring(0, 8),
+                "user2@example.com",
+                "password",
+                LocalDate.now()
+        );
         user2 = userRepository.save(user2);
 
         ListFollow follow2 = new ListFollow();
@@ -113,6 +133,7 @@ public class ListFollowServiceIntegrationTest {
             System.err.println("Hinweis: countById_ListId() funktioniert nicht wie erwartet: " + e.getMessage());
         }
     }
+
     @Test
     public void testGetFollowedListsByUserId() {
         ListFollow follow1 = new ListFollow();

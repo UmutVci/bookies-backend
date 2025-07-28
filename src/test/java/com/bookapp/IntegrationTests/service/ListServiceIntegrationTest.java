@@ -9,11 +9,13 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.util.Optional;
+import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.*;
@@ -29,12 +31,26 @@ public class ListServiceIntegrationTest {
     @Autowired
     private IUserRepository userRepository;
 
+    @Autowired
+    private JdbcTemplate jdbcTemplate;
+
     private User testUser;
     private List testList;
 
     @BeforeEach
     void setUp() {
-        testUser = new User("testuser", "test@example.com", "password", LocalDate.now());
+        jdbcTemplate.execute("DELETE FROM books_in_list");
+        jdbcTemplate.execute("DELETE FROM list_follows");
+        jdbcTemplate.execute("DELETE FROM lists");
+        jdbcTemplate.execute("DELETE FROM users");
+
+        String uniqueUsername = "testuser-" + UUID.randomUUID().toString().substring(0, 8);
+        testUser = new User(
+                uniqueUsername,
+                uniqueUsername + "@example.com",
+                "password",
+                LocalDate.now()
+        );
         testUser = userRepository.save(testUser);
 
         testList = new List();
@@ -97,7 +113,6 @@ public class ListServiceIntegrationTest {
 
     @Test
     public void testCountListsContainingBook() {
-
         Long bookId = 1L;
         Long count = listService.countListsContainingBook(bookId);
         assertThat(count).isGreaterThanOrEqualTo(0);
