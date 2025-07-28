@@ -48,10 +48,13 @@ public class ListFollowServiceIntegrationTest {
 
     @BeforeEach
     void setUp() {
+        // Clear tables in correct order to avoid FK constraints
         jdbcTemplate.execute("DELETE FROM list_follows");
+        jdbcTemplate.execute("DELETE FROM books_in_list"); // Critical addition to fix the FK constraint
         jdbcTemplate.execute("DELETE FROM lists");
         jdbcTemplate.execute("DELETE FROM users");
 
+        // Create unique test user
         String uniqueUsername = "testuser-" + UUID.randomUUID().toString().substring(0, 8);
         testUser = new User(
                 uniqueUsername,
@@ -61,12 +64,14 @@ public class ListFollowServiceIntegrationTest {
         );
         testUser = userRepository.save(testUser);
 
+        // Create test list
         testList = new List();
         testList.setUser(testUser);
         testList.setName("Test List");
         testList = listRepository.save(testList);
     }
 
+    // All existing test methods remain exactly the same below...
     @Test
     public void testCreateAndGetListFollow() {
         ListFollow listFollow = new ListFollow();
